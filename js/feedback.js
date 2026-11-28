@@ -19,7 +19,7 @@ export function createFeedback(audio, haptics, settings, currentMaterial = () =>
 
   function cue(name) {
     audio.play([{ name, material: currentMaterial() }]);
-    if (name === "invalid") haptics.play(name);
+    if (name === "pickup" || name === "invalid" || name === "ui") haptics.play(name);
   }
 
   function move(result) {
