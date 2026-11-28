@@ -550,6 +550,16 @@ async function verify(socket) {
   assert.equal(lab.game.board[63], null);
   assert.ok(lab.game.board[62] !== null);
   assert.equal(lab.count, 38);
+  const initialProfile = await gameData("alanblox.profile.v1");
+  await click("#open-board");
+  await until('document.querySelector("#result").textContent.includes("witness trays")');
+  const opening = await evaluate('document.querySelector("#sandbox").contentWindow.alanbloxLab.snapshot().game');
+  assert.deepEqual([opening.score, opening.combo, opening.comboWindow], [0, 0, 0]);
+  assert.equal(opening.hand.length, 3);
+  assert.deepEqual(await gameData("alanblox.profile.v1"), initialProfile);
+  await click("#v3-compare");
+  await until('document.querySelector("#result").textContent.includes("V3 solvable")');
+
   await click("#monitor-performance");
   await evaluate(`(() => {
     const limit = document.querySelector("#particle-limit");

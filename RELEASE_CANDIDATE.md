@@ -1,12 +1,18 @@
-# AlanBlox 0.8.0-rc.3
+# AlanBlox 0.8.0-rc.4
 
-Phase 8.2 builds on the approved Phase 8.1 release and its [stationary screens and continuous dragging](docs/phase-8-1/INPUT.md). It includes all 48 Adventure levels, the original 11 Daily puzzles with their date mapping, and the four tutorial lessons. Classic still uses Generation V2 and the existing placement geometry, scoring, combo, and all-clear rules.
+Phase 8.3 adds isolated Classic balance and mobile diagnostic experiments to the approved Phase 8.2 game. Normal Classic uses the empty opening, original score rules and Generation V2 while the experiments await developer review. The release includes all 48 Adventure levels, 11 Daily puzzles and the original tutorial.
+
+## Phase 8.3 release verification
+
+The 221-test baseline passed before implementation. The release passed 230 automated tests and both Adventure witness replayers. Independent validation checked 10,000 V2 hands, 10,000 V3 hands and 10,000 generated openings. There were zero invalid deals or timeouts returned in the dealer benchmarks and zero opening fallbacks. Browser verification checked the stationary gameplay paths, trusted lab isolation and the shell 15 to 16 upgrade. The new diagnostic downloaded a report over a local HTTPS project URL. The app saves, settings, scores and offline routes survived the upgrade.
+
+[Classic balance and adoption recommendation](CLASSIC_BALANCE.md) · [Device performance lab and captures](docs/phase-8-3/PERFORMANCE.md) · [iOS haptics](NATIVE_IOS.md) · [Checkpoint log](TASK_PROGRESS.md)
 
 ## Phase 8.2 release verification
 
 Phase 8.2 uses the six developer-supplied screens as layout references. Alan Studio and AlanBlox appear on coordinated blue screens, the menu has two prominent play buttons, and default Classic uses a timber frame and a warm playfield. Settings keeps its own scroll. Quick material selection is available during Classic, with the full collection separate. Touch pickup takes 44 ms while the preview and drop continue to share the same logical origin. [Screenshot audit](docs/phase-8-2/VISUAL.md) · [Before and after](docs/phase-8-2/SCREENS.md)
 
-The current suite passed 221 automated tests, replayed 48 Adventure solutions, and validated 10,000 solvable hands. Chromium checked eight screen sizes, touch and keyboard paths, material application and reload, and the shell 14 to 15 upgrade. Physical devices and exact reference parity remain open. [Performance, browser coverage and limitations](docs/phase-8-2/VERIFICATION.md)
+The Phase 8.2 suite passed 221 automated tests, replayed 48 Adventure solutions, and validated 10,000 solvable hands. Chromium checked eight screen sizes, touch and keyboard paths, material application and reload, and the shell 14 to 15 upgrade. Physical devices and exact reference parity remain open. [Performance, browser coverage and limitations](docs/phase-8-2/VERIFICATION.md)
 
 The sections below include historical Phase 8 and 8.1 measurements for comparison.
 

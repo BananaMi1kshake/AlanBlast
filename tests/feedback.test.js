@@ -60,3 +60,17 @@ test("rapid vibration is throttled, major cues take priority and mute cancels ac
   assert.equal(calls.length, 3);
   assert.equal(calls[2], 0);
 });
+
+
+test("native adapters can handle pickup and UI while the web adapter leaves those cues to sound", () => {
+  const events = [];
+  const backend = { configure() {}, play(name) { events.push(name); } };
+  const audio = { configure() {}, play() {} };
+  const feedback = createFeedback(audio, backend, {});
+  feedback.cue("pickup");
+  feedback.cue("ui");
+  assert.deepEqual(events, ["pickup", "ui"]);
+  const web = createHaptics({ device: { vibrate() { assert.fail("Unexpected web pulse"); } } });
+  assert.equal(web.play("pickup"), false);
+  assert.equal(web.play("ui"), false);
+});

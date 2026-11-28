@@ -122,8 +122,8 @@ function emptyOpening(random, fallback) {
 }
 
 export function generateOpening({ random = Math.random, band } = {}) {
-  const roll = random() * 100;
-  band ??= roll < 20 ? "empty" : roll < 50 ? "light" : roll < 80 ? "medium" : "dense";
+  let roll = random() * Object.values(OPENING_BANDS).reduce((sum, weight) => sum + weight, 0);
+  band ??= Object.keys(OPENING_BANDS).find(key => (roll -= OPENING_BANDS[key]) < 0) ?? "empty";
   if (!Object.hasOwn(OPENING_BANDS, band)) throw new RangeError("Unknown opening band");
   if (band === "empty") return emptyOpening(random, false);
 

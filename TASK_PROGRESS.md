@@ -8,4 +8,4 @@ Base `65cbea9` (0.8.0-rc.3). Experiments are isolated from normal Classic saves,
 - [x] Constructive V3 and balance simulations. 10,000 V3 hands independently verified; four 72-session cells and two score-aware samples recorded.
 - [x] Mobile performance laboratory and renderer comparison. Controlled board paint A/B measured in Chromium; actual Safari and device capture remain open.
 - [x] Haptics diagnostics and future native interface documentation. Standard requests and direct native switch taps are isolated; no production workaround.
-- [ ] Final regression and release documentation
+- [x] Final regression and release documentation. 230 tests passed; Chromium input and local HTTPS diagnostics passed; shell 15 → 16 preserved saves and opened offline.

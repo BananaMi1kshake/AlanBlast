@@ -154,7 +154,7 @@ See the [Phase 7 guide](PHASE_7.md) for rules, backup format, screenshots, and t
 - [x] Save recovery, offline upgrade checks, and visual preview tools
 - [x] Portable backups and release verification
 
-See [release candidate 0.8.0-rc.3](RELEASE_CANDIDATE.md) for the visual review, screenshots, deployment steps, and device checklist.
+See [release candidate 0.8.0-rc.4](RELEASE_CANDIDATE.md) for the visual review, screenshots, deployment steps, and device checklist.
 
 ### Phase 8.1 — Mobile interaction and screen layout
 
@@ -174,6 +174,14 @@ See [release candidate 0.8.0-rc.3](RELEASE_CANDIDATE.md) for the visual review, 
 - [x] Quicker touch pickup and verified offline upgrade
 
 [Screenshot audit](docs/phase-8-2/VISUAL.md) · [Before and after](docs/phase-8-2/SCREENS.md) · [Verification and measurements](docs/phase-8-2/VERIFICATION.md)
+
+### Phase 8.3 — Classic balance and iPhone diagnostics
+
+- [x] Seeded opening templates, a reference fixture, and independently replayed opening witnesses
+- [x] Five Classic scoring probes and an experimental constructive V3 dealer
+- [x] HTTPS-accessible renderer and haptics labs with local reports
+
+Normal Classic uses the approved empty start, current scoring and V2. The [Classic balance study](CLASSIC_BALANCE.md) includes the 10,000-opening validation, scoring tables and seeded simulations. The [mobile performance lab](docs/phase-8-3/PERFORMANCE.md) documents the HTTPS project path and comparison results. The [iPhone haptics audit](NATIVE_IOS.md) covers browser support and a potential native wrapper.
 
 ### Release testing
 
@@ -269,7 +277,7 @@ AI development agents should refer to `AGENTS.md` for project-specific requireme
 
 ## Project Status
 
-Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.3. See the [release notes](RELEASE_CANDIDATE.md) for verification and open device testing.
+Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.4. See the [release notes](RELEASE_CANDIDATE.md) for verification and open device testing.
 
 ## Disclaimer
 

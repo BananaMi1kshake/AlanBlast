@@ -38,7 +38,9 @@ function witnessStates(opening, witness) {
 self.addEventListener("message", ({ data: { game, action, options } }) => {
   if (action === "opening") {
     const { witness, band, fallback, ...opening } = generateOpening({ random: randomFrom(options.seed) });
-    self.postMessage({ opening: { band, fallback, trays: witness.length }, states: witnessStates(opening, witness) });
+    const { theme, material, palette } = game;
+    const configured = { ...opening, theme, material, palette };
+    self.postMessage({ opening: { band, fallback, trays: witness.length }, states: witnessStates(configured, witness) });
     return;
   }
   if (action === "plan") {
