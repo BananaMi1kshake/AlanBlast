@@ -24,7 +24,7 @@
         <section aria-label="Scenario controls">
           <form id="state">
             <label>Scenario <select id="preset">
-              <option value="empty">Empty board</option><option value="demo">Shape and material sample</option>
+              <option value="reference">Developer reference opening</option><option value="empty">Empty board</option><option value="demo">Shape and material sample</option>
               <option value="row">Single line</option><option value="intersection">Intersecting clears</option>
               <option value="all">Full-board clear</option><option value="edge">Exact-fit five-cell bar</option>
             </select></label>
@@ -84,6 +84,7 @@
             <div id="weights"></div>
             <label>Witness goal <select id="goal"></select></label>
             <div class="actions">
+              <button type="button" id="open-board">Generate opening</button>
               <button type="button" id="inspect">Inspect current hand</button>
               <button type="button" id="deal">Deal V2</button>
               <button type="button" id="compare">Compare V1 and V2</button>

@@ -1,3 +1,4 @@
+import { referenceOpening } from "./classic-openings.js";
 import { bindInputLab } from "./input-lab.js";
 import { SEARCH_GOALS } from "../js/solver.js";
 import { STRATEGY_WEIGHTS } from "../js/generator.js";
@@ -84,6 +85,7 @@ function write(game) {
 }
 
 function preset(type) {
+  if (type === "reference") return write(referenceOpening());
   const game = { ...createGame(), hand: [0, 25, 26] };
   if (["row", "intersection", "all"].includes(type)) {
     for (let y = 0; y < SIZE; y++) {
@@ -141,6 +143,17 @@ function apply() {
   } catch (error) { result.textContent = error.message; }
 }
 
+function showStep(state, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    frameAPI()?.load(state, { holdDeal: true });
+    write(state);
+  });
+  $("steps").append(button);
+}
+
 function analyze(action) {
   let game;
   try { game = read(); } catch (error) { result.textContent = error.message; return; }
@@ -160,7 +173,15 @@ function analyze(action) {
   result.textContent = "Searching…";
   request.onmessage = ({ data }) => {
     if (worker !== request) return;
-    const { generations, inspection, states, completions } = data;
+    const { generations, inspection, states, completions, opening } = data;
+    if (opening) {
+      result.textContent = `${opening.band} opening · ${opening.trays} witness trays${opening.fallback ? " · empty fallback" : ""}. Steps beyond the revealed opening are a replay, independent of subsequent live deals.`;
+      frameAPI()?.load(states[0]);
+      write(states[0]);
+      states.forEach((state, i) => showStep(state, i ? `Witness step ${i}` : "Opening board"));
+      request.terminate();
+      return;
+    }
     const lines = [];
     for (const generation of generations) {
       const { version, status, ms, stats, hand } = generation;
@@ -178,16 +199,7 @@ function analyze(action) {
       if (inspection.sequence) {
         lines.push(`Minimum ${inspection.minimumOccupied}, final ${inspection.finalOccupied}, reduction ${inspection.reduction}.`);
         lines.push(...inspection.sequence.map(({ id, x, y }, i) => `${i + 1}. ${SHAPES[id].name} at column ${x + 1}, row ${y + 1}`));
-        states.forEach((state, i) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = i ? `Step ${i}` : "Start board";
-          button.addEventListener("click", () => {
-            frameAPI()?.load(state, { holdDeal: true });
-            write(state);
-          });
-          $("steps").append(button);
-        });
+        states.forEach((state, i) => showStep(state, i ? `Step ${i}` : "Start board"));
       }
     }
     result.textContent = lines.join("\n");
@@ -214,6 +226,7 @@ $("reset").addEventListener("click", () => {
   preset("empty");
   iframe.contentWindow.location.reload();
 });
+$("open-board").addEventListener("click", () => analyze("opening"));
 $("inspect").addEventListener("click", () => analyze("inspect"));
 $("deal").addEventListener("click", () => analyze("deal"));
 $("compare").addEventListener("click", () => analyze("compare"));

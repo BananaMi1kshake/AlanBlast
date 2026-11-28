@@ -2,6 +2,7 @@ import { placePiece } from "../js/game.js";
 import { generateExperimental } from "../js/experimental-generator.js";
 import { generateHandV2 } from "../js/generator.js";
 import { generateHand, searchHand } from "../js/solver.js";
+import { generateOpening } from "./classic-openings.js";
 import { inspectSequences } from "./analysis-core.js";
 import { randomFrom } from "./player-strategies.js";
 
@@ -15,6 +16,23 @@ function deal(game, version, { seed, strategy, weights }) {
 }
 
 self.addEventListener("message", ({ data: { game, action, options } }) => {
+  if (action === "opening") {
+    const { witness, band, fallback, ...opening } = generateOpening({ random: randomFrom(options.seed) });
+    const states = [opening];
+    let step = opening;
+    for (const [index, tray] of witness.entries()) {
+      if (index) {
+        step = { ...step, hand: tray.hand };
+        states.push(step);
+      }
+      for (const { id, x, y } of tray.sequence) {
+        step = placePiece(step, step.hand.indexOf(id), x, y).game;
+        states.push(step);
+      }
+    }
+    self.postMessage({ opening: { band, fallback, trays: witness.length }, states });
+    return;
+  }
   const generations = action === "compare"
     ? [deal(game, "v1", options), deal(game, "v2", options)]
     : action === "experiment" ? [deal(game, "v2", options), deal(game, "experimental", options)]
