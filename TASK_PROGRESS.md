@@ -6,6 +6,6 @@ Base `65cbea9` (0.8.0-rc.3). Experiments are isolated from normal Classic saves,
 - [x] Starting board construction and independent validation. 10,000 seeded openings and their recorded continuations passed independent replay.
 - [x] Scoring experiments and identical-transcript comparison. Lab witness replay shows five model breakdowns; production scoring is untouched.
 - [x] Constructive V3 and balance simulations. 10,000 V3 hands independently verified; four 72-session cells and two score-aware samples recorded.
-- [ ] Mobile performance laboratory and renderer comparison
+- [x] Mobile performance laboratory and renderer comparison. Controlled board paint A/B measured in Chromium; actual Safari and device capture remain open.
 - [ ] Haptics diagnostics and future native interface documentation
 - [ ] Final regression and release documentation

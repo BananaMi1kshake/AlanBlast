@@ -1,5 +1,5 @@
 const prefix = `alanblox:${self.registration.scope}:shell-`;
-const cacheName = `${prefix}15`;
+const cacheName = `${prefix}16`;
 const shell = [
   "./index.html",
   "./play.html",

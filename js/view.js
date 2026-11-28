@@ -68,6 +68,7 @@ export function createView(motion) {
   let previewColor;
   let focused = 0;
   let paint;
+  let boardLayer;
   const sceneProperties = ["--scene-glow", "--scene-top", "--scene-bottom", "--world-detail", "--world-size"];
 
   function stopThemeFade() {
@@ -115,6 +116,7 @@ export function createView(motion) {
       if (changed & PREVIEW.line) cells[i].classList.toggle("preview-line", !!(flags & PREVIEW.line));
       previews[i] = flags;
     }
+    boardLayer?.preview(previews, valid ? shape?.color : undefined);
     return valid;
   }
 
@@ -177,6 +179,7 @@ export function createView(motion) {
     if (game.theme !== previous?.theme || game.material !== previous?.material || game.palette !== previous?.palette) {
       setTheme(game, !!previous && !motion.matches);
     }
+    boardLayer?.update(game);
     clearNotice.hidden = !fullBoardClear;
     const changed = fullBoardClear && game.material !== previous?.material;
     const name = changed ? ` · ${MATERIALS[game.material].name}` : "";
@@ -204,6 +207,11 @@ export function createView(motion) {
     },
     effects: options => effects.configure(options),
     particleCount: effects.particleCount,
+    useBoardLayer(next) {
+      boardLayer?.destroy();
+      boardLayer = next;
+      if (previous) next?.update(previous);
+    },
     announce(message) { status.textContent = message; },
     select(slot) {
       slots.forEach((button, index) => button.setAttribute("aria-pressed", String(index === slot)));
