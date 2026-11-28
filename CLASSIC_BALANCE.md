@@ -42,3 +42,32 @@ For the supplied fixture, place ID 17 at (4,3), ID 18 at (0,5), then ID 15 at (0
 | Seven per pair | 165 | 100 | 4, 8, 278 | 92.67 | 46.33 |
 
 Keep current rules until human play and verified reference transcripts support calibration. Seven per pair is the smallest candidate for further concurrency testing. Production saves retain their original score interpretation. A future accepted rule change should store its version per Classic run and per record, let legacy runs finish under their saved version, and maintain legacy achievements and statistics.
+
+## What limits all-clears
+
+The V2 baseline drew an all-clear goal 294 times and delivered 11. V2 first proposes a solvable tray, checks the requested goal on a bounded candidate set, and may try a constructive search. A completed objective search can rule out a goal on that particular hand. An exhausted check budget leaves its answer unknown. Repeated failures among sampled hands are evidence of a low hit rate, with no general proof over the shape catalog. Scattered blockers and mismatched line-union cell counts can make some placements poor cleanup starting points. A player may also choose a legal move that breaks an available witness. Higher weights only allocate more of the same search. Neither a delivered goal nor an independent opportunity count measures actual player clears.
+
+## Experimental V3 policy
+
+V3 keeps 40% standard, 20% cleanup and 10% all-clear. It splits the earlier 30% for lines evenly between single-or-more lines and explicit simultaneous lines. For line and cleanup goals it considers the first 12 unique orientations from the shuffled stream, with precomputed occupancy masks, a five-state beam, and at most 8,400 placement checks. It clears row/column unions immediately in each simulated state. It favors lower occupation and line rewards, penalizes single cells and distant bag positions, and allows at most one single in a beam hand. All-clear reserves up to 26,000 constructive line-cover and beam checks. A complete witness certifies a constructed tray. V2 is the fallback, including V2's usual distinction between an exhausted search and a proof. Failed searches do not rearrange any revealed tray. A separate lab action tries a bounded two-tray all-clear and displays each explicitly recorded future deal.
+
+The dealer reads board, bag, fixed strategy weights, and the RNG stream. The simulator's score-aware player policy is separate. The two-hand tool explores a counterfactual continuation for the developer. Free play continues with ordinary deals.
+
+## Seeded balance results
+
+Each configuration used 12 independent seeds for each of six policies (random, greedy, combo-focused, cleanup-focused, solver-informed, all-clear-focused), capped at 300 accepted moves. The same seed schedule and handcrafted opening generator were used across paired configurations. Later bags and positions diverge as decisions change. All-clear opportunity uses up to 16,000 checks per hand. Unknowns are tracked separately. Capped runs are right-censored. These are heuristic player policies.
+
+| Dealer / start | Hands | Confirmed all-clear opportunities | Unknown | Actual all-clears | Sessions with none / 72 | Multi-line moves | Reached cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| V2 / empty | 3,540 | 2 (0.06%) | 324 | 0 | 72 | 272 | 25 |
+| V2 / varied | 3,681 | 27 (0.73%) | 380 | 22 | 50 | 308 | 27 |
+| V3 / empty | 3,402 | 5 (0.15%) | 383 | 5 | 67 | 271 | 25 |
+| V3 / varied | 3,756 | 31 (0.83%) | 459 | 29 | 48 | 340 | 28 |
+
+The observed improvement is driven mainly by the opening geometry. V3 layered a small improvement over that baseline and fell back to V2 997 times with empty starts and 1,127 times with varied starts. Variation in the rate of unknown opportunities limits inference. Maximum reached combo was 65 on V2/empty. The best observed score with current rules was 33,170 in that configuration. Hundreds of thousands were outside this sample. The detailed results contain score p10/median/p90, capped sessions and game-over reasons, lines per 100 placements, cleared combo distributions, first and repeat timing, material visits, board occupancy, all orientation counts, single-cell rates, sampled distinct paths and per-strategy dealer latency. Alternate scoring models replay the same transcript; the two score-aware runs vary the combo heuristics as well. [Detailed seeded results](docs/phase-8-3/balance-results.json)
+
+Reproduce with `node scripts/simulate-balance.js v2|v3 empty|varied 12 300`. For the score-aware followups append `pairs7` to V2/empty or `quadratic300` to V3/varied. With the benchmark board distribution, `node scripts/benchmark-hands.js v3` independently validated 10,000 dealt hands, 20 each of four delivered objectives, and 250 full-board impossibility controls. Zero invalid hands or timeouts escaped. V3 used 3,859 constructive fallbacks and averaged 0.884 ms, with p95 4.579 ms and maximum 25.396 ms. Live-session timings in the results reflect different board mixes and parallel jobs on the cloud host.
+
+### Recommendation
+
+Keep the approved empty start, current scoring, and V2 in production. Test a narrower, optional set of lighter openings with fewer pre-cleared lanes and broader orientation variety. The current template study makes short-term clears available, with a pronounced bar bias and a guaranteed planned clear for every occupied opening. V3 earns further laboratory work on multi-line and cleanup ranking, particularly whether the extra search cost buys repeat all-clears after the opening. Seven per pair is a narrower scoring probe than the quadratic models. Run physical player trials before proposing any new production rules.

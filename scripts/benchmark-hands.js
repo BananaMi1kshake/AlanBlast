@@ -4,11 +4,12 @@ import { SHAPES, SIZE } from "../js/pieces.js";
 import { generateHand } from "../js/solver.js";
 import { generateExperimental } from "../js/experimental-generator.js";
 import { generateHandV2 } from "../js/generator.js";
+import { generateHandV3 } from "../tools/constructive-dealer.js";
 import { clearLines, referenceSolves } from "../tests/reference-solver.js";
 
 const version = process.argv[2] ?? "v1";
-if (!["v1", "v2", "experimental"].includes(version)) throw new Error("Use v1, v2, or experimental.");
-const generate = { v1: generateHand, v2: generateHandV2, experimental: generateExperimental }[version];
+if (!["v1", "v2", "v3", "experimental"].includes(version)) throw new Error("Use v1, v2, v3, or experimental.");
+const generate = { v1: generateHand, v2: generateHandV2, v3: generateHandV3, experimental: generateExperimental }[version];
 let seed = 20251127;
 function random() {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -52,6 +53,7 @@ const timings = [];
 const report = [];
 const validatedGoals = {};
 let goalFallbacks = 0;
+let v3Fallbacks = 0;
 for (const [name, cases, makeBoard] of scenarios) {
   let remainder = [];
   const counts = { cases, generated: 0, rejected: 0, fallbacks: 0, provenImpossible: 0, invalid: 0, timeouts: 0 };
@@ -63,6 +65,7 @@ for (const [name, cases, makeBoard] of scenarios) {
     elapsed.push(performance.now() - start);
     counts.rejected += result.stats.rejected;
     counts.fallbacks += result.stats.fallbacks;
+    v3Fallbacks += Number(!!result.stats.v2Fallback);
     if (result.status === "solvable") {
       counts.generated++;
       remainder = result.bag;
@@ -102,6 +105,7 @@ distribution.forEach((count, index) => {
 });
 console.table([...report, { scenario: "Total", ...totals, ...latency(timings) }]);
 console.log("Independent objective checks", validatedGoals, "goal fallbacks:", goalFallbacks);
+if (version === "v3") console.log("V3 constructive fallbacks to V2:", v3Fallbacks);
 console.log("Filtered piece counts by size", bySize);
 console.log("Filtered piece counts by orientation");
 for (const [id, shape] of SHAPES.entries()) console.log(`${shape.name}: ${distribution[id]}`);

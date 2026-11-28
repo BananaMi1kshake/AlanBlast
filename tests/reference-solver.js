@@ -27,7 +27,8 @@ export function referenceSolves(board, hand, { fixedOrder = false, clear = true,
           const rest = remaining.filter((_, index) => index !== slot);
           const next = clear ? clearLines(placed) : placed;
           const hit = goal === "allClear" ? next.every(cell => cell === null)
-            : goal === "line" && count(next) < count(placed);
+            : goal === "multiLine" ? count(placed) - count(next) >= 2 * SIZE - 1
+              : goal === "line" && count(next) < count(placed);
           if (search(next, rest, seen || hit)) return true;
         }
       }

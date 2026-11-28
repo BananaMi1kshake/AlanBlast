@@ -24,7 +24,7 @@ for (const [id, profile] of Object.entries(MATERIALS)) option($("material"), id,
 for (const [id, world] of Object.entries(WORLDS)) option($("world"), id, world.name);
 const labels = {
   standard: "Standard", completion: "Any complete hand", line: "Line clear", cleanup: "Board cleanup",
-  reduction: "Maximum final reduction", minimum: "Minimum at any step", allClear: "All-clear",
+  multiLine: "Simultaneous lines", reduction: "Maximum final reduction", minimum: "Minimum at any step", allClear: "All-clear",
 };
 for (const [id, value] of Object.entries(STRATEGY_WEIGHTS)) {
   option($("strategy"), id, labels[id]);
@@ -39,6 +39,7 @@ for (const [id, value] of Object.entries(STRATEGY_WEIGHTS)) {
   label.append(input);
   $("weights").append(label);
 }
+option($("strategy"), "multiLine", labels.multiLine);
 for (const goal of SEARCH_GOALS) option($("goal"), goal, labels[goal]);
 $("goal").value = "allClear";
 const slots = Array.from({ length: 3 }, (_, slot) => {
@@ -173,7 +174,7 @@ function analyze(action) {
   result.textContent = "Searching…";
   request.onmessage = ({ data }) => {
     if (worker !== request) return;
-    const { generations, inspection, states, completions, opening, scoring } = data;
+    const { generations, inspection, states, completions, opening, scoring, plan } = data;
     if (opening) {
       result.textContent = `${opening.band} opening · ${opening.trays} witness trays${opening.fallback ? " · empty fallback" : ""}. Steps beyond the revealed opening are a replay, independent of subsequent live deals.`;
       frameAPI()?.load(states[0]);
@@ -182,14 +183,22 @@ function analyze(action) {
       request.terminate();
       return;
     }
+    if (plan !== undefined) {
+      result.textContent = plan ? `Witnessed all-clear in ${plan} tray(s). Steps include future experimental deals.`
+        : "No plan found within this bounded search.";
+      states.forEach((state, i) => showStep(state, `Plan step ${i}`));
+      request.terminate();
+      return;
+    }
     const lines = [];
     for (const generation of generations) {
       const { version, status, ms, stats, hand } = generation;
       lines.push(`${version.toUpperCase()} ${status} in ${ms.toFixed(2)} ms, ${stats.rejected} rejected, ${stats.fallbacks} solvability fallbacks.`);
       if (version !== "v1") lines.push(`Requested ${labels[stats.requested]}. Delivered ${labels[stats.delivered]}${stats.guided ? " by guided search" : ""}. ${stats.goalTimeouts} goal budgets exhausted.`);
+      if (stats.v2Fallback) lines.push(`V2 fallback · ${stats.guideStatus} · ${stats.guideChecks} checks.`);
       if (hand) lines.push(hand.map(id => SHAPES[id].name).join(", "));
     }
-    if (action === "deal" && generations[0].status === "solvable") {
+    if (["deal", "v3-deal"].includes(action) && generations[0].status === "solvable") {
       frameAPI()?.load(states[0]);
       write(states[0]);
     }
@@ -233,13 +242,16 @@ $("reset").addEventListener("click", () => {
   preset("empty");
   iframe.contentWindow.location.reload();
 });
+$("v3-deal").addEventListener("click", () => analyze("v3-deal"));
+$("v3-compare").addEventListener("click", () => analyze("v3-compare"));
+$("plan").addEventListener("click", () => analyze("plan"));
 $("open-board").addEventListener("click", () => analyze("opening"));
 $("inspect").addEventListener("click", () => analyze("inspect"));
 $("deal").addEventListener("click", () => analyze("deal"));
 $("compare").addEventListener("click", () => analyze("compare"));
 $("experiment").addEventListener("click", () => analyze("experiment"));
 $("strategy").addEventListener("change", event => {
-  $("goal").value = event.target.value === "standard" ? "completion" : event.target.value || "allClear";
+  $("goal").value = ["standard", "multiLine"].includes(event.target.value) ? "completion" : event.target.value || "allClear";
 });
 iframe.addEventListener("load", () => { if (frameAPI()) apply(); });
 bindInputLab(iframe, frameAPI, write);
