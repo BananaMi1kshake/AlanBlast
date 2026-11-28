@@ -1,3 +1,4 @@
+import { referenceOpening } from "./classic-openings.js";
 import { bindInputLab } from "./input-lab.js";
 import { SEARCH_GOALS } from "../js/solver.js";
 import { STRATEGY_WEIGHTS } from "../js/generator.js";
@@ -23,7 +24,7 @@ for (const [id, profile] of Object.entries(MATERIALS)) option($("material"), id,
 for (const [id, world] of Object.entries(WORLDS)) option($("world"), id, world.name);
 const labels = {
   standard: "Standard", completion: "Any complete hand", line: "Line clear", cleanup: "Board cleanup",
-  reduction: "Maximum final reduction", minimum: "Minimum at any step", allClear: "All-clear",
+  multiLine: "Simultaneous lines", reduction: "Maximum final reduction", minimum: "Minimum at any step", allClear: "All-clear",
 };
 for (const [id, value] of Object.entries(STRATEGY_WEIGHTS)) {
   option($("strategy"), id, labels[id]);
@@ -38,6 +39,7 @@ for (const [id, value] of Object.entries(STRATEGY_WEIGHTS)) {
   label.append(input);
   $("weights").append(label);
 }
+option($("strategy"), "multiLine", labels.multiLine);
 for (const goal of SEARCH_GOALS) option($("goal"), goal, labels[goal]);
 $("goal").value = "allClear";
 const slots = Array.from({ length: 3 }, (_, slot) => {
@@ -84,6 +86,7 @@ function write(game) {
 }
 
 function preset(type) {
+  if (type === "reference") return write(referenceOpening());
   const game = { ...createGame(), hand: [0, 25, 26] };
   if (["row", "intersection", "all"].includes(type)) {
     for (let y = 0; y < SIZE; y++) {
@@ -141,6 +144,17 @@ function apply() {
   } catch (error) { result.textContent = error.message; }
 }
 
+function showStep(state, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    frameAPI()?.load(state, { holdDeal: true });
+    write(state);
+  });
+  $("steps").append(button);
+}
+
 function analyze(action) {
   let game;
   try { game = read(); } catch (error) { result.textContent = error.message; return; }
@@ -160,15 +174,31 @@ function analyze(action) {
   result.textContent = "Searching…";
   request.onmessage = ({ data }) => {
     if (worker !== request) return;
-    const { generations, inspection, states, completions } = data;
+    const { generations, inspection, states, completions, opening, scoring, plan } = data;
+    if (opening) {
+      result.textContent = `${opening.band} opening · ${opening.trays} witness trays${opening.fallback ? " · empty fallback" : ""}. Steps beyond the revealed opening are a replay, independent of subsequent live deals.`;
+      frameAPI()?.load(states[0]);
+      write(states[0]);
+      states.forEach((state, i) => showStep(state, i ? `Witness step ${i}` : "Opening board"));
+      request.terminate();
+      return;
+    }
+    if (plan !== undefined) {
+      result.textContent = plan ? `Witnessed all-clear in ${plan} tray(s). Steps include future experimental deals.`
+        : "No plan found within this bounded search.";
+      states.forEach((state, i) => showStep(state, `Plan step ${i}`));
+      request.terminate();
+      return;
+    }
     const lines = [];
     for (const generation of generations) {
       const { version, status, ms, stats, hand } = generation;
       lines.push(`${version.toUpperCase()} ${status} in ${ms.toFixed(2)} ms, ${stats.rejected} rejected, ${stats.fallbacks} solvability fallbacks.`);
       if (version !== "v1") lines.push(`Requested ${labels[stats.requested]}. Delivered ${labels[stats.delivered]}${stats.guided ? " by guided search" : ""}. ${stats.goalTimeouts} goal budgets exhausted.`);
+      if (stats.v2Fallback) lines.push(`V2 fallback · ${stats.guideStatus} · ${stats.guideChecks} checks.`);
       if (hand) lines.push(hand.map(id => SHAPES[id].name).join(", "));
     }
-    if (action === "deal" && generations[0].status === "solvable") {
+    if (["deal", "v3-deal"].includes(action) && generations[0].status === "solvable") {
       frameAPI()?.load(states[0]);
       write(states[0]);
     }
@@ -178,16 +208,14 @@ function analyze(action) {
       if (inspection.sequence) {
         lines.push(`Minimum ${inspection.minimumOccupied}, final ${inspection.finalOccupied}, reduction ${inspection.reduction}.`);
         lines.push(...inspection.sequence.map(({ id, x, y }, i) => `${i + 1}. ${SHAPES[id].name} at column ${x + 1}, row ${y + 1}`));
-        states.forEach((state, i) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = i ? `Step ${i}` : "Start board";
-          button.addEventListener("click", () => {
-            frameAPI()?.load(state, { holdDeal: true });
-            write(state);
-          });
-          $("steps").append(button);
-        });
+        states.forEach((state, i) => showStep(state, i ? `Step ${i}` : "Start board"));
+      }
+    }
+    if (scoring) {
+      lines.push("", "Same witness under each scoring model");
+      for (const [label, entry] of Object.entries(scoring)) {
+        lines.push(`${label} · total ${entry.total} · cells ${entry.blocks} · lines ${entry.base} · combo ${entry.extra} · bonus ${entry.bonus}`);
+        lines.push(`  Progress ${entry.progression.join(" → ")} · ${entry.pointsPerMove.toFixed(2)} per move${entry.pointsPerLine === null ? "" : ` · ${entry.pointsPerLine.toFixed(2)} per line`}`);
       }
     }
     result.textContent = lines.join("\n");
@@ -214,12 +242,16 @@ $("reset").addEventListener("click", () => {
   preset("empty");
   iframe.contentWindow.location.reload();
 });
+$("v3-deal").addEventListener("click", () => analyze("v3-deal"));
+$("v3-compare").addEventListener("click", () => analyze("v3-compare"));
+$("plan").addEventListener("click", () => analyze("plan"));
+$("open-board").addEventListener("click", () => analyze("opening"));
 $("inspect").addEventListener("click", () => analyze("inspect"));
 $("deal").addEventListener("click", () => analyze("deal"));
 $("compare").addEventListener("click", () => analyze("compare"));
 $("experiment").addEventListener("click", () => analyze("experiment"));
 $("strategy").addEventListener("change", event => {
-  $("goal").value = event.target.value === "standard" ? "completion" : event.target.value || "allClear";
+  $("goal").value = ["standard", "multiLine"].includes(event.target.value) ? "completion" : event.target.value || "allClear";
 });
 iframe.addEventListener("load", () => { if (frameAPI()) apply(); });
 bindInputLab(iframe, frameAPI, write);

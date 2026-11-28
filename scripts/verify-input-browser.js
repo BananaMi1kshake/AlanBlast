@@ -428,7 +428,7 @@ async function verify(socket) {
     );
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: standalone.identifier });
   await until(
-    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-15")))',
+    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-16")))',
   );
   await send("Network.emulateNetworkConditions", {
     offline: true,
@@ -550,6 +550,16 @@ async function verify(socket) {
   assert.equal(lab.game.board[63], null);
   assert.ok(lab.game.board[62] !== null);
   assert.equal(lab.count, 38);
+  const initialProfile = await gameData("alanblox.profile.v1");
+  await click("#open-board");
+  await until('document.querySelector("#result").textContent.includes("witness trays")');
+  const opening = await evaluate('document.querySelector("#sandbox").contentWindow.alanbloxLab.snapshot().game');
+  assert.deepEqual([opening.score, opening.combo, opening.comboWindow], [0, 0, 0]);
+  assert.equal(opening.hand.length, 3);
+  assert.deepEqual(await gameData("alanblox.profile.v1"), initialProfile);
+  await click("#v3-compare");
+  await until('document.querySelector("#result").textContent.includes("V3 solvable")');
+
   await click("#monitor-performance");
   await evaluate(`(() => {
     const limit = document.querySelector("#particle-limit");
@@ -563,6 +573,20 @@ async function verify(socket) {
     data.framesPerSecond > 0 && data.renderMs?.count >= 2 && data.handMs?.count > 0
       && data.effects.particleLimit === 6 && data.activeParticles === 0;
   } catch { false }`);
+  assert.deepEqual(await gameData(save), playerSave);
+  await device(390, 844, true);
+  await scene("tools/performance-lab.html");
+  await until('document.querySelector("#renderer-status")?.textContent === "DOM board active"');
+  await evaluate(`document.querySelector("#renderer").value = "bitmap";
+    document.querySelector("#material").value = "glitter";`);
+  await click("#load");
+  await until('document.querySelector("#renderer-status").textContent === "Canvas board active"');
+  await click("#capture");
+  await pause(220);
+  await click("#capture");
+  const performance = await evaluate(`JSON.parse(document.querySelector("#report").value)`);
+  assert.ok(performance.frameMs.n > 0);
+  assert.ok(performance.bitmapSurfaceBytes > 0);
   assert.deepEqual(await gameData(save), playerSave);
   assert.deepEqual(errors, []);
   console.log(

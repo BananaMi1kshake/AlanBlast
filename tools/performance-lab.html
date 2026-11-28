@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlanBlox Performance Lab</title>
+  <link rel="stylesheet" href="./performance-lab.css">
+  <script type="module" src="./performance-lab.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Performance Lab</h1><p>Drag and place the same pieces in each run. Reports stay on this device.</p></header>
+    <form id="controls">
+      <label>Renderer <select id="renderer"><option value="dom">DOM</option><option value="bitmap">Canvas board</option></select></label>
+      <label>Fixture <select id="fixture"><option value="cross">Intersecting lines</option><option value="all">Full-board clear</option><option value="textured">Textured drag</option></select></label>
+      <label>Material <select id="material"></select></label>
+      <label>Touch clearance <input id="lift" type="number" min="0" max="2.5" step=".05" value="1.15"></label>
+      <label>Pickup (ms) <input id="pickup" type="number" min="0" max="250" value="44"></label>
+      <label>Grab anchor <select id="anchor"><option value="grab">Touched spot</option><option value="center">Center</option></select></label>
+      <label>Preview opacity <input id="opacity" type="number" min=".15" max=".9" step=".01" value=".55"></label>
+      <label>Particle intensity <input id="intensity" type="number" min="0" max="2" step=".1" value="1"></label>
+      <label class="toggle"><input id="reduced" type="checkbox"> Reduced effects</label>
+      <div class="actions"><button id="load" type="submit" disabled>Load fixture</button><button id="capture" type="button" disabled>Start recording</button></div>
+    </form>
+    <p id="renderer-status" role="status">Opening sandbox…</p>
+    <iframe id="preview" src="../play.html?lab=performance" title="Isolated AlanBlox board"></iframe>
+    <label for="report">Diagnostic report</label>
+    <textarea id="report" rows="9" readonly spellcheck="false"></textarea>
+    <button id="export" type="button">Download report</button>
+  </main>
+</body>
+</html>

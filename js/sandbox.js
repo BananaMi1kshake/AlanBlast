@@ -17,3 +17,12 @@ export function previewStorage() {
     || !new URLSearchParams(location.search).has("preview")) return undefined;
   return memoryStorage();
 }
+
+export function isPerformanceFrame(child, parent) {
+  const play = new URL(child);
+  const lab = new URL(parent);
+  return play.searchParams.get("lab") === "performance"
+    && (play.protocol === "https:" || isLoopback(play.hostname))
+    && lab.origin === play.origin
+    && lab.pathname === new URL("./tools/performance-lab.html", play).pathname;
+}

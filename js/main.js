@@ -16,7 +16,7 @@ import { adventureProgress, completedDailyDates, loadProfile, recordGameplay, re
 import { bindMaterialPicker } from "./material-picker.js";
 import { SHAPES } from "./pieces.js";
 import { registerOffline } from "./pwa.js";
-import { isLoopback, memoryStorage } from "./sandbox.js";
+import { isLoopback, isPerformanceFrame, memoryStorage } from "./sandbox.js";
 import { bindSettings, createMotionPreference, loadSettings } from "./settings.js";
 import { createView } from "./view.js";
 
@@ -25,7 +25,13 @@ const RETRY_TIMEOUT = 30000;
 const params = new URLSearchParams(location.search);
 const requestedMode = params.get("mode");
 const sandbox = params.has("lab") || params.has("editor");
-const toolAccess = sandbox && window.parent !== window && isLoopback(location.hostname);
+function hostedLabAccess() {
+  if (window.parent === window || params.get("lab") !== "performance") return false;
+  try { return isPerformanceFrame(location.href, window.parent.location.href); }
+  catch { return false; }
+}
+const performanceLab = hostedLabAccess();
+const toolAccess = sandbox && window.parent !== window && (isLoopback(location.hostname) || performanceLab);
 const buffer = sandbox ? null : createSaveBuffer(browserStorage());
 const storage = sandbox ? memoryStorage() : buffer;
 const $ = id => document.getElementById(id);
@@ -225,6 +231,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
         return input.configure(values);
       },
       tuneEffects: view.effects,
+      ...(performanceLab && { useBoardLayer: view.useBoardLayer }),
       monitor(enabled) {
         diagnostics = enabled ? { render: [], deal: [] } : undefined;
       },

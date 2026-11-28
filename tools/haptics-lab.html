@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlanBlox Haptics Lab</title>
+  <link rel="stylesheet" href="./performance-lab.css">
+  <script type="module" src="./haptics-lab.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Haptics Lab</h1><p>Compare a web vibration request and a native switch tap. Record what you physically felt.</p></header>
+    <section aria-labelledby="vibration-title">
+      <h2 id="vibration-title">Web Vibration API</h2>
+      <p id="vibration-report" role="status"></p>
+      <button type="button" id="pulse">Request a short pulse</button>
+    </section>
+    <section aria-labelledby="switch-title">
+      <h2 id="switch-title">Native switch</h2>
+      <label class="toggle"><input id="native-switch" type="checkbox" switch> Tap this switch yourself</label>
+      <p>Any physical feedback comes from your browser and device.</p>
+    </section>
+    <section aria-labelledby="observation-title">
+      <h2 id="observation-title">Observation</h2>
+      <form id="observations">
+        <label>Vibration request <select name="vibration"><option value="untested">Untested</option><option value="felt">Felt</option><option value="none">None felt</option><option value="unavailable">Unavailable</option></select></label>
+        <label>Native switch <select name="switch"><option value="untested">Untested</option><option value="felt">Felt</option><option value="none">None felt</option><option value="unavailable">Unavailable</option></select></label>
+        <label>Device, OS and browser <input name="device" placeholder="For example, iPhone · iOS · Safari"></label>
+        <div class="actions"><button type="submit">Prepare local report</button></div>
+      </form>
+      <label for="report">Report to copy</label>
+      <textarea id="report" rows="8" readonly></textarea>
+    </section>
+  </main>
+</body>
+</html>

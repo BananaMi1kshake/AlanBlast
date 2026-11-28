@@ -30,7 +30,7 @@ function play(game, { slot, x, y }) {
   return placePiece(game, slot, x, y);
 }
 
-export function choose(game, strategy, random) {
+export function choose(game, strategy, random, score = (_, result) => result.points) {
   const legal = [...legalPlacements(game)];
   if (!legal.length) return null;
   if (strategy === "random") return play(game, legal[Math.floor(random() * legal.length)]);
@@ -41,7 +41,9 @@ export function choose(game, strategy, random) {
     const estimate = strategy === "allClear"
       ? Number(result.fullBoardClear) * 500 - occupied(result.game.board) * 9 + readiness(result.game.board) * 4 + anchorBias * .1
       : strategy === "combo"
-      ? result.points + readiness(result.game.board) * 3 + (lines && game.comboWindow === 1 ? 40 : 0) + anchorBias * .2
+      ? score(game, result) + readiness(result.game.board) * 3 + (lines && game.comboWindow === 1 ? 40 : 0) + anchorBias * .2
+      : strategy === "cleanup"
+      ? -occupied(result.game.board) * 8 + readiness(result.game.board) * 2 + lines * 4 + anchorBias * .1
       : lines * 100 + Number(result.fullBoardClear) * 50 + anchorBias + SHAPES[move.id].cells.length * .1;
     return { result, estimate };
   }).sort((a, b) => b.estimate - a.estimate);
@@ -57,7 +59,8 @@ export function choose(game, strategy, random) {
     for (const candidate of shortlist) {
       let best = 0;
       for (const move of legalPlacements(candidate.result.game)) {
-        best = Math.max(best, play(candidate.result.game, move).points);
+        const previous = candidate.result.game;
+        best = Math.max(best, score(previous, play(previous, move)));
       }
       candidate.estimate += best * .42;
     }
