@@ -173,7 +173,7 @@ function analyze(action) {
   result.textContent = "Searching…";
   request.onmessage = ({ data }) => {
     if (worker !== request) return;
-    const { generations, inspection, states, completions, opening } = data;
+    const { generations, inspection, states, completions, opening, scoring } = data;
     if (opening) {
       result.textContent = `${opening.band} opening · ${opening.trays} witness trays${opening.fallback ? " · empty fallback" : ""}. Steps beyond the revealed opening are a replay, independent of subsequent live deals.`;
       frameAPI()?.load(states[0]);
@@ -200,6 +200,13 @@ function analyze(action) {
         lines.push(`Minimum ${inspection.minimumOccupied}, final ${inspection.finalOccupied}, reduction ${inspection.reduction}.`);
         lines.push(...inspection.sequence.map(({ id, x, y }, i) => `${i + 1}. ${SHAPES[id].name} at column ${x + 1}, row ${y + 1}`));
         states.forEach((state, i) => showStep(state, i ? `Step ${i}` : "Start board"));
+      }
+    }
+    if (scoring) {
+      lines.push("", "Same witness under each scoring model");
+      for (const [label, entry] of Object.entries(scoring)) {
+        lines.push(`${label} · total ${entry.total} · cells ${entry.blocks} · lines ${entry.base} · combo ${entry.extra} · bonus ${entry.bonus}`);
+        lines.push(`  Progress ${entry.progression.join(" → ")} · ${entry.pointsPerMove.toFixed(2)} per move${entry.pointsPerLine === null ? "" : ` · ${entry.pointsPerLine.toFixed(2)} per line`}`);
       }
     }
     result.textContent = lines.join("\n");

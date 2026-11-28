@@ -2,6 +2,7 @@ import { placePiece } from "../js/game.js";
 import { generateExperimental } from "../js/experimental-generator.js";
 import { generateHandV2 } from "../js/generator.js";
 import { generateHand, searchHand } from "../js/solver.js";
+import { moveFacts, replayScores, SCORE_MODELS } from "./classic-scoring.js";
 import { generateOpening } from "./classic-openings.js";
 import { inspectSequences } from "./analysis-core.js";
 import { randomFrom } from "./player-strategies.js";
@@ -44,10 +45,14 @@ self.addEventListener("message", ({ data: { game, action, options } }) => {
     : null;
   const completions = action === "inspect" ? inspectSequences(game) : null;
   const states = [game];
+  const facts = [];
   for (const { id, x, y } of inspection?.sequence ?? []) {
     const result = placePiece(game, game.hand.indexOf(id), x, y);
+    facts.push(moveFacts(game, result));
     game = result.game;
     states.push(game);
   }
-  self.postMessage({ generations, inspection, states, completions });
+  const scoring = facts.length && Object.fromEntries(Object.entries(SCORE_MODELS)
+    .map(([, model]) => [model.label, replayScores(facts, model, states[0])]));
+  self.postMessage({ generations, inspection, states, completions, scoring });
 });

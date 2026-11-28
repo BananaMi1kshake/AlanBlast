@@ -26,3 +26,19 @@ Lab openings partition the seed stream into 20% empty, 30% light, 30% medium and
 `node scripts/validate-openings.js` independently checked 10,000 boards with seed `0x83d009`. Counts were 1,977 empty, 3,036 light, 3,023 medium and 1,964 dense, with 73 occupancy patterns, zero invalid or fallback results, and 0.017 / 0.043 / 0.935 ms generation median / p95 / max. Every occupied opening had a witnessed line on the first move. 1,174 openings had a simultaneous multi-line on their recorded first-tray path. 3,768 had a witnessed first-tray all-clear, and 4,255 more could reach one with the explicit second tray. The lab can replay the measured continuation. Normal post-opening deals remain separate and free play may miss every recorded opportunity. Opening bars dominate the shape distribution and 2,219 of the 30,000 revealed pieces were single cells. Both are reasons to keep these templates experimental.
 
 The supplied 26-cell transcription maps to stable shape IDs 15, 17 and 18. Independent search found a complete sequence, a line-clear sequence and an all-clear sequence. The exact fixture is available as a lab preset.
+
+## Scoring experiments
+
+The gameplay lab applies all candidates to the same witnessed moves. Each report separates placement, base lines, incremental combo, and all-clear points, with score per move and per line. Seven per line pair is a modest concurrency experiment. Quadratic base rewards amplify simultaneous clears more sharply. Bonus candidates of 100, 300 and 500 are design probes.
+
+For the supplied fixture, place ID 17 at (4,3), ID 18 at (0,5), then ID 15 at (0,2), with zero-based anchors. The first two moves clear nothing. The last clears six lines simultaneously and empties the board at combo one. Independent search verified the all-clear. Placement adds 13 in each model and the combo increment over base is zero.
+
+| Candidate | Base line points | All-clear bonus | Score after each move | Per accepted move | Per cleared line |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Current | 135 | 100 | 4, 8, 248 | 82.67 | 41.33 |
+| Quadratic + 100 | 360 | 100 | 4, 8, 473 | 157.67 | 78.83 |
+| Quadratic + 300 | 360 | 300 | 4, 8, 673 | 224.33 | 112.17 |
+| Quadratic + 500 | 360 | 500 | 4, 8, 873 | 291.00 | 145.50 |
+| Seven per pair | 165 | 100 | 4, 8, 278 | 92.67 | 46.33 |
+
+Keep current rules until human play and verified reference transcripts support calibration. Seven per pair is the smallest candidate for further concurrency testing. Production saves retain their original score interpretation. A future accepted rule change should store its version per Classic run and per record, let legacy runs finish under their saved version, and maintain legacy achievements and statistics.

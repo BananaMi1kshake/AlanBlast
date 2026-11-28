@@ -4,7 +4,7 @@ Base `65cbea9` (0.8.0-rc.3). Experiments are isolated from normal Classic saves,
 
 - [x] Research and baseline. `npm run verify:release` passed 221 tests, replayed 48 Adventure witnesses, and independently validated 10,000 V2 hands with zero invalid deals or timeouts. Algorithm p95 was 3.794 ms in cloud Node.
 - [x] Starting board construction and independent validation. 10,000 seeded openings and their recorded continuations passed independent replay.
-- [ ] Scoring experiments and identical-transcript comparison
+- [x] Scoring experiments and identical-transcript comparison. Lab witness replay shows five model breakdowns; production scoring is untouched.
 - [ ] Constructive V3 and balance simulations
 - [ ] Mobile performance laboratory and renderer comparison
 - [ ] Haptics diagnostics and future native interface documentation
