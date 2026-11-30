@@ -1,5 +1,5 @@
 import { CLASSIC_RULES, rulesFor } from "../rules/registry.js";
-import { classicDeal, pendingDeal } from "./deal.js";
+import { classicDeal } from "./deal.js";
 import { createState, isGameOver, needsHand } from "./state.js";
 import { applyDeal, place } from "./transition.js";
 import { validSeed } from "./random.js";
@@ -10,13 +10,17 @@ export function encodeState(game) {
 }
 
 export function replay({ rules = CLASSIC_RULES.id, seed, moves }) {
-  const descriptor = rulesFor(rules);
+  return replayRules(rulesFor(rules), classicDeal, seed, moves);
+}
+
+export function replayRules(descriptor, dealer, seed, moves) {
+  const rules = descriptor.id;
   if (!validSeed(seed) || !Array.isArray(moves)) throw new TypeError("Replay requires a seed and actions");
   let game = { ...createState(), deal: { rules, seed, index: 0 } };
 
   function fill() {
     if (!needsHand(game)) return null;
-    const result = classicDeal(pendingDeal(game));
+    const result = dealer({ ...game.deal, board: game.board, bag: game.bag });
     game = applyDeal(game, result);
     return result.kind === "unresolved" ? result.reason : null;
   }

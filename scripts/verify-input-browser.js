@@ -560,6 +560,52 @@ async function verify(socket) {
   await click("#v3-compare");
   await until('document.querySelector("#result").textContent.includes("V3 solvable")');
 
+  const v4Vector = JSON.parse(await readFile(join(project, "tests/fixtures/v4-replay-v1.json"), "utf8"));
+  const { dealV4 } = await import("../js/dealers/v4.js");
+  const v4Job = { seed: v4Vector.seed, profile: v4Vector.profile, index: 0, board: Array(64).fill(null), bag: [] };
+  const v4First = dealV4(v4Job);
+  await evaluate(`(() => {
+    const preset = document.querySelector("#preset");
+    preset.value = "empty";
+    preset.dispatchEvent(new Event("change"));
+    document.querySelector("#v4-profile").value = "B";
+    document.querySelector("#seed").value = "42";
+  })()`);
+  await click("#v4-compare");
+  await until('document.querySelector("#result").textContent.includes("V2 solvable") && document.querySelector("#result").textContent.includes("V4 B dealt")');
+  await click("#v4-deal");
+  const sandboxGame = 'document.querySelector("#sandbox").contentWindow.alanbloxLab.snapshot()';
+  await until(sandboxGame + '.manualDeals');
+  assert.deepEqual(await evaluate(sandboxGame + '.game.hand'), v4First.hand);
+  assert.deepEqual(await evaluate(sandboxGame + '.game.bag'), v4First.bagAfter);
+  await click("#v4-next");
+  await until('document.querySelector("#result").textContent.includes("Play the three revealed pieces")');
+  const nextBoard = await evaluate(`(() => {
+    const doc = document.querySelector("#sandbox").contentDocument;
+    const api = doc.defaultView.alanbloxLab;
+    for (const { id, x, y } of ${JSON.stringify(v4First.sequence)}) {
+      const slot = api.snapshot().game.hand.indexOf(id);
+      doc.querySelector('#tray button[data-slot="' + slot + '"]').click();
+      doc.querySelector('[data-index="' + (8 * y + x) + '"]').click();
+    }
+    return api.snapshot().game.board;
+  })()`);
+  assert.deepEqual(await evaluate(sandboxGame + '.game.hand'), [null, null, null]);
+  const v4Second = dealV4({ ...v4Job, index: 1, board: nextBoard, bag: v4First.bagAfter });
+  await click("#v4-next");
+  await until('document.querySelector("#result").textContent.includes("deal 1")');
+  assert.deepEqual(await evaluate(sandboxGame + '.game.hand'), v4Second.hand);
+  assert.deepEqual(await gameData(save), playerSave);
+  assert.deepEqual(await gameData("alanblox.profile.v1"), initialProfile);
+  const v4Hash = await evaluate(`(async () => {
+    const { replayV4 } = await import(new URL("../js/dealers/v4.js", location.href));
+    const { encodeState } = await import(new URL("../js/engine/replay.js", location.href));
+    const run = replayV4(${JSON.stringify(v4Vector)});
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(encodeState(run.game)));
+    return Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, "0")).join("");
+  })()`);
+  assert.equal(v4Hash, v4Vector.sha256);
+
   await click("#monitor-performance");
   await evaluate(`(() => {
     const limit = document.querySelector("#particle-limit");
@@ -669,7 +715,7 @@ async function verify(socket) {
   })));
   assert.deepEqual(errors, []);
   console.log(
-    "Chromium passed the seeded shape catalogue, DOM/Canvas geometry, mobile fit, and lab isolation. " +
+    "Chromium passed the seeded shape catalogue, deterministic Classic and V4 replay, worker parity, V4 continuation, DOM/Canvas geometry, mobile fit, and lab isolation. " +
     "Chromium passed touch trajectories and release agreement, portrait/landscape fit in four modes, modal scroll, cancellation, long pieces, reduced motion, mouse, keyboard, simulated standalone, offline, pagination, unsupported vibration, material preview/apply and local lab diagnostics.",
   );
 }

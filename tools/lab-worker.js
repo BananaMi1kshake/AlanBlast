@@ -6,6 +6,7 @@ import { findTwoHandAllClear, generateHandV3 } from "./constructive-dealer.js";
 import { moveFacts, replayScores, SCORE_MODELS } from "./classic-scoring.js";
 import { generateOpening } from "./classic-openings.js";
 import { inspectSequences } from "./analysis-core.js";
+import { seedHex } from "../js/engine/random.js";
 import { randomFrom } from "./player-strategies.js";
 
 function deal(game, version, { seed, strategy, weights }) {
@@ -19,7 +20,7 @@ function deal(game, version, { seed, strategy, weights }) {
   return { ...result, version, ms: performance.now() - start };
 }
 
-function witnessStates(opening, witness) {
+function witnessStates(opening, witness, facts) {
   const states = [opening];
   let step = opening;
   for (const [index, tray] of witness.entries()) {
@@ -28,7 +29,9 @@ function witnessStates(opening, witness) {
       states.push(step);
     }
     for (const { id, x, y } of tray.sequence) {
-      step = placePiece(step, step.hand.indexOf(id), x, y).game;
+      const move = placePiece(step, step.hand.indexOf(id), x, y);
+      if (facts) facts.push(moveFacts(step, move));
+      step = move.game;
       states.push(step);
     }
   }
@@ -42,6 +45,28 @@ self.addEventListener("message", async ({ data: { game, action, options } }) => 
       self.postMessage({ shapeBenchmark: benchmarkShapes(options) });
     } catch (error) {
       self.postMessage({ shapeBenchmarkError: error.message });
+    }
+    return;
+  }
+  if (action.startsWith("v4-")) {
+    try {
+      const { dealV4, planV4 } = await import("../js/dealers/v4.js");
+      const { compareDeal } = await import("./dealer-comparison.js");
+      const { seed, profile, strategy, index = 0, scoreModel } = options;
+      const job = { board: game.board, bag: game.bag, seed: seedHex(seed), index, profile, goal: strategy };
+      const start = performance.now();
+      const first = dealV4(job);
+      const ms = performance.now() - start;
+      const plan = action === "v4-plan" ? planV4(job, first) : null;
+      const baseline = action === "v4-compare" ? ["v2", "v3"].map(version =>
+        ({ version, ...compareDeal(version, job.board, [], job.seed, index) })) : [];
+      const facts = [];
+      const states = first.hand ? witnessStates(game, plan?.trays ?? [first], facts) : [];
+      self.postMessage({ v4: { first, plan, states, ms, baseline,
+        scoring: replayScores(facts, SCORE_MODELS[scoreModel] ?? SCORE_MODELS.current, game),
+        current: replayScores(facts, SCORE_MODELS.current, game) } });
+    } catch (error) {
+      self.postMessage({ v4Error: error.message });
     }
     return;
   }

@@ -101,22 +101,25 @@ function chooseStrategy(random, weights) {
 }
 
 export function generateHandV3(board, remainder, { random = Math.random, weights = V3_WEIGHTS,
-  strategy = chooseStrategy(random, weights), limits = V3_LIMITS } = {}) {
+  strategy = chooseStrategy(random, weights), limits = V3_LIMITS, onProposal, onWork, onWitness } = {}) {
   if (!Object.hasOwn(V3_WEIGHTS, strategy)) throw new RangeError("Unknown V3 strategy");
   let attempt;
   if (strategy !== "standard" && limits.beamWidth > 0) {
     const shuffled = drawCandidate(remainder, random);
+    onProposal?.(shuffled.hand.slice());
     const pool = [...shuffled.hand, ...shuffled.bag];
     const order = [...new Set(pool)];
     attempt = strategy === "allClear"
       ? proposeAllClear(board, order, { maxChecks: limits.allClearChecks, width: limits.beamWidth })
       : constructiveBeam(board, order.slice(0, limits.shapes), strategy, limits);
+    onWork?.("construction", attempt.checks);
     if (attempt.status === "found") {
       const bag = [...pool];
       const sequence = [...attempt.sequence];
       for (const { id } of sequence) bag.splice(bag.indexOf(id), 1);
       if (sequence.length < 3) {
         const suffix = searchHand(Array(SIZE ** 2).fill(null), bag.splice(0, 3 - sequence.length), { maxChecks: 2400 });
+        onWork?.("witness", suffix.checks);
         if (suffix.sequence) sequence.push(...suffix.sequence);
       }
       if (sequence.length === 3) {
@@ -131,7 +134,7 @@ export function generateHandV3(board, remainder, { random = Math.random, weights
       }
     }
   }
-  const fallback = generateHandV2(board, remainder, { random, strategy: strategy === "multiLine" ? "line" : strategy });
+  const fallback = generateHandV2(board, remainder, { random, strategy: strategy === "multiLine" ? "line" : strategy, onProposal, onWork, onWitness });
   return { ...fallback, stats: { ...fallback.stats, requested: strategy, v2Fallback: strategy !== "standard",
     guideChecks: attempt?.checks ?? 0, guideStatus: attempt?.status ?? "skipped" } };
 }

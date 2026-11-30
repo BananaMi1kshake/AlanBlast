@@ -37,3 +37,30 @@ export function referenceSolves(board, hand, { fixedOrder = false, clear = true,
   }
   return search(board, hand, false);
 }
+
+// Independent array-based replay also checks that the witnessed tray consumes each slot once.
+export function referenceWitness(board, hand, moves, shapes = SHAPES) {
+  let grid = board.slice();
+  let peak = 0;
+  let firstClear = null;
+  const remaining = hand.slice();
+  for (const [step, { id, x, y }] of moves.entries()) {
+    const slot = remaining.indexOf(id);
+    const shape = shapes[id];
+    if (slot === -1 || !shape || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 ||
+      x + shape.width > SIZE || y + shape.height > SIZE) return null;
+    const indices = shape.cells.map(([dx, dy]) => (y + dy) * SIZE + x + dx);
+    if (indices.some(index => grid[index] !== null)) return null;
+    for (const index of indices) grid[index] = id;
+    remaining.splice(slot, 1);
+    let lines = 0;
+    for (let i = 0; i < SIZE; i++) {
+      if (grid.slice(i * SIZE, i * SIZE + SIZE).every(cell => cell !== null)) lines++;
+      if (grid.filter((_, index) => index % SIZE === i).every(cell => cell !== null)) lines++;
+    }
+    peak = Math.max(peak, lines);
+    grid = clearLines(grid);
+    if (firstClear === null && grid.every(cell => cell === null)) firstClear = step + 1;
+  }
+  return remaining.length ? null : { board: grid, peak, firstClear, occupied: grid.filter(cell => cell !== null).length };
+}

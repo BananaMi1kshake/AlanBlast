@@ -4,12 +4,12 @@
 
 | State | Scope |
 | --- | --- |
-| Implemented | Version 0.8.0-rc.4 provides guest offline Classic with V2, Adventure (48 levels), Daily (11 puzzles), tutorial, 24 materials, original art and sound, save recovery and a fixed gameplay viewport. |
-| Experimental | Varied starts, scoring variants, V3 and its two-hand witness, the hybrid Canvas board and the device performance/haptics labs. |
-| Planned | Versioned shape packs and deterministic engine, V4 trial, measured rendering polish, material expansion, then optional competitive services. |
+| Implemented | Version 0.8.0-rc.4 provides guest offline Classic with V2, Adventure (48 levels), Daily (11 puzzles), tutorial, 24 materials, original art and sound, save recovery, pinned Classic deal identity and a fixed gameplay viewport. |
+| Experimental | Varied starts, scoring variants, V3 and V4 with two-hand witnesses, the hybrid Canvas board and the device performance/haptics labs. |
+| Planned | Measured rendering polish, material expansion, then optional competitive services. |
 | Awaiting manual verification | Safari and installed iOS PWA profiling, hardware haptics, player trials, owner-authorized Firebase configuration, privacy/operations and billing review, and native authentication. |
 
-This branch completes Phase 9.0. Use independently reviewable branches for the stages below. Keep lab-only rules behind an explicit development route and separate from local records. Promote shape, deal, renderer and scoring changes separately after evidence and review. Guest play, offline modes, installed app identity, responsive controls, local history and accessibility are acceptance gates for every implementation stage. Difficulty inputs remain limited to board geometry, bag/RNG and published rules. [Audit and benchmark baseline](PHASE_9_BASELINE.md) · [Gameplay V4](GAMEPLAY_V4_DESIGN.md) · [Competitive protocol](COMPETITIVE_ARCHITECTURE.md)
+Use independently reviewable branches for the stages below. Keep lab-only rules behind an explicit development route and separate from local records. Promote shape, deal, renderer and scoring changes separately after evidence and review. Guest play, offline modes, installed app identity, responsive controls, local history and accessibility are acceptance gates for every implementation stage. Difficulty inputs remain limited to board geometry, bag/RNG and published rules. [Audit and benchmark baseline](PHASE_9_BASELINE.md) · [Gameplay V4](GAMEPLAY_V4_DESIGN.md) · [Competitive protocol](COMPETITIVE_ARCHITECTURE.md)
 
 ## Phase 9.1 — Versioned shape catalog and development viewer
 
@@ -29,7 +29,7 @@ Add `tests/shapes.test.js` and a saved catalog manifest fixture. Test all IDs an
 
 ### Implementation
 
-Use branches `alanblox-phase-9-2-engine` and `alanblox-phase-9-2-v4`. First use golden vectors to extract pure state, scoring and placement from `js/game.js`, `js/geometry.js` and `js/scoring.js` into `js/engine/` and pin rules in `js/rules/registry.js`. Introduce an explicit deterministic PRNG and serialize pending deal state through `js/hand-request.js`, `js/hand-worker.js`, `js/classic.js`, `js/storage.js` and `js/backup.js`. Keep the facade for legacy casual saves. In the second review add `js/dealers/v4.js`, bounded geometry planning, and the V4 strategy and scoring panel within `tools/gameplay-lab.{html,js,css}` and `tools/lab-worker.js`. Extend `scripts/benchmark-hands.js`, `scripts/simulate-balance.js` and the independent solver.
+The [Classic engine extraction](DETERMINISTIC_ENGINE.md) is on `alanblox-phase-9-2-engine`. The stacked `alanblox-phase-9-2-v4` branch adds the [experimental V4 dealer and lab](docs/phase-9-2/V4.md), plus the [matched verification and play simulations](docs/phase-9-2/RESULTS.md). V4 awaits human playtests before adoption.
 
 ### Acceptance
 

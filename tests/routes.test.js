@@ -51,7 +51,7 @@ test("the offline app shell caches and routes game and progress pages under the 
   assert.equal(await fetchFromWorker(replay), scope + "play.html");
   assert.equal(await fetchFromWorker("./adventure/levels.json", "cors"), scope + "adventure/levels.json");
   assert.equal(await fetchFromWorker("./js/hand-worker.js", "cors"), scope + "js/hand-worker.js");
-  for (const file of ["gameplay.css", "settings.css", "viewport.css", "js/material-picker.js", "js/play-viewport.js", "js/drag-geometry.js", "js/pager.js", "js/preview-state.js", "js/shapes/catalog.js", "js/shapes/packs.js", "js/rules/registry.js", "js/engine/deal.js", "js/engine/transition.js"]) {
+  for (const file of ["gameplay.css", "settings.css", "viewport.css", "js/material-picker.js", "js/play-viewport.js", "js/drag-geometry.js", "js/pager.js", "js/preview-state.js", "js/shapes/catalog.js", "js/shapes/packs.js", "js/rules/registry.js", "js/engine/deal.js", "js/engine/transition.js", "js/engine/masks.js"]) {
     assert.equal(await fetchFromWorker("./" + file, "cors"), scope + file);
   }
   assert.ok(!files.has(scope + "tools/adventure-editor.html"));
@@ -59,5 +59,6 @@ test("the offline app shell caches and routes game and progress pages under the 
   assert.ok(!files.has(scope + "tools/shape-catalog.html"));
   assert.ok(!files.has(scope + "js/shapes/experimental.js"));
   assert.ok(!files.has(scope + "js/shapes/weights.js"));
+  assert.ok(!files.has(scope + "js/dealers/v4.js"));
   assert.ok(!files.has(scope + "tools/performance-lab.html"));
 });

@@ -95,6 +95,18 @@
               <button type="button" id="plan">Find two-hand all-clear</button>
             </div>
           </fieldset>
+          <fieldset class="dealer">
+            <legend>Experimental V4</legend>
+            <label>Profile <select id="v4-profile"><option>A</option><option>B</option><option>C</option></select></label>
+            <label>Score comparison <select id="v4-score"></select></label>
+            <p class="hint">Uses the Classic shape pack, fixed family and orientation tickets, and the seed and strategy above. <a href="./shape-catalog.html">Inspect shape packs and editable weights</a>.</p>
+            <div class="actions">
+              <button type="button" id="v4-deal">Deal V4</button>
+              <button type="button" id="v4-next" disabled>Continue V4 after playing</button>
+              <button type="button" id="v4-compare">Compare V2, V3 and V4</button>
+              <button type="button" id="v4-plan">Explore two V4 trays</button>
+            </div>
+          </fieldset>
           <pre id="result" role="status"></pre>
           <div id="steps" class="actions" aria-label="Witness board steps"></div>
         </section>

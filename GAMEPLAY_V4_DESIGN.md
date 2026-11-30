@@ -1,6 +1,6 @@
 # Generation V4 design
 
-This is the Phase 9.0 design checkpoint. Balanced profiles, limits, acceptance thresholds and rule IDs below are proposals for the lab. Production Classic uses the existing empty start, V2 dealer and scoring. The development baseline and shape inventory are separate. [Phase 9.0 baseline](PHASE_9_BASELINE.md) · [V2 evidence](GENERATION_V2.md) · [V3 and opening evidence](CLASSIC_BALANCE.md)
+This is the Phase 9.0 design checkpoint. The [Phase 9.2 implementation and benchmarks](docs/phase-9-2/V4.md) record the profiles, limits and observed results. Balanced profiles, limits, acceptance thresholds and rule IDs below are proposals for the lab. Production Classic uses the existing empty start, V2 dealer and scoring. The development baseline and shape inventory are separate. [Phase 9.0 baseline](PHASE_9_BASELINE.md) · [V2 evidence](GENERATION_V2.md) · [V3 and opening evidence](CLASSIC_BALANCE.md)
 
 ## Deterministic rules boundary
 
