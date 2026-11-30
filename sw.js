@@ -1,5 +1,5 @@
 const prefix = `alanblox:${self.registration.scope}:shell-`;
-const cacheName = `${prefix}16`;
+const cacheName = `${prefix}17`;
 const shell = [
   "./index.html",
   "./play.html",
@@ -63,7 +63,7 @@ const shell = [
   "./js/effects.js",
   "./js/game.js",
   "./js/geometry.js",
-  "./js/pieces.js",
+  "./js/pieces.js", "./js/shapes/catalog.js", "./js/shapes/packs.js",
   "./js/solver.js",
   "./js/generator.js",
   "./js/hand-request.js",

@@ -8,7 +8,7 @@ export function clearLines(board) {
   return board.map((cell, i) => rows[Math.floor(i / SIZE)] || columns[i % SIZE] ? null : cell);
 }
 
-export function referenceSolves(board, hand, { fixedOrder = false, clear = true, goal = "completion" } = {}) {
+export function referenceSolves(board, hand, { fixedOrder = false, clear = true, goal = "completion", shapes = SHAPES } = {}) {
   const count = grid => grid.filter(cell => cell !== null).length;
   const start = count(board);
   function search(grid, remaining, seen) {
@@ -17,7 +17,7 @@ export function referenceSolves(board, hand, { fixedOrder = false, clear = true,
       return goal === "completion" || seen;
     }
     for (let slot = 0; slot < (fixedOrder ? 1 : remaining.length); slot++) {
-      const { cells, width, height } = SHAPES[remaining[slot]];
+      const { cells, width, height } = shapes[remaining[slot]];
       for (let y = 0; y <= SIZE - height; y++) {
         for (let x = 0; x <= SIZE - width; x++) {
           if (!cells.every(([dx, dy]) => grid[(y + dy) * SIZE + x + dx] === null)) continue;

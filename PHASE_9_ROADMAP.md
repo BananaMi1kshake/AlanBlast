@@ -15,7 +15,7 @@ This branch completes Phase 9.0. Use independently reviewable branches for the s
 
 ### Implementation
 
-Use branch `alanblox-phase-9-1`. Start here next. Extract validated, frozen shapes from `js/pieces.js` into proposed `js/shapes/catalog.js` and `js/shapes/packs.js`. Keep the existing import facade. Add a stable manifest/fingerprint for IDs 0–37, a D4 normalization/deduplication helper, family and orientation metadata, and original experimental pack definitions. Add `tools/shape-catalog.{html,js,css}` or a panel in the existing gameplay lab and wire observed proposal and accepted counts from the benchmark worker. Show ID, family, cell coordinates, width/height, distinct rotations/reflections, configured weight and observed orientation/family frequency. Use current visual primitives. Keep new families and weighting opt-in for the lab.
+Implemented on `alanblox-phase-9-1`. The existing `js/pieces.js` facade now serves the validated, frozen production pack. The [shape catalogue guide](SHAPE_CATALOG.md) documents the pinned IDs and fingerprint, rotations and reflections, experimental U, P and T pentominoes, and the localhost viewer. The viewer reports configured weights and measured proposal and acceptance frequencies by family and orientation. The new families and weights are available in the development tool.
 
 ### Acceptance
 
