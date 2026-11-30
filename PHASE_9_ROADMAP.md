@@ -39,6 +39,10 @@ Pin the rules, shapes, scoring, PRNG, dealer and work limits for each experiment
 
 Phase 9.1 manifest and existing independent array and Adventure validators. Add `tests/engine-vectors.test.js`, `tests/dealer-v4.test.js`, `tests/replay.test.js`, and migration/worker interruption fixtures. Independently verify at least 10,000 dealt hands per serious candidate, compare serialized hand and state hashes across supported engines, freeze revealed hands on retry/resume, and review score arithmetic on synthetic long/combo-heavy inputs. Mark objective budget misses separately from genuinely exhausted games. Report p50/p95/p99 time and per-stage work counts. [Detailed V4 design](GAMEPLAY_V4_DESIGN.md)
 
+## Phase 9.2.1 — Generous and balanced generation
+
+The `alanblox-phase-9-2-1` branch adds a deterministic opportunistic all-clear pass and three trial profiles. Human playtests will compare how recognizable and varied the offers feel. Production remains on V2. [Experiment and mobile lab](docs/phase-9-2-1/GENERATION.md) · [Measurements and limitations](docs/phase-9-2-1/RESULTS.md)
+
 ## Phase 9.3 — Mobile responsiveness
 
 ### Implementation

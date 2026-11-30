@@ -16,7 +16,7 @@ import { adventureProgress, completedDailyDates, loadProfile, recordGameplay, re
 import { bindMaterialPicker } from "./material-picker.js";
 import { SHAPES } from "./pieces.js";
 import { registerOffline } from "./pwa.js";
-import { isLoopback, isPerformanceFrame, memoryStorage } from "./sandbox.js";
+import { isGenerationFrame, isLoopback, isPerformanceFrame, memoryStorage } from "./sandbox.js";
 import { bindSettings, createMotionPreference, loadSettings } from "./settings.js";
 import { createView } from "./view.js";
 
@@ -25,13 +25,14 @@ const RETRY_TIMEOUT = 30000;
 const params = new URLSearchParams(location.search);
 const requestedMode = params.get("mode");
 const sandbox = params.has("lab") || params.has("editor");
-function hostedLabAccess() {
-  if (window.parent === window || params.get("lab") !== "performance") return false;
-  try { return isPerformanceFrame(location.href, window.parent.location.href); }
+function hostedLabAccess(check) {
+  if (window.parent === window || !sandbox) return false;
+  try { return check(location.href, window.parent.location.href); }
   catch { return false; }
 }
-const performanceLab = hostedLabAccess();
-const toolAccess = sandbox && window.parent !== window && (isLoopback(location.hostname) || performanceLab);
+const performanceLab = hostedLabAccess(isPerformanceFrame);
+const generationLab = !requestedMode && hostedLabAccess(isGenerationFrame);
+const toolAccess = sandbox && !generationLab && window.parent !== window && (isLoopback(location.hostname) || performanceLab);
 const buffer = sandbox ? null : createSaveBuffer(browserStorage());
 const storage = sandbox ? memoryStorage() : buffer;
 const $ = id => document.getElementById(id);
@@ -62,6 +63,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   let inputTrace;
   let diagnostics;
   let manualLabDeals = false;
+  let playtestObserver;
 
   function sample(samples, start) {
     samples.push(performance.now() - start);
@@ -123,6 +125,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
       if (adventure) adventure.focusResult();
       else playAgain.focus({ preventScroll: true });
     }
+    playtestObserver?.({ type: "move", slot, x, y, lines, fullBoardClear, over });
     if (session.waiting) deal();
     return true;
   }, feedback.cue, { inspect: toolAccess && !adventure ? frame => inputTrace?.(frame) : undefined });
@@ -143,6 +146,13 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
 
   function deal(timeout = DEAL_TIMEOUT, focusTray = false) {
     if (!mayWrite()) return;
+    if (generationLab) {
+      pending.textContent = "Finding a playable hand…";
+      pending.hidden = !playtestObserver;
+      retryHand.hidden = true;
+      playtestObserver?.({ type: "deal" });
+      return;
+    }
     if (manualLabDeals) {
       pending.textContent = "Tray spent. Deal again from the gameplay lab.";
       pending.hidden = false;
@@ -192,6 +202,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   }
 
   function restart() {
+    if (generationLab) { playtestObserver?.({ type: "restart" }); return; }
     if (!mayWrite()) return;
     resetFeedback();
     manualLabDeals = false;
@@ -236,6 +247,36 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   update(false, newAttempt ? { type: "start" } : null);
   if (session.waiting) deal();
 
+  if (generationLab) {
+    window.alanbloxPlaytest = {
+      subscribe(observer) { playtestObserver = observer; },
+      snapshot: () => structuredClone(session.game),
+      load(game) {
+        resetFeedback();
+        session.load(game);
+        pending.hidden = true;
+        retryHand.hidden = true;
+        update();
+        if (session.waiting) deal();
+      },
+      resolve(result) {
+        if (!session.waiting) return false;
+        if (!result.hand && result.status !== "impossible") {
+          pending.hidden = false;
+          pending.textContent = "The search paused. Try this deal again.";
+          retryHand.hidden = false;
+          return true;
+        }
+        const next = result.hand ? { ...session.game, hand: result.hand, bag: result.bag }
+          : { ...session.game, exhausted: true };
+        session.load(next);
+        pending.hidden = true;
+        retryHand.hidden = true;
+        update(Boolean(result.hand));
+        return true;
+      },
+    };
+  }
   if (toolAccess && !adventure) {
     window.alanbloxLab = {
       snapshot: () => structuredClone({ game: session.game, highScore: session.best, manualDeals: manualLabDeals }),

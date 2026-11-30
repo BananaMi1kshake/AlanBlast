@@ -1,25 +1,31 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { survivalAtCap } from "../tools/survival.js";
 import { dealers } from "../tools/dealer-comparison.js";
 import { randomFrom, summary } from "../tools/player-strategies.js";
 
 const directory = process.argv[2];
 if (!directory) throw new Error("Pass the directory of simulation JSON reports");
-const files = readdirSync(directory).filter(name => /^(v2|v3|v4[a-c])-(empty|varied)\.json$/.test(name));
-assert.equal(files.length, 10, "Expected all five dealers with both openings");
+const files = readdirSync(directory).filter(name =>
+  /^(v2|v3|v4[a-c]|balanced|generous|veryGenerous)-(empty|varied)\.json$/.test(name));
 const data = new Map(files.map(name => {
   const run = JSON.parse(readFileSync(join(directory, name)));
   return [`${run.dealer}-${run.start}`, run];
 }));
 
-const total = (rows, field) => rows.reduce((sum, row) => sum + row[field], 0);
+const matched = dealers.filter(dealer => data.has(`${dealer}-empty`) || data.has(`${dealer}-varied`));
+assert.ok(matched.includes("v2") && matched.includes("v3"), "V2 and V3 comparisons are required");
+for (const dealer of matched) assert.ok(["empty", "varied"].every(opening => data.has(`${dealer}-${opening}`)),
+  "Each dealer requires both openings");
+
+const total = (rows, field) => rows.reduce((sum, row) => sum + (row[field] ?? 0), 0);
 const per100 = (n, moves) => moves ? 100 * n / moves : null;
 const rates = ["nonOpeningOpportunities", "nonOpeningClears"];
 const profiles = Object.keys(data.get("v2-empty").result);
 const groups = Object.fromEntries(profiles.map(policy => [policy, [policy]]));
-if (profiles.length === 6) {
-  groups.weak = ["random", "greedy"];
+if (profiles.includes("greedy") && profiles.includes("cleanup")) {
+  groups.weak = ["random", ...(profiles.includes("casual") ? ["casual"] : []), "greedy"];
   groups.middle = ["combo", "cleanup"];
   groups.strong = ["solver", "allClear"];
 }
@@ -59,7 +65,7 @@ for (const opening of ["empty", "varied"]) {
   for (const [name, policies] of Object.entries(groups)) {
     const reference = cohort(data.get(`v2-${opening}`), policies);
     const v3 = cohort(data.get(`v3-${opening}`), policies);
-    report[opening][name] = Object.fromEntries(dealers.map(dealer => {
+    report[opening][name] = Object.fromEntries(matched.map(dealer => {
       const run = data.get(`${dealer}-${opening}`);
       const { sessions, bySeed } = cohort(run, policies);
       const moves = total(sessions, "nonOpeningMoves");
@@ -72,12 +78,15 @@ for (const opening of ["empty", "varied"]) {
       const openingUnknown = sessions.filter(session => session.openingOpportunity === "timeout").length;
       return [dealer, { sessions: sessions.length, stops, moves, opportunities, actual,
         allMoves: total(sessions, "moves"), openingOpportunity, openingUnknown,
-        unknown: total(sessions, "nonOpeningUnknown"), opportunitiesPer100: per100(opportunities, moves),
+        unknown: total(sessions, "nonOpeningUnknown"),
+        openingClears: total(sessions, "openingClears"), immediate: total(sessions, "immediateOpportunities"),
+        nonOpeningDeals: total(sessions, "nonOpeningDeals"),
+        opportunitiesPer100Deals: per100(opportunities, total(sessions, "nonOpeningDeals")), opportunitiesPer100: per100(opportunities, moves),
         actualPer100: per100(actual, moves), recurrence: { intervals: gaps.length, ...summary(gaps) },
-        score: summary(sessions.map(row => row.score)), survival: summary(sessions.map(row => row.moves)),
+        score: summary(sessions.map(row => row.score)), observedMoves: summary(sessions.map(row => row.moves)), survival: survivalAtCap(sessions, run.cap),
         combo: summary(sessions.map(row => row.maxCombo)),
         delta95AgainstV2: dealer === "v2" ? null : difference(bySeed, reference.bySeed),
-        delta95AgainstV3: dealer.startsWith("v4") ? difference(bySeed, v3.bySeed) : null,
+        delta95AgainstV3: !["v2", "v3"].includes(dealer) ? difference(bySeed, v3.bySeed) : null,
       }];
     }));
   }

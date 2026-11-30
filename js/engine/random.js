@@ -43,7 +43,7 @@ export function pcg32(seed, stream) {
 }
 
 // A deal index and domain select a disjoint PCG stream. No feature probe advances another domain.
-const domains = Object.freeze({ objective: 0n, bag: 1n, tie: 2n, opening: 3n });
+const domains = Object.freeze({ objective: 0n, bag: 1n, tie: 2n, opening: 3n, opportunistic: 4n, lineMix: 5n });
 export function dealRandom(seed, index, domain) {
   if (!validSeed(seed) || !Number.isSafeInteger(index) || index < 0 || !Object.hasOwn(domains, domain)) {
     throw new TypeError("Invalid deal stream");

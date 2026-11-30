@@ -39,6 +39,21 @@ function witnessStates(opening, witness, facts) {
 }
 
 self.addEventListener("message", async ({ data: { game, action, options } }) => {
+  if (action === "playtest") {
+    const { id, dealer, board, bag, seed, index, custom } = options;
+    try {
+      const { compareDeal } = await import("./dealer-comparison.js");
+      const start = performance.now();
+      const result = compareDeal(dealer, board, bag, seed, index, custom);
+      // No witness is sent to normal play. Diagnostic data explains the deal
+      // using its objective and work counts without exposing placements.
+      const { status, hand, bag: remaining, stats } = result;
+      self.postMessage({ id, status, hand, bag: remaining, stats, ms: performance.now() - start });
+    } catch {
+      self.postMessage({ id, status: "error" });
+    }
+    return;
+  }
   if (action === "shape-catalog") {
     try {
       const { benchmarkShapes } = await import("./shape-benchmark.js");
