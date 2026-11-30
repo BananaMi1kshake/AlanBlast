@@ -141,26 +141,32 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   }
 
   function deal(timeout = DEAL_TIMEOUT, focusTray = false) {
+    if (!mayWrite()) return;
+    const job = session.prepareDeal();
+    if (!job) return;
+    session.persist();
+    if (buffer) reportSave(buffer.flush());
     pending.textContent = "Finding a playable hand…";
     pending.hidden = false;
     retryHand.hidden = true;
     view.tray.setAttribute("aria-busy", "true");
     const measuredRun = diagnostics;
     const dealStarted = measuredRun && performance.now();
-    cancelDeal = requestHand(session.game.board, session.game.bag, result => {
+    cancelDeal = requestHand(job, result => {
       if (measuredRun && measuredRun === diagnostics) sample(measuredRun.deal, dealStarted);
       cancelDeal = undefined;
       view.tray.removeAttribute("aria-busy");
       if (!mayWrite()) return;
-      if (result.status === "timeout" || result.status === "error") {
-        pending.textContent = result.status === "timeout" ? "The hand search timed out." : "The hand search could not run.";
+      if (result.kind === "unresolved" || result.status === "timeout" || result.status === "error") {
+        pending.textContent = result.kind === "unresolved" ? "The hand search reached its limit."
+          : result.status === "timeout" ? "The hand search timed out." : "The hand search could not run.";
         view.announce(pending.textContent);
         retryHand.hidden = false;
         return;
       }
+      if (!session.applyDeal(result)) return;
       pending.hidden = true;
-      session.applyDeal(result);
-      if (result.status === "impossible") {
+      if (result.kind === "provenTerminal") {
         update(false, { type: "end" });
         view.announce("Game over. No solvable hand exists.");
         feedback.cue("gameOver");

@@ -1,3 +1,4 @@
+import { dealIdentity } from "../js/engine/deal.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { levelError, objectiveProgress, playLevel, remainingMoves, startLevel } from "../js/adventure.js";
@@ -62,7 +63,8 @@ test("specific trays refill in order and combo objectives keep achieved progress
 test("Adventure unlocks the next level and replay cannot erase progression or Classic state", () => {
   const storage = memoryStorage();
   const classic = createClassicSession(storage);
-  classic.applyDeal({ status: "solvable", hand: [0, 1, 2], bag: [3] });
+  const job = classic.prepareDeal();
+  assert.ok(classic.applyDeal({ kind: "dealt", identity: dealIdentity(job), nextIndex: 1, hand: [0, 1, 2], bagAfter: [3] }));
   classic.play(0, 0, 0);
   classic.persist();
   const levels = [fixture, { ...fixture, id: "next" }];
