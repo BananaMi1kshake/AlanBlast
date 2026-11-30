@@ -8,8 +8,9 @@ test("the offline app shell caches and routes game and progress pages under the 
   const scope = "https://example.test/AlanBlast/";
   const handlers = new Map();
   const files = new Set();
-  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-18`]);
+  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-19`]);
   let claimed = false;
+  let skipped = 0;
   const cache = {
     async addAll(requests) { requests.forEach(request => files.add(request.url)); },
     async add(request) { files.add(request.url); },
@@ -19,7 +20,7 @@ test("the offline app shell caches and routes game and progress pages under the 
     },
   };
   runInNewContext(await readFile(new URL("../sw.js", import.meta.url), "utf8"), {
-    self: { registration: { scope }, clients: { claim() { claimed = true; } }, addEventListener: (type, listener) => handlers.set(type, listener) },
+    self: { registration: { scope }, skipWaiting: async () => { skipped++; }, clients: { claim() { claimed = true; } }, addEventListener: (type, listener) => handlers.set(type, listener) },
     URL, Request, caches: { open: async name => { cachesByName.add(name); return cache; },
       keys: async () => [...cachesByName], delete: async name => cachesByName.delete(name) }, fetch: async () => { throw Error("offline"); },
   });
@@ -30,7 +31,15 @@ test("the offline app shell caches and routes game and progress pages under the 
   handlers.get("activate")({ waitUntil: work => { activated = work; } });
   await activated;
   assert.equal(claimed, true);
-  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-19`]);
+  const message = handlers.get("message");
+  let activationRequest;
+  const event = { data: { type: "activate-update" }, waitUntil: work => { activationRequest = work; } };
+  message({ ...event, source: { url: "https://example.test/another-project/" } });
+  assert.equal(skipped, 0);
+  message({ ...event, source: { url: scope + "index.html" } });
+  await activationRequest;
+  assert.equal(skipped, 1);
+  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-20`]);
 
   async function fetchFromWorker(path, mode = "navigate") {
     let response;
@@ -59,8 +68,9 @@ test("the offline app shell caches and routes game and progress pages under the 
   assert.ok(!files.has(scope + "tools/shape-catalog.html"));
   assert.ok(!files.has(scope + "js/shapes/experimental.js"));
   assert.ok(!files.has(scope + "js/shapes/weights.js"));
-  assert.ok(!files.has(scope + "js/dealers/v4.js"));
-  assert.ok(!files.has(scope + "js/dealers/generous.js"));
-  assert.ok(!files.has(scope + "tools/generation-playtest.js"));
+  assert.equal(await fetchFromWorker("./tools/gameplay-lab.html?playtest=1"), scope + "tools/gameplay-lab.html");
+  for (const file of ["js/build-info.js", "js/dealers/v4.js", "js/dealers/generous.js", "tools/generation-playtest.js"]) {
+    assert.equal(await fetchFromWorker("./" + file, "cors"), scope + file);
+  }
   assert.ok(!files.has(scope + "tools/performance-lab.html"));
 });

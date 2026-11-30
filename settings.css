@@ -112,3 +112,8 @@
 #settings .menu-settings-link { min-height: 39px; }
 #settings #restart-confirm { padding: 13px; }
 #settings #confirm-restart { background: #a2e2bd; color: #2b291e; }
+
+#settings #build-details { margin: 12px 0; }
+#settings #build-details p { margin: 5px 0 8px; font-size: .82rem; }
+#settings #update-status:empty { display: none; }
+#settings #build-details button { min-height: 40px; }

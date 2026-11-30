@@ -1,3 +1,4 @@
+import { APP_VERSION, BUILD_COMMIT } from "../js/build-info.js";
 import { createGame } from "../js/game.js";
 import { newSeed, validSeed } from "../js/engine/random.js";
 import { GENEROUS_PROFILES, generosityId, validProfile } from "../js/dealers/generosity-profile.js";
@@ -58,6 +59,11 @@ function render(message) {
   details.textContent = latest ? JSON.stringify(latest, null, 2) : "Deal details appear after the first tray.";
 }
 
+function showBoard() {
+  frame.hidden = false;
+  document.body.dataset.playtestActive = "";
+}
+
 function start(dealer, seed, custom) {
   worker?.terminate();
   worker = undefined;
@@ -69,7 +75,7 @@ function start(dealer, seed, custom) {
     moves: [], deals: [], allClears: 0, singleLines: 0, multiLines: 0 };
   persist();
   byId("settings").open = false;
-  frame.hidden = false;
+  showBoard();
   api.load(run.game);
   render();
 }
@@ -178,6 +184,7 @@ byId("export").addEventListener("click", () => {
   const { game, ...report } = run;
   const payload = {
     format: "alanblox-generation-playtest", ...report,
+    build: { version: APP_VERSION, commit: BUILD_COMMIT },
     config: run.custom ?? GENEROUS_PROFILES[run.dealer] ?? null,
     final: { score: game.score, combo: game.combo, board: game.board, hand: game.hand, bag: game.bag },
   };
@@ -197,7 +204,7 @@ frame.addEventListener("load", () => {
   byId("start").disabled = false;
   if (run) {
     byId("settings").open = false;
-    frame.hidden = false;
+    showBoard();
     api.load(run.game);
   }
   render();

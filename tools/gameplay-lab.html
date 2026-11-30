@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AlanBlox Gameplay Lab</title>
   <link rel="stylesheet" href="../themes.css">
   <link rel="stylesheet" href="../materials.css">
@@ -20,35 +20,40 @@
       <a id="debug-link" href="?" hidden>Scenario debugger</a>
     </nav>
     <section id="playtest" hidden aria-label="Generation playtest">
-      <details id="playtest-settings" open>
-        <summary>Playtest settings</summary>
-        <form id="playtest-config">
-          <div class="playtest-controls">
-            <label>Dealer <select id="playtest-dealer"></select></label>
-            <label>Seed <select id="playtest-seed-mode"><option value="random">Random</option><option value="fixed">Fixed</option></select></label>
-            <label id="playtest-fixed" hidden>Seed value <input id="playtest-seed" value="000000000000002a" placeholder="16 hexadecimal digits" spellcheck="false" autocapitalize="none"></label>
-          </div>
-          <details id="playtest-custom" hidden>
-            <summary>Custom generation percentages</summary>
-            <div class="playtest-controls" id="playtest-weights">
-              <label>Regular <input name="regular" value="40" type="number" min="0" max="100" step="1"></label>
-              <label>Line clear <input name="line" value="40" type="number" min="0" max="100" step="1"></label>
-              <label>All-clear <input name="allClear" value="20" type="number" min="0" max="100" step="1"></label>
-              <label>Opportunistic acceptance <input name="acceptance" value="75" type="number" min="0" max="100" step="1"></label>
+      <header class="playtest-toolbar">
+        <a class="playtest-home" href="../index.html">Main menu</a>
+        <details id="playtest-settings" open>
+          <summary>Playtest settings</summary>
+          <div class="playtest-options">
+            <form id="playtest-config">
+              <div class="playtest-controls">
+                <label>Dealer <select id="playtest-dealer"></select></label>
+                <label>Seed <select id="playtest-seed-mode"><option value="random">Random</option><option value="fixed">Fixed</option></select></label>
+                <label id="playtest-fixed" hidden>Seed value <input id="playtest-seed" value="000000000000002a" placeholder="16 hexadecimal digits" spellcheck="false" autocapitalize="none"></label>
+              </div>
+              <details id="playtest-custom" hidden>
+                <summary>Custom generation percentages</summary>
+                <div class="playtest-controls" id="playtest-weights">
+                  <label>Regular <input name="regular" value="40" type="number" min="0" max="100" step="1"></label>
+                  <label>Line clear <input name="line" value="40" type="number" min="0" max="100" step="1"></label>
+                  <label>All-clear <input name="allClear" value="20" type="number" min="0" max="100" step="1"></label>
+                  <label>Opportunistic acceptance <input name="acceptance" value="75" type="number" min="0" max="100" step="1"></label>
+                </div>
+              </details>
+              <div class="actions playtest-actions">
+                <button type="submit" id="playtest-start" disabled>Start playtest</button>
+              </div>
+            </form>
+            <p id="playtest-status" role="status" aria-live="polite"></p>
+            <div id="playtest-report-controls" class="actions playtest-actions" hidden>
+              <button type="button" id="playtest-export" disabled>Download report</button>
+              <label><input type="checkbox" id="playtest-explain"> Show deal diagnostics</label>
             </div>
-          </details>
-          <div class="actions playtest-actions">
-            <button type="submit" id="playtest-start" disabled>Start playtest</button>
+            <pre id="playtest-diagnostics" hidden></pre>
           </div>
-        </form>
-      </details>
-      <p id="playtest-status" role="status" aria-live="polite"></p>
+        </details>
+      </header>
       <iframe id="playtest-board" title="Isolated generation playtest" hidden></iframe>
-      <div id="playtest-report-controls" class="actions playtest-actions" hidden>
-        <button type="button" id="playtest-export" disabled>Download report</button>
-        <label><input type="checkbox" id="playtest-explain"> Show deal diagnostics</label>
-      </div>
-      <pre id="playtest-diagnostics" hidden></pre>
     </section>
     <div id="lab" hidden>
       <p class="catalogue-link"><a href="./shape-catalog.html">Shape catalogue and frequency benchmark</a></p>
