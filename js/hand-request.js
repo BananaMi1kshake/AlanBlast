@@ -1,3 +1,5 @@
+import { dealIdentity } from "./engine/deal.js";
+
 // A completed deal can leave one warm worker. Cancelled work is terminated so
 // its reply can never arrive in the next run.
 let idleWorker;
@@ -9,7 +11,7 @@ export function closeHandWorker() {
   idleWorker = undefined;
 }
 
-export function requestHand(board, bag, receive, timeout) {
+export function requestHand(job, receive, timeout) {
   activeCancel?.();
   let worker;
   let timer;
@@ -35,7 +37,9 @@ export function requestHand(board, bag, receive, timeout) {
     receive(result);
   }
 
-  const onMessage = event => finish(event.data, true);
+  const onMessage = event => {
+    if (event.data?.identity === dealIdentity(job)) finish(event.data, true);
+  };
   const onError = () => finish({ status: "error" });
   activeCancel = cancel;
   try {
@@ -45,7 +49,7 @@ export function requestHand(board, bag, receive, timeout) {
     worker.addEventListener("message", onMessage);
     worker.addEventListener("error", onError);
     timer = setTimeout(() => finish({ status: "timeout" }), timeout);
-    worker.postMessage({ board, bag });
+    worker.postMessage(job);
   } catch {
     clearTimeout(timer);
     timer = setTimeout(onError, 0);

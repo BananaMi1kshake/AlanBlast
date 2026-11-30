@@ -54,19 +54,21 @@ test("recently completed hand workers are reused and cancelled replies stay isol
     reply(data) { this.dispatchEvent(new MessageEvent("message", { data })); }
   };
   try {
-    const reply = { status: "ok", hand: [0, 1, 2] };
+    const job = index => ({ rules: "rules", seed: "seed", index, board: [index], bag: [index + 1] });
+    const reply = index => ({ identity: `rules/seed/${index}`, kind: "dealt", hand: [0, 1, 2] });
     const answers = [];
-    requestHand([0], [1], result => answers.push(result), 1000);
-    instances[0].reply(reply);
-    const cancel = requestHand([1], [2], () => assert.fail("Cancelled reply"), 1000);
+    requestHand(job(0), result => answers.push(result), 1000);
+    instances[0].reply(reply(0));
+    const cancel = requestHand(job(1), () => assert.fail("Cancelled reply"), 1000);
     assert.equal(instances.length, 1);
-    assert.deepEqual(instances[0].request, { board: [1], bag: [2] });
+    assert.deepEqual(instances[0].request, job(1));
     cancel();
     assert.equal(instances[0].terminated, true);
-    requestHand([2], [3], result => answers.push(result), 1000);
-    instances[0].reply(reply);
-    instances[1].reply(reply);
-    assert.deepEqual(answers, [reply, reply]);
+    requestHand(job(2), result => answers.push(result), 1000);
+    instances[0].reply(reply(1));
+    instances[1].reply(reply(1));
+    instances[1].reply(reply(2));
+    assert.deepEqual(answers, [reply(0), reply(2)]);
     closeHandWorker();
     assert.equal(instances[1].terminated, true);
   } finally {

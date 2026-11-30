@@ -1,5 +1,3 @@
-import { generateHandV2 } from "./generator.js";
+import { classicDeal } from "./engine/deal.js";
 
-self.addEventListener("message", ({ data: { board, bag } }) => {
-  self.postMessage(generateHandV2(board, bag));
-});
+self.addEventListener("message", ({ data }) => self.postMessage(classicDeal(data)));

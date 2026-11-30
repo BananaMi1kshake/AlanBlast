@@ -1,3 +1,7 @@
+import { dealIdentity, pendingDeal } from "./engine/deal.js";
+import { newSeed } from "./engine/random.js";
+import { applyDeal } from "./engine/transition.js";
+import { CLASSIC_RULES } from "./rules/registry.js";
 import { createGame, isGameOver, needsHand, placePiece } from "./game.js";
 import { loadProgress, saveProgress } from "./storage.js";
 import { MATERIALS, visualProfile } from "./themes.js";
@@ -40,9 +44,18 @@ export function createClassicSession(storage, appearance) {
       best = Math.max(best, game.score);
       return { ...result, record, firstRecord };
     },
+    prepareDeal() {
+      if (!needsHand(game)) return null;
+      game.deal ??= { rules: CLASSIC_RULES.id, seed: newSeed(), index: 0 };
+      return pendingDeal(game);
+    },
     applyDeal(result) {
-      game = result.status === "impossible" ? { ...game, exhausted: true }
-        : { ...game, hand: result.hand, bag: result.bag };
+      const job = pendingDeal(game);
+      if (!job || result.identity !== dealIdentity(job)) return false;
+      const next = applyDeal(game, result);
+      if (next === game) return false;
+      game = next;
+      return true;
     },
     equipMaterial(material) {
       if (!Object.hasOwn(MATERIALS, material) || material === game.material) return false;

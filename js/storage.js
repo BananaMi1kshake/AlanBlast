@@ -1,3 +1,4 @@
+import { validDealState } from "./engine/deal.js";
 import { validRotation } from "./material-rotation.js";
 import { HAND_SIZE, SHAPES, SIZE } from "./game.js";
 import { RULES } from "./scoring.js";
@@ -44,6 +45,7 @@ export function loadProgress(storage) {
         theme: THEMES.includes(theme) ? theme : DEFAULT_THEME,
         material: visualProfile(saved.game).material,
       };
+      if (!validDealState(game.deal)) delete game.deal;
       if (!validRotation(game.rotation)) delete game.rotation;
     }
     const highScore = isScore(saved?.highScore) ? saved.highScore : 0;

@@ -1,3 +1,4 @@
+import { dealIdentity } from "../js/engine/deal.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createClassicSession } from "../js/classic.js";
@@ -13,7 +14,8 @@ test("Classic resumes the original save, refills only a spent tray, and keeps it
   assert.equal(session.waiting, false);
   assert.equal(session.play(0, 0, 0).game.score, 13);
   assert.equal(session.waiting, true);
-  session.applyDeal({ status: "solvable", hand: [1, 2, 3], bag: [0] });
+  const job = session.prepareDeal();
+  assert.ok(session.applyDeal({ kind: "dealt", identity: dealIdentity(job), nextIndex: 1, hand: [1, 2, 3], bagAfter: [0] }));
   session.persist();
   assert.deepEqual(createClassicSession(storage).game.hand, [1, 2, 3]);
   session.restart();

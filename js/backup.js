@@ -1,3 +1,4 @@
+import { validDealState } from "./engine/deal.js";
 import { validRotation } from "./material-rotation.js";
 import { replayLevel } from "./adventure.js";
 import { ADVENTURE_KEY, isUnlocked, loadAdventure } from "./adventure-storage.js";
@@ -27,6 +28,7 @@ function cleanClassic({ game, highScore }) {
   if (!game) return { game, highScore };
   const { board, hand, bag, score, combo, comboWindow, exhausted, theme, material } = game;
   const value = { board, hand, bag, score, combo, comboWindow, exhausted, theme, material };
+  if (validDealState(game.deal)) value.deal = { ...game.deal };
   if (validRotation(game.rotation)) value.rotation = { pool: game.rotation.pool, bag: game.rotation.bag, seed: game.rotation.seed };
   if (typeof game.record === "boolean") value.record = game.record;
   if (typeof game.fixedAppearance === "boolean") value.fixedAppearance = game.fixedAppearance;

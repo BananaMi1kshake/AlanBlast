@@ -115,7 +115,7 @@ export function createHandVerifier(shapes) {
 }
 
 export function generateHand(board, remainder, {
-  random = Math.random, attempts = 12, maxChecks = Infinity, onProposal,
+  random = Math.random, attempts = 12, maxChecks = Infinity, onProposal, bagBelow,
 } = {}) {
   const search = makeSearch(maxChecks);
   const occupied = boardMask(board);
@@ -123,7 +123,7 @@ export function generateHand(board, remainder, {
   let bag = remainder;
   try {
     for (let i = 0; i < attempts; i++) {
-      const candidate = drawCandidate(bag, random);
+      const candidate = drawCandidate(bag, random, bagBelow);
       onProposal?.(candidate.hand.slice());
       bag = candidate.bag;
       if (search.search(occupied, [...candidate.hand].sort((a, b) => a - b))) {

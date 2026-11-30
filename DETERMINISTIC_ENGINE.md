@@ -1,0 +1,9 @@
+# Classic deal identity and replay
+
+Classic retains V2 and the approved scoring and 38-shape pack. The rules ID `classic-v2-pcg-v1` pins those inputs, the empty opening, terminal rules, and the work limits. The pure engine handles placement, simultaneous row and column clears, combos and score. The existing game facade applies appearance and remains the entry point for the normal UI.
+
+New deals use a 16-character lowercase hexadecimal run seed. PCG XSH-RR 64/32 uses unsigned 64-bit state and the standard odd increment. The stream selector is `(dealIndex << 8) | domain`, with domain 0 for objectives, 1 for bag, 2 for output tie/shuffle and 3 reserved for openings. Sampling uses bounded integer rejection. Values in the seed are ordered most significant digits first and the index advances only when a tray is committed.
+
+A saved `deal` holds rules ID, seed and index. When all slots are spent, the saved board and bag together with those fields form the exact pending job. Classic stages and flushes that job before dispatch. A timeout or interrupted worker leaves it pending, and a late reply for another request is discarded. A proven terminal reply sets exhaustion. A successful result is persisted before the tray is rendered. Storage errors retain in-memory play and the existing save warning. Old saves keep visible pieces and their existing bag order, and acquire a seed at their next deal. Backups preserve the identity if present.
+
+`js/engine/replay.js` recomputes a run from the empty opening, a rules ID, seed and ordered zero-based `{slot,x,y}` actions. When a tray is spent, replay eagerly resolves the next deal. It reports accepted moves, score and stopping reason and serializes a fixed-order state array with no cosmetic or timing data. The replay fixture pins SHA-256 of the UTF-8 state in Node and Chromium. Guest Classic retains its uncapped number-based scoring. Replay fails explicitly if a score exceeds JavaScript's exact integer range.

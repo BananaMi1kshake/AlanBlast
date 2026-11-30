@@ -428,7 +428,7 @@ async function verify(socket) {
     );
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: standalone.identifier });
   await until(
-    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-17")))',
+    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-18")))',
   );
   await send("Network.emulateNetworkConditions", {
     offline: true,
@@ -642,6 +642,31 @@ async function verify(socket) {
   assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
   await picture("shape-catalogue-lab");
   assert.deepEqual(await gameData(save), playerSave);
+  const vector = JSON.parse(await readFile(join(project, "tests/fixtures/replay-v1.json"), "utf8"));
+  const parity = await evaluate(`(async () => {
+    const at = path => new URL("../" + path, location.href);
+    const { encodeState, replay } = await import(at("js/engine/replay.js"));
+    const { pendingDeal } = await import(at("js/engine/deal.js"));
+    const { createState } = await import(at("js/engine/state.js"));
+    const vector = ${JSON.stringify(vector)};
+    const run = replay(vector);
+    const job = pendingDeal({ ...createState(), deal: { rules: vector.rules, seed: vector.seed, index: 0 } });
+    const worker = new Worker(at("js/hand-worker.js"), { type: "module" });
+    const result = await new Promise((resolve, reject) => {
+      worker.onmessage = event => resolve(event.data);
+      worker.onerror = reject;
+      worker.postMessage(job);
+    });
+    worker.terminate();
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(encodeState(run.game)));
+    return { hash: Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2,"0")).join(""), result };
+  })()`);
+  const { classicDeal, pendingDeal } = await import("../js/engine/deal.js");
+  const { createState } = await import("../js/engine/state.js");
+  assert.equal(parity.hash, vector.sha256);
+  assert.deepEqual(parity.result, classicDeal(pendingDeal({
+    ...createState(), deal: { rules: vector.rules, seed: vector.seed, index: 0 },
+  })));
   assert.deepEqual(errors, []);
   console.log(
     "Chromium passed the seeded shape catalogue, DOM/Canvas geometry, mobile fit, and lab isolation. " +
