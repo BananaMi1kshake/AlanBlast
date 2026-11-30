@@ -32,3 +32,65 @@
 .lab-preview { min-width: 0; overflow-x: auto; }
 #input-telemetry { white-space: pre-wrap; font-size: .8rem; min-height: 6.5em; }
 #sandbox { box-sizing: content-box; }
+
+#playtest { max-width: 620px; }
+#playtest-settings > summary { cursor: pointer; min-height: 29px; }
+#playtest-config { margin-top: .5rem; }
+#lab-modes a { color: var(--accent); padding: 6px 10px; }
+.playtest-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+#playtest .playtest-controls label { display: grid; justify-content: start; gap: 5px; }
+#playtest select, #playtest input { max-width: 100%; min-height: 40px; border: 1px solid var(--cell); border-radius: 7px; background: var(--board); color: var(--ink); font: inherit; padding: 4px 8px; }
+#playtest input[type="checkbox"] { min-height: auto; }
+#playtest-custom { margin: .6rem 0; }
+#playtest-weights { padding-top: .65rem; }
+#playtest-weights input { width: 72px; }
+.playtest-actions { align-items: center; }
+.playtest-actions button { min-height: 44px; }
+#playtest-status { font-size: .89rem; color: var(--muted); min-height: 1.4em; }
+#playtest-board { display: block; width: 100%; height: min(820px, calc(100dvh - 145px)); min-height: 370px; border: 0; border-radius: 10px; }
+#playtest-diagnostics { white-space: pre-wrap; font-size: .8rem; overflow-wrap: anywhere; }
+
+.playtest-home { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+.playtest-toolbar summary { display: list-item; }
+.playtest-options { min-width: 0; }
+body[data-playtest-active] { overflow: hidden; overscroll-behavior: none; }
+[data-playtest-active] #playtest {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  height: 100dvh;
+  max-width: none;
+  padding-top: env(safe-area-inset-top);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--chrome);
+}
+[data-playtest-active] .playtest-toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px;
+}
+[data-playtest-active] #playtest-settings > summary {
+  display: list-item;
+  min-height: 44px;
+  line-height: 44px;
+}
+[data-playtest-active] .playtest-options {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  width: min(100%, 430px);
+  max-height: calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--board);
+  padding: 12px;
+  border: 1px solid var(--cell);
+  border-radius: 0 0 12px 12px;
+}
+[data-playtest-active] #playtest-board { height: 100%; min-height: 0; border-radius: 0; }
+[data-playtest-active] .lab > :not(#playtest) { display: none; }

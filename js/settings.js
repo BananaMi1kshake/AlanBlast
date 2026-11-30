@@ -1,3 +1,4 @@
+import { APP_VERSION, BUILD_COMMIT } from "./build-info.js";
 import { MATERIALS } from "./themes.js";
 import { MOTION } from "./motion.js";
 
@@ -48,6 +49,10 @@ export function createMotionPreference(settings) {
 export function bindSettings(settings, preference, { onOpen, onRestart, onChange, onInteraction, vibrationSupported, storage }) {
   const dialog = document.querySelector("#settings");
   const opener = document.querySelector("#open-settings");
+  dialog.querySelector("#app-version").textContent = APP_VERSION;
+  const revision = dialog.querySelector("#app-build");
+  revision.textContent = BUILD_COMMIT.slice(0, 12);
+  revision.title = BUILD_COMMIT;
   const panel = document.querySelector("#settings-panel");
   const confirmation = document.querySelector("#restart-confirm");
   const resume = document.querySelector("#resume");

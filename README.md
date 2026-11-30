@@ -279,9 +279,13 @@ Phase 9.1 pins the 38 production shape IDs and adds a localhost visual catalogue
 
 Phase 9.2 pins Classic deal identity and adds experimental V4 profiles A, B and C to the localhost Gameplay Lab. The [engine guide](DETERMINISTIC_ENGINE.md) covers retry and restore. The [V4 trial](docs/phase-9-2/V4.md) covers profile settings, paired benchmarks and the human playtest gate.
 
+Phase 9.2.1 adds Balanced, Generous and Very Generous experiments. The isolated Gameplay Lab supports HTTPS phone sessions, custom weights, fixed or random seeds, and JSON reports. [Generation and mobile playtesting guide](docs/phase-9-2-1/GENERATION.md)
+
+Settings → **Developer Mode** opens the isolated Gameplay Lab on GitHub Pages. Settings also shows the build commit and can install a waiting update. [Phone playtesting, updates and rollback](docs/PAGES_PLAYTEST.md)
+
 ## Project Status
 
-Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.4. See the [release notes](RELEASE_CANDIDATE.md) for verification and open device testing.
+Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.5. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
 
 ## Disclaimer
 

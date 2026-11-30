@@ -41,6 +41,7 @@ export function runMatched(which, cases) {
   const fixtures = matchedBoards(cases);
   const shapeCounts = Array(LEGACY_PACK.entries.length).fill(0);
   const proposed = shapeCounts.slice();
+  const opportunistic = {}, effective = {}, weighted = {};
   const elapsed = [], stages = {}, scenarios = {}, objectives = {}, proofs = {};
   const totals = { generated: 0, unresolved: 0, invalid: 0, terminal: 0, fallbacks: 0, singletonFallbacks: 0,
     borrowed: 0, goalFallbacks: 0, solvabilityFallbacks: 0, rawHands: 0, distinctFirst: 0, pathsUnknown: 0 };
@@ -50,15 +51,23 @@ export function runMatched(which, cases) {
     elapsed.push(performance.now() - start);
     const counts = scenarios[scenario] ??= { generated: 0, unresolved: 0, terminal: 0 };
     const stats = result.stats ?? {};
+    if (stats.opportunistic) {
+      const { status, accepted } = stats.opportunistic;
+      opportunistic[status] = (opportunistic[status] ?? 0) + 1;
+      opportunistic.accepted = (opportunistic.accepted ?? 0) + Number(accepted);
+      effective[stats.effective] = (effective[stats.effective] ?? 0) + 1;
+      if (stats.weighted) weighted[stats.weighted] = (weighted[stats.weighted] ?? 0) + 1;
+    }
     const objective = objectives[stats.requested] ??= { requested: 0, witnessed: 0, budgetMiss: 0, otherMiss: 0 };
     objective.requested++;
-    objective.witnessed += Number(stats.requested !== undefined && stats.requested === stats.delivered);
-    const missed = stats.requested !== stats.delivered;
+    objective.witnessed += Number(stats.requested !== undefined && (stats.objective === "witnessed" || stats.requested === stats.delivered));
+    const met = stats.objective === "witnessed" || stats.requested === stats.delivered;
+    const missed = !met;
     const budget = stats.objective === "budget-miss" || (!stats.objective && (stats.goalTimeouts > 0 || stats.guideStatus === "timeout"));
     objective.budgetMiss += Number(missed && budget);
     objective.otherMiss += Number(missed && !budget);
     totals.fallbacks += Number(Boolean(stats.fallback || stats.v2Fallback || stats.goalFallback));
-    totals.goalFallbacks += Number(Boolean(stats.requested && stats.requested !== stats.delivered));
+    totals.goalFallbacks += Number(Boolean(stats.requested && missed));
     totals.solvabilityFallbacks += stats.fallbacks ?? Number(!!stats.fallback);
     totals.singletonFallbacks += Number(stats.fallback === "single");
     totals.borrowed += stats.borrowed ?? 0;
@@ -99,12 +108,12 @@ export function runMatched(which, cases) {
   assert.equal(full, 250);
   assert.equal(totals.invalid, 0);
   assert.equal(totals.terminal, 0);
-  if (which.startsWith("v4")) {
+  if (!["v2", "v3"].includes(which)) {
     assert.equal(compareDeal(which, [null], [], comparisonSeed(0)).kind, "unresolved");
     assert.equal(totals.generated, cases);
   }
   return { dealer: which, cases, fullControls: full,
     corpus: createHash("sha256").update(JSON.stringify(fixtures)).digest("hex"),
-    totals, scenarios, objectives, proofs, stages, latency: percentiles(elapsed),
+    totals, scenarios, objectives, proofs, stages, opportunistic, effective, weighted, latency: percentiles(elapsed),
     proposed: distribution(proposed, LEGACY_PACK.entries), accepted: distribution(shapeCounts, LEGACY_PACK.entries) };
 }

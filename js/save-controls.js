@@ -1,5 +1,5 @@
 import { SETTINGS_KEY } from "./settings.js";
-import { APP_VERSION, BACKUP_LIMIT, BACKUP_NOTICE, exportBackup, prepareImport, resetProgress } from "./backup.js";
+import { BACKUP_LIMIT, BACKUP_NOTICE, exportBackup, prepareImport, resetProgress } from "./backup.js";
 import { loadCampaign } from "./campaign.js";
 import { currentDay, loadChallenges } from "./challenges.js";
 
@@ -15,7 +15,6 @@ export function bindSaveControls({ gameStorage } = {}) {
   const cancel = confirmation.querySelector("#cancel-backup");
   let pending;
   let request = 0;
-  document.querySelector("#app-version").textContent = APP_VERSION;
 
   function report(error) {
     status.textContent = error instanceof Error ? error.message : String(error);

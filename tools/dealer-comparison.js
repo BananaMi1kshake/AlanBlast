@@ -1,13 +1,16 @@
 import { dealRandom, seedHex } from "../js/engine/random.js";
 import { generateHandV2 } from "../js/generator.js";
+import { dealGenerous, GENEROUS_PROFILES } from "../js/dealers/generous.js";
 import { dealV4 } from "../js/dealers/v4.js";
 import { generateHandV3 } from "./constructive-dealer.js";
 
-export const dealers = Object.freeze(["v2", "v3", "v4a", "v4b", "v4c"]);
+export const dealers = Object.freeze(["v2", "v3", "v4a", "v4b", "v4c", ...Object.keys(GENEROUS_PROFILES)]);
 
-export function compareDeal(which, board, bag, seed, index = 0) {
-  if (which.startsWith("v4")) {
-    const result = dealV4({ board, bag, seed, index, profile: which.at(-1).toUpperCase() });
+export function compareDeal(which, board, bag, seed, index = 0, custom) {
+  if (which.startsWith("v4") || Object.hasOwn(GENEROUS_PROFILES, which) || which === "custom") {
+    const result = which.startsWith("v4")
+      ? dealV4({ board, bag, seed, index, profile: which.at(-1).toUpperCase() })
+      : dealGenerous({ board, bag, seed, index, config: which === "custom" ? custom : GENEROUS_PROFILES[which] });
     return { ...result, bag: result.bagAfter,
       status: result.kind === "dealt" ? "solvable" : result.kind === "provenTerminal" ? "impossible" : "timeout" };
   }

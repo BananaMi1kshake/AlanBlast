@@ -35,6 +35,8 @@ if (!preview) {
 } else {
   $("install-panel").hidden = true;
   $("save-controls").hidden = true;
+  $("developer-mode").hidden = true;
+  $("build-details").hidden = true;
 }
 
 $("skip-tutorial").addEventListener("click", () => {

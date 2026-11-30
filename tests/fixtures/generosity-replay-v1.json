@@ -1,0 +1,11 @@
+{
+  "seed": "000000000000002a",
+  "config": { "regular": 35, "line": 35, "allClear": 30, "acceptance": 90 },
+  "moves": [
+    {"slot":0,"x":0,"y":0}, {"slot":2,"x":4,"y":0}, {"slot":1,"x":0,"y":0},
+    {"slot":1,"x":2,"y":0}, {"slot":2,"x":3,"y":0}, {"slot":0,"x":0,"y":0},
+    {"slot":0,"x":2,"y":0}, {"slot":2,"x":5,"y":0}, {"slot":1,"x":0,"y":0}
+  ],
+  "score": 441,
+  "sha256": "8d9a4a3a8f8b47ceeca0064983efeb97acb11b32f2135c9e5747609600f98f06"
+}

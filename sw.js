@@ -1,5 +1,5 @@
 const prefix = `alanblox:${self.registration.scope}:shell-`;
-const cacheName = `${prefix}18`;
+const cacheName = `${prefix}20`;
 const shell = [
   "./index.html",
   "./play.html",
@@ -31,6 +31,7 @@ const shell = [
   "./js/world-select.js",
   "./js/world-art.js",
   "./js/pwa.js",
+  "./js/build-info.js",
   "./js/campaign.js",
   "./js/adventure.js",
   "./js/adventure-storage.js",
@@ -82,6 +83,16 @@ const shell = [
   "./js/storage.js",
   "./js/settings.js",
 ];
+// The hosted playtest dependency graph is part of the offline release.
+const playtest = [
+  "./tools/gameplay-lab.html", "./tools/gameplay-lab.css", "./tools/gameplay-lab-entry.js",
+  "./tools/generation-playtest.js", "./tools/lab-worker.js", "./tools/dealer-comparison.js",
+  "./tools/constructive-dealer.js", "./tools/classic-scoring.js", "./tools/classic-openings.js",
+  "./tools/analysis-core.js", "./tools/player-strategies.js",
+  "./js/experimental-generator.js", "./js/engine/replay.js",
+  "./js/dealers/v4.js", "./js/dealers/generous.js", "./js/dealers/generosity-profile.js",
+  "./js/dealers/clear-cover.js", "./js/dealers/analysis.js", "./js/dealers/planning.js", "./js/dealers/tickets.js",
+];
 const textures = [
   "./assets/materials/yarn.svg",
   "./assets/materials/wood.svg",
@@ -103,10 +114,12 @@ const textures = [
   "./assets/materials/wicker.svg",
   "./assets/materials/glitter.svg",
 ];
-const shellUrls = new Set([...shell, ...textures].map(path => new URL(path, self.registration.scope).href));
+const shellUrls = new Set([...shell, ...textures, ...playtest].map(path => new URL(path, self.registration.scope).href));
 const home = self.registration.scope;
 const index = new URL("./index.html", home).href;
-const pages = new Set([index, new URL("./play.html", home).href, new URL("./adventure.html", home).href, new URL("./progress.html", home).href, new URL("./daily.html", home).href]);
+const pages = new Set([
+  "./index.html", "./play.html", "./adventure.html", "./progress.html", "./daily.html", "./tools/gameplay-lab.html",
+].map(path => new URL(path, home).href));
 const audioDirectory = new URL("./audio/", home).href;
 
 async function cacheCustomSounds(cache) {
@@ -133,9 +146,15 @@ async function cacheCustomSounds(cache) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([...shell, ...textures].map(path => new Request(new URL(path, home), { cache: "reload" })));
+    await cache.addAll([...shell, ...textures, ...playtest].map(path => new Request(new URL(path, home), { cache: "reload" })));
     await cacheCustomSounds(cache);
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "activate-update" && event.source?.url.startsWith(home)) {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 
 self.addEventListener("activate", event => {

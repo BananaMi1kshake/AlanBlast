@@ -26,3 +26,13 @@ export function isPerformanceFrame(child, parent) {
     && lab.origin === play.origin
     && lab.pathname === new URL("./tools/performance-lab.html", play).pathname;
 }
+
+export function isGenerationFrame(child, parent) {
+  const play = new URL(child);
+  const lab = new URL(parent);
+  return play.searchParams.get("lab") === "generation"
+    && play.pathname === new URL("./play.html", play).pathname
+    && (play.protocol === "https:" || isLoopback(play.hostname))
+    && lab.origin === play.origin
+    && lab.pathname === new URL("./tools/gameplay-lab.html", play).pathname;
+}

@@ -1,4 +1,6 @@
 import { createGame, placePiece, SHAPES } from "../js/game.js";
+import { immediateTrayClear } from "../js/dealers/clear-cover.js";
+import { survivalAtCap } from "../tools/survival.js";
 import { searchHand } from "../js/solver.js";
 import { inspectSequences } from "../tools/analysis-core.js";
 import { generateOpening } from "../tools/classic-openings.js";
@@ -7,23 +9,26 @@ import { boardFeatures } from "../js/dealers/analysis.js";
 import { boardMask } from "../js/engine/masks.js";
 import { LEGACY_PACK } from "../js/shapes/packs.js";
 import { compareDeal, comparisonSeed, dealers, distribution, percentiles } from "../tools/dealer-comparison.js";
+import { chooseCasually } from "../tools/casual-strategies.js";
 import { choose, occupied, randomFrom, summary } from "../tools/player-strategies.js";
 
 const [which = "v2", startType = "empty", count = "12", limit = "300", model = "current"] = process.argv.slice(2);
 const runs = Number(count);
 const cap = Number(limit);
-const policies = ["random", "greedy", "combo", "cleanup", "solver", "allClear"];
+const policies = ["random", "casual", "greedy", "combo", "cleanup", "straightforward", "solver", "allClear"];
 const players = process.env.ALANBLOX_POLICIES?.split(",") ?? (model === "current" ? policies : ["combo"]);
 if (!players.every(policy => policies.includes(policy))) throw Error("Unknown player policy");
 if (!dealers.includes(which) || !["varied", "empty"].includes(startType) || !Object.hasOwn(SCORE_MODELS, model)
-  || ![runs, cap].every(n => Number.isSafeInteger(n) && n > 0)) throw Error("Use v2|v3|v4a|v4b|v4c empty|varied runs cap scoringModel");
+  || ![runs, cap].every(n => Number.isSafeInteger(n) && n > 0)) throw Error("Use a supported dealer ID and empty|varied runs cap scoringModel");
 const score = (game, result) => experimentalAward(moveFacts(game, result), game, SCORE_MODELS[model]).points;
 const increment = (counts, key) => { counts[key] = (counts[key] ?? 0) + 1; };
+const auditEvery = Number(process.env.ALANBLOX_AUDIT_EVERY ?? 0);
 const result = {};
 const seeds = Array.from({ length: runs }, (_, run) => (0x8310453 + run * 19531) >>> 0);
 const openings = seeds.map(seed => startType === "varied" ? generateOpening({ random: randomFrom(seed ^ 0x7fc00) }) : null);
 for (const strategy of players) {
-  const stats = { hands: 0, opportunities: 0, unknown: 0, multiLine: 0, lines: 0, moves: 0, occupancy: {},
+  const stats = { hands: 0, opportunities: 0, unknown: 0, singleLine: 0, multiLine: 0, lines: 0, moves: 0, occupancy: {},
+    opportunistic: {}, weighted: {}, effective: {}, delivered: {}, significantGaps: [], audits: [],
     shapeCounts: Array(SHAPES.length).fill(0), rawShapeCounts: Array(SHAPES.length).fill(0),
     fallbacks: 0, borrowed: 0, solvabilityFallbacks: 0, singletonFallbacks: 0, v2Fallbacks: 0, goals: {}, comboLengths: {}, comboExpirations: 0, stages: {},
     shapePaths: { found: 0, one: 0, budget: 0 },
@@ -45,6 +50,9 @@ for (const strategy of players) {
     let dealIndex = 0;
     let hands = 0;
     let nonOpeningMoves = 0;
+    let immediateOpportunities = 0;
+    let previousClear = null;
+    let openingClears = 0;
     let nonOpeningOpportunities = 0;
     let nonOpeningUnknown = 0;
     let nonOpeningClears = 0;
@@ -62,6 +70,13 @@ for (const strategy of players) {
         const next = compareDeal(which, game.board, game.bag, dealSeed, dealIndex);
         dealerMs.push(performance.now() - began);
         const { stats: dealStats = {} } = next;
+        if (dealStats.opportunistic) {
+          increment(stats.opportunistic, dealStats.opportunistic.status);
+          if (dealStats.opportunistic.accepted) increment(stats.opportunistic, "accepted");
+          if (dealStats.weighted) increment(stats.weighted, dealStats.weighted);
+          increment(stats.effective, dealStats.effective);
+        }
+        if (dealStats.delivered) increment(stats.delivered, dealStats.delivered);
         stats.fallbacks += Number(!!dealStats.fallback || !!dealStats.goalFallback || !!dealStats.v2Fallback);
         stats.borrowed += dealStats.borrowed ?? 0;
         stats.solvabilityFallbacks += dealStats.fallbacks ?? Number(!!dealStats.fallback);
@@ -74,7 +89,7 @@ for (const strategy of players) {
         for (const hand of dealStats.rawProposals ?? []) for (const id of hand) stats.rawShapeCounts[id]++;
         const goal = stats.goals[dealStats.requested] ??= { requested: 0, delivered: 0, searchBudgets: 0 };
         goal.requested++;
-        goal.delivered += Number(dealStats.delivered === dealStats.requested && next.status === "solvable");
+        goal.delivered += Number((dealStats.objective === "witnessed" || dealStats.delivered === dealStats.requested) && next.status === "solvable");
         goal.searchBudgets += Number(dealStats.guideStatus === "timeout") + (dealStats.goalTimeouts ?? dealStats.unknown ?? 0);
         if (!next.hand) { stop = next.status; break; }
         dealIndex++;
@@ -94,33 +109,54 @@ for (const strategy of players) {
           stats.pathSamples.counts.push(paths.solutions);
           stats.pathSamples[paths.complete ? "exact" : "lowerBounds"]++;
         }
+        const immediate = immediateTrayClear(game.board, game.hand);
         const opportunity = searchHand(game.board, game.hand, { goal: "allClear", maxChecks: 16000 });
+        if (hands > 1 && auditEvery && stats.hands % auditEvery === 0) {
+          stats.audits.push({ board: game.board, hand: game.hand, witness: immediate ?? null, status: opportunity.status });
+        }
+        if (immediate && opportunity.status !== "solvable") {
+          const rest = game.hand.slice();
+          rest.splice(rest.indexOf(immediate.id), 1);
+          const suffix = searchHand(Array(64).fill(null), rest, { maxChecks: 1000 });
+          if (suffix.sequence) {
+            opportunity.status = "solvable";
+            opportunity.sequence = [immediate, ...suffix.sequence];
+          }
+        }
         stats.opportunities += Number(opportunity.status === "solvable");
         stats.unknown += Number(opportunity.status === "timeout");
         if (hands === 1) openingOpportunity = opportunity.status;
         else {
+          immediateOpportunities += Number(!!immediate);
           nonOpeningOpportunities += Number(opportunity.status === "solvable");
           nonOpeningUnknown += Number(opportunity.status === "timeout");
         }
         plan = strategy === "allClear" ? (opportunity.sequence
-          ?? searchHand(game.board, game.hand, { goal: "cleanup", maxChecks: 3000 }).sequence ?? []).slice() : [];
+          ?? (immediate ? [immediate] : searchHand(game.board, game.hand, { goal: "cleanup", maxChecks: 3000 }).sequence) ?? []).slice() : [];
         dealt = true;
       }
       const planned = plan.shift();
       const placed = planned ? placePiece(game, game.hand.indexOf(planned.id), planned.x, planned.y)
-        : choose(game, strategy, playerRandom, score);
+        : ["casual", "straightforward"].includes(strategy) ? chooseCasually(game, strategy, playerRandom)
+          : choose(game, strategy, playerRandom, score);
       if (!placed) { stop = "blocked"; break; }
       const move = moveFacts(game, placed);
       facts.push(move);
       nonOpeningMoves += Number(hands > 1);
       stats.lines += move.lines;
+      stats.singleLine += Number(move.lines === 1);
       stats.multiLine += Number(move.lines > 1);
+      if (move.lines) {
+        if (previousClear !== null) stats.significantGaps.push(facts.length - previousClear);
+        previousClear = facts.length;
+      }
       game = placed.game;
       if (!game.combo && pendingCombo) { increment(stats.comboLengths, pendingCombo); stats.comboExpirations++; pendingCombo = 0; }
       if (game.combo) pendingCombo = game.combo;
       maxCombo = Math.max(maxCombo, game.combo);
       if (move.fullBoardClear) {
         nonOpeningClears += Number(hands > 1);
+        openingClears += Number(hands === 1);
         if (clears.length) stats.rep.push(facts.length - clears.at(-1));
         else first.push(facts.length);
         clears.push(facts.length);
@@ -130,7 +166,8 @@ for (const strategy of players) {
     if (pendingCombo) increment(stats.comboLengths, pendingCombo);
     stats.moves += facts.length;
     stats.sessions.push({ seed, moves: facts.length, stop, clears, maxCombo, materials: [...materials],
-      score: game.score, openingOpportunity, nonOpeningMoves, nonOpeningOpportunities, nonOpeningUnknown, nonOpeningClears });
+      score: game.score, openingOpportunity, openingClears, immediateOpportunities, nonOpeningMoves,
+      nonOpeningDeals: Math.max(0, hands - 1), nonOpeningOpportunities, nonOpeningUnknown, nonOpeningClears });
     for (const [id, rules] of Object.entries(SCORE_MODELS)) scores[id].push(replayScores(facts, rules));
   }
   const comparisons = Object.fromEntries(Object.entries(scores).map(([id, results]) => [id, {
@@ -143,11 +180,13 @@ for (const strategy of players) {
     })),
   }]));
   result[strategy] = {
-    ...stats, first: summary(first), repeat: summary(stats.rep), noClear: stats.sessions.filter(s => !s.clears.length).length,
+    ...stats, significantGaps: summary(stats.significantGaps), first: summary(first), repeat: summary(stats.rep),
+    survival: survivalAtCap(stats.sessions, cap), noClear: stats.sessions.filter(s => !s.clears.length).length,
     capped: stats.sessions.filter(s => s.stop === "cap").length, stops: stats.sessions.reduce((all, s) => {
       increment(all, s.stop); return all;
     }, {}), lengths: summary(stats.sessions.map(s => s.moves)), maxCombo: summary(stats.sessions.map(s => s.maxCombo)),
-    materials: summary(stats.sessions.map(s => s.materials.length)), linesPer100: 100 * stats.lines / stats.moves,
+    materials: summary(stats.sessions.map(s => s.materials.length)),
+    singlePer100: 100 * stats.singleLine / stats.moves, multiPer100: 100 * stats.multiLine / stats.moves, linesPer100: 100 * stats.lines / stats.moves,
     singletonRate: stats.shapeCounts[0] / (3 * stats.hands), generation: percentiles(dealerMs), comparisons,
     proposed: distribution(stats.rawShapeCounts, LEGACY_PACK.entries),
     accepted: distribution(stats.shapeCounts, LEGACY_PACK.entries),
