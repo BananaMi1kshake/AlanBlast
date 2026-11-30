@@ -7,6 +7,12 @@ import { generateHandV2 } from "../js/generator.js";
 import { generateHandV3 } from "../tools/constructive-dealer.js";
 import { clearLines, referenceSolves } from "../tests/reference-solver.js";
 
+if (process.argv[2] === "matched") {
+  const { runMatched } = await import("./benchmark-matched.js");
+  console.log(JSON.stringify(runMatched(process.argv[3] ?? "v2", Number(process.argv[4] ?? 10000)), null, 2));
+  process.exit(0);
+}
+
 const version = process.argv[2] ?? "v1";
 if (!["v1", "v2", "v3", "experimental"].includes(version)) throw new Error("Use v1, v2, v3, or experimental.");
 const generate = { v1: generateHand, v2: generateHandV2, v3: generateHandV3, experimental: generateExperimental }[version];

@@ -68,7 +68,7 @@ const shell = [
   "./js/generator.js",
   "./js/hand-request.js",
   "./js/engine/state.js", "./js/engine/transition.js", "./js/engine/geometry.js",
-  "./js/engine/scoring.js", "./js/engine/random.js", "./js/engine/deal.js", "./js/rules/registry.js",
+  "./js/engine/scoring.js", "./js/engine/masks.js", "./js/engine/random.js", "./js/engine/deal.js", "./js/rules/registry.js",
   "./js/hand-worker.js",
   "./js/scoring.js",
   "./js/themes.js",

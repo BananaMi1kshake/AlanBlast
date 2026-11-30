@@ -1,0 +1,228 @@
+{
+  "dealer": "v3",
+  "cases": 10000,
+  "fullControls": 250,
+  "corpus": "ff66e0664ca2d852afc7d52270af667f0f1f1e86dcf778f52ca71faefa6abf5c",
+  "totals": {
+    "generated": 10000,
+    "unresolved": 0,
+    "invalid": 0,
+    "terminal": 0,
+    "fallbacks": 3362,
+    "singletonFallbacks": 0,
+    "borrowed": 0,
+    "goalFallbacks": 2879,
+    "solvabilityFallbacks": 1271,
+    "rawHands": 40960,
+    "distinctFirst": 0,
+    "pathsUnknown": 0
+  },
+  "scenarios": {
+    "opening": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "sparse": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "scatter": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "clumps": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "dense": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "wells": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "checker/conflict": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "intersection": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    }
+  },
+  "objectives": {
+    "standard": {
+      "requested": 4039,
+      "witnessed": 4039,
+      "budgetMiss": 0,
+      "otherMiss": 0
+    },
+    "cleanup": {
+      "requested": 1977,
+      "witnessed": 1071,
+      "budgetMiss": 701,
+      "otherMiss": 205
+    },
+    "multiLine": {
+      "requested": 1509,
+      "witnessed": 360,
+      "budgetMiss": 371,
+      "otherMiss": 778
+    },
+    "line": {
+      "requested": 1497,
+      "witnessed": 1395,
+      "budgetMiss": 102,
+      "otherMiss": 0
+    },
+    "allClear": {
+      "requested": 978,
+      "witnessed": 256,
+      "budgetMiss": 590,
+      "otherMiss": 132
+    }
+  },
+  "proofs": {
+    "multiLine": 360,
+    "line": 2412,
+    "cleanup": 1071,
+    "allClear": 256
+  },
+  "stages": {
+    "reserve": 13982231,
+    "construction": 41673200,
+    "objective": 17106512,
+    "witness": 676
+  },
+  "latency": {
+    "p50": 0.399,
+    "p95": 5.234,
+    "p99": 17.483,
+    "max": 68.869
+  },
+  "proposed": {
+    "orientation": [
+      3277,
+      3233,
+      3254,
+      3189,
+      3158,
+      3272,
+      3198,
+      3267,
+      3217,
+      3272,
+      3215,
+      3278,
+      3272,
+      3163,
+      3187,
+      3209,
+      3248,
+      3189,
+      3216,
+      3194,
+      3302,
+      3268,
+      3293,
+      3178,
+      3247,
+      3253,
+      3196,
+      3145,
+      3258,
+      3231,
+      3236,
+      3308,
+      3241,
+      3242,
+      3234,
+      3253,
+      3239,
+      3248
+    ],
+    "families": {
+      "single": 3277,
+      "bar2": 6487,
+      "bar3": 6347,
+      "bar4": 6470,
+      "square2": 3267,
+      "square3": 3217,
+      "corner3": 13037,
+      "pentomino-v": 12807,
+      "tetromino-t": 12901,
+      "zigzag4": 12986,
+      "pentomino-i": 6449,
+      "rectangle6": 6403,
+      "elbow4": 25984,
+      "pentomino-x": 3248
+    }
+  },
+  "accepted": {
+    "orientation": [
+      4145,
+      1239,
+      1141,
+      1014,
+      924,
+      725,
+      653,
+      548,
+      527,
+      896,
+      966,
+      1080,
+      883,
+      492,
+      492,
+      500,
+      494,
+      611,
+      640,
+      646,
+      661,
+      780,
+      577,
+      770,
+      513,
+      660,
+      606,
+      453,
+      508,
+      626,
+      602,
+      576,
+      569,
+      568,
+      565,
+      622,
+      623,
+      1105
+    ],
+    "families": {
+      "single": 4145,
+      "bar2": 2380,
+      "bar3": 1938,
+      "bar4": 1378,
+      "square2": 548,
+      "square3": 527,
+      "corner3": 3825,
+      "pentomino-v": 1978,
+      "tetromino-t": 2558,
+      "zigzag4": 2640,
+      "pentomino-i": 1266,
+      "rectangle6": 961,
+      "elbow4": 4751,
+      "pentomino-x": 1105
+    }
+  }
+}

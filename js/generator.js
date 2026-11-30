@@ -45,15 +45,16 @@ function guidedHand(board, base, below, limits) {
   const suffix = searchHand(Array(SIZE ** 2).fill(null), base.hand.slice(0, HAND_SIZE - found.sequence.length),
     { maxChecks: limits.checksPerProposal });
   if (suffix.status !== "solvable") return { status: "timeout", checks: found.checks + suffix.checks };
-  return { status: "found", hand, bag, checks: found.checks + suffix.checks };
+  return { status: "found", hand, bag, witness: [...found.sequence, ...suffix.sequence], checks: found.checks + suffix.checks };
 }
 
 export function generateHandV2(board, remainder, {
-  random = Math.random, weights = STRATEGY_WEIGHTS, strategy, limits = GENERATION_LIMITS, onProposal, bagBelow, tieBelow = max => Math.floor(random() * max),
+  random = Math.random, weights = STRATEGY_WEIGHTS, strategy, limits = GENERATION_LIMITS, onProposal, onWork, onWitness, bagBelow, tieBelow = max => Math.floor(random() * max),
 } = {}) {
   const requested = strategy ?? selectStrategy(random, weights);
   if (!Object.hasOwn(STRATEGY_WEIGHTS, requested)) throw new RangeError("Unknown deal strategy");
-  const base = generateHand(board, remainder, { random, maxChecks: limits.standardChecks, onProposal, bagBelow });
+  const base = generateHand(board, remainder, { random, maxChecks: limits.standardChecks, onProposal, bagBelow,
+    onWork: onWork && (n => onWork("reserve", n)) });
   const stats = { ...base.stats, requested, delivered: "standard", goalFallback: false, goalChecks: 0, goalTimeouts: 0, guided: false };
   if (base.status !== "solvable" || requested === "standard") return { ...base, stats };
   if (requested === "cleanup" && board.filter(cell => cell !== null).length < limits.cleanupCells) {
@@ -69,8 +70,10 @@ export function generateHandV2(board, remainder, {
       goal: requested, maxChecks, cleanupCells: limits.cleanupCells,
     });
     stats.goalChecks += result.checks;
+    onWork?.("objective", result.checks);
     if (result.status === "solvable") {
       stats.delivered = requested;
+      onWitness?.(result.sequence);
       return { hand: candidate.hand, bag: candidate.bag, status: "solvable", stats };
     }
     if (result.status === "timeout") stats.goalTimeouts++;
@@ -84,9 +87,11 @@ export function generateHandV2(board, remainder, {
   if (requested === "allClear" && limits.guideChecks > 0) {
     const result = guidedHand(board, base, tieBelow, limits);
     stats.goalChecks += result.checks;
+    onWork?.("construction", result.checks);
     if (result.status === "found") {
       stats.delivered = requested;
       stats.guided = true;
+      onWitness?.(result.witness);
       return { status: "solvable", hand: result.hand, bag: result.bag, stats };
     }
     if (result.status === "timeout") stats.goalTimeouts++;

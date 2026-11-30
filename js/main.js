@@ -61,6 +61,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   let notificationTimer;
   let inputTrace;
   let diagnostics;
+  let manualLabDeals = false;
 
   function sample(samples, start) {
     samples.push(performance.now() - start);
@@ -142,6 +143,11 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
 
   function deal(timeout = DEAL_TIMEOUT, focusTray = false) {
     if (!mayWrite()) return;
+    if (manualLabDeals) {
+      pending.textContent = "Tray spent. Deal again from the gameplay lab.";
+      pending.hidden = false;
+      return;
+    }
     const job = session.prepareDeal();
     if (!job) return;
     session.persist();
@@ -188,6 +194,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   function restart() {
     if (!mayWrite()) return;
     resetFeedback();
+    manualLabDeals = false;
     session.restart();
     update(false, { type: "start" });
     view.announce(adventure ? "Level restarted." : "New game.");
@@ -231,7 +238,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
 
   if (toolAccess && !adventure) {
     window.alanbloxLab = {
-      snapshot: () => structuredClone({ game: session.game, highScore: session.best }),
+      snapshot: () => structuredClone({ game: session.game, highScore: session.best, manualDeals: manualLabDeals }),
       tuneInput(values, onFrame) {
         inputTrace = onFrame;
         return input.configure(values);
@@ -246,7 +253,8 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
         handMs: [...diagnostics.deal],
         activeParticles: view.particleCount(),
       },
-      load(next, { holdDeal = false } = {}) {
+      load(next, { holdDeal = false, manualDeals = false } = {}) {
+        manualLabDeals = manualDeals;
         resetFeedback();
         audio.stop();
         haptics.stop();

@@ -1,47 +1,10 @@
-import { placementIndices } from "./geometry.js";
+import { afterPlacement, bits, boardMask, buildPlacementMasks, lineMasks, occupancy } from "./engine/masks.js";
 import { drawCandidate, HAND_SIZE, SHAPES, SIZE } from "./pieces.js";
-
-const bits = Array.from({ length: SIZE ** 2 }, (_, index) => 1n << BigInt(index));
-const lineMasks = [];
-for (let i = 0; i < SIZE; i++) {
-  let row = 0n;
-  let column = 0n;
-  for (let j = 0; j < SIZE; j++) {
-    row |= bits[i * SIZE + j];
-    column |= bits[j * SIZE + i];
-  }
-  lineMasks.push(row, column);
-}
-
-function buildPlacementMasks(shapes) {
-  return shapes.map(shape => {
-    const masks = [];
-    for (let y = 0; y <= SIZE - shape.height; y++) {
-      for (let x = 0; x <= SIZE - shape.width; x++) {
-        masks.push(placementIndices(shape, x, y).reduce((mask, index) => mask | bits[index], 0n));
-      }
-    }
-    return masks;
-  });
-}
 
 const placements = buildPlacementMasks(SHAPES);
 const largestFirst = SHAPES.map((_, id) => id)
   .sort((a, b) => SHAPES[b].cells.length - SHAPES[a].cells.length);
 const limitReached = Symbol("placement budget exhausted");
-
-function boardMask(board) {
-  return board.reduce((mask, cell, index) => cell === null ? mask : mask | bits[index], 0n);
-}
-
-function afterPlacement(board, placement) {
-  const occupied = board | placement;
-  let cleared = 0n;
-  for (const line of lineMasks) {
-    if ((occupied & line) === line) cleared |= line;
-  }
-  return occupied & ~cleared;
-}
 
 function makeSearch(maxChecks, masks = placements) {
   let checks = 0;
@@ -90,7 +53,7 @@ function makeSearch(maxChecks, masks = placements) {
     return null;
   }
 
-  return { search, fallback };
+  return { search, fallback, get checks() { return checks; } };
 }
 
 function solveWithMasks(board, hand, maxChecks, masks) {
@@ -115,7 +78,7 @@ export function createHandVerifier(shapes) {
 }
 
 export function generateHand(board, remainder, {
-  random = Math.random, attempts = 12, maxChecks = Infinity, onProposal, bagBelow,
+  random = Math.random, attempts = 12, maxChecks = Infinity, onProposal, bagBelow, onWork,
 } = {}) {
   const search = makeSearch(maxChecks);
   const occupied = boardMask(board);
@@ -140,20 +103,12 @@ export function generateHand(board, remainder, {
   } catch (error) {
     if (error === limitReached) return { status: "timeout", stats };
     throw error;
+  } finally {
+    onWork?.(search.checks);
   }
 }
 
-export const SEARCH_GOALS = Object.freeze(["completion", "line", "cleanup", "reduction", "minimum", "allClear"]);
-
-function count32(value) {
-  value -= (value >>> 1) & 0x55555555;
-  value = (value & 0x33333333) + ((value >>> 2) & 0x33333333);
-  return Math.imul((value + (value >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
-}
-
-function occupancy(mask) {
-  return count32(Number(mask & 0xffffffffn)) + count32(Number(mask >> 32n));
-}
+export const SEARCH_GOALS = Object.freeze(["completion", "line", "multiLine", "cleanup", "reduction", "minimum", "allClear"]);
 
 // A simultaneous clear removes the union of rows and columns. This over-approximates
 // possible removals and can safely rule out clear goals by cell count alone.
@@ -201,7 +156,7 @@ export function searchHand(board, hand, { goal = "completion", maxChecks = Infin
   const initial = boardMask(board);
   const starting = occupancy(initial);
   const optimize = goal === "minimum" || goal === "reduction";
-  const needsEvent = goal === "line" || goal === "allClear";
+  const needsEvent = goal === "line" || goal === "multiLine" || goal === "allClear";
   let checks = 0;
   const memo = new Map();
   const empty = { sequence: [], finalOccupied: 0, minimumOccupied: Infinity };
@@ -221,7 +176,7 @@ export function searchHand(board, hand, { goal = "completion", maxChecks = Infin
     const orderClears = goal !== "completion" && !met && count > 0;
 
     function visit(id, index, width, next, nextCount, rest, cleared) {
-      const hit = goal === "allClear" ? next === 0n : goal === "line" && cleared;
+      const hit = goal === "allClear" ? next === 0n : (goal === "line" || goal === "multiLine") && cleared;
       const suffix = walk(next, nextCount, rest, met || hit);
       if (!suffix) return false;
       const minimum = Math.min(suffix.minimumOccupied, nextCount);
@@ -251,8 +206,9 @@ export function searchHand(board, hand, { goal = "completion", maxChecks = Infin
         const next = afterPlacement(mask, placement);
         const cleared = next !== placed;
         const nextCount = cleared ? occupancy(next) : count + shapeSizes[id];
-        if (orderClears && !cleared) quiet.push([id, index, width, next, nextCount, rest, false]);
-        else if (visit(id, index, width, next, nextCount, rest, cleared)) return store();
+        const targetClear = goal === "multiLine" ? cleared && lineMasks.filter(line => (placed & line) === line).length >= 2 : cleared;
+        if (orderClears && !targetClear) quiet.push([id, index, width, next, nextCount, rest, false]);
+        else if (visit(id, index, width, next, nextCount, rest, targetClear)) return store();
       }
     }
     for (const move of quiet) {

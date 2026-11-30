@@ -3,6 +3,8 @@ import { bindInputLab } from "./input-lab.js";
 import { SEARCH_GOALS } from "../js/solver.js";
 import { STRATEGY_WEIGHTS } from "../js/generator.js";
 import { createGame, SHAPES, SIZE } from "../js/game.js";
+import { SCORE_MODELS } from "./classic-scoring.js";
+import { LEGACY_PACK } from "../js/shapes/packs.js";
 import { MATERIALS, PALETTES, WORLDS, visualProfile } from "../js/themes.js";
 
 const $ = id => document.getElementById(id);
@@ -11,6 +13,7 @@ const result = $("result");
 const colors = ["mint", "sky", "sun", "coral", "lilac"];
 const swatchIds = colors.map(color => SHAPES.findIndex(shape => shape.color === color));
 let worker;
+let continuation;
 const frameAPI = () => iframe.contentWindow.alanbloxLab;
 
 function option(select, value, label) {
@@ -40,6 +43,7 @@ for (const [id, value] of Object.entries(STRATEGY_WEIGHTS)) {
   $("weights").append(label);
 }
 option($("strategy"), "multiLine", labels.multiLine);
+for (const [id, model] of Object.entries(SCORE_MODELS)) option($("v4-score"), id, model.label);
 for (const goal of SEARCH_GOALS) option($("goal"), goal, labels[goal]);
 $("goal").value = "allClear";
 const slots = Array.from({ length: 3 }, (_, slot) => {
@@ -136,6 +140,10 @@ function read() {
 }
 
 function apply() {
+  worker?.terminate();
+  worker = undefined;
+  continuation = undefined;
+  $("v4-next").disabled = true;
   try {
     const game = read();
     frameAPI().load(game);
@@ -144,12 +152,14 @@ function apply() {
   } catch (error) { result.textContent = error.message; }
 }
 
-function showStep(state, label) {
+function showStep(state, label, manualDeals = false) {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = label;
   button.addEventListener("click", () => {
-    frameAPI()?.load(state, { holdDeal: true });
+    continuation = undefined;
+    $("v4-next").disabled = true;
+    frameAPI()?.load(state, { holdDeal: true, manualDeals });
     write(state);
   });
   $("steps").append(button);
@@ -158,14 +168,27 @@ function showStep(state, label) {
 function analyze(action) {
   let game;
   try { game = read(); } catch (error) { result.textContent = error.message; return; }
-  const seed = Number($("seed").value);
+  const continuing = action === "v4-next";
+  if (continuing) {
+    const sandbox = frameAPI()?.snapshot();
+    game = sandbox?.game;
+    if (!continuation || !sandbox?.manualDeals || !game?.hand.every(id => id === null)) {
+      result.textContent = "Play the three revealed pieces before dealing again.";
+      return;
+    }
+  }
+  const seed = continuing ? continuation.seed : Number($("seed").value);
   if (!Number.isSafeInteger(seed)) { result.textContent = "Enter an integer seed."; return; }
   const weights = Object.fromEntries([...$("weights").querySelectorAll("input")].map(input => [input.dataset.strategy, Number(input.value)]));
   if (Object.values(weights).some(value => !Number.isFinite(value) || value < 0)) {
     result.textContent = "Weights must be finite and nonnegative.";
     return;
   }
-  const strategy = $("strategy").value || undefined;
+  const strategy = continuing ? continuation.strategy : $("strategy").value || undefined;
+  const profile = continuing ? continuation.profile : $("v4-profile").value;
+  const index = continuing ? continuation.index : 0;
+  const scoreModel = $("v4-score").value;
+  if (action.startsWith("v4-") && !continuing) game.bag = [];
   const goal = $("goal").value;
   $("steps").replaceChildren();
   worker?.terminate();
@@ -174,6 +197,39 @@ function analyze(action) {
   result.textContent = "Searching…";
   request.onmessage = ({ data }) => {
     if (worker !== request) return;
+    if (data.v4 || data.v4Error) {
+      request.terminate();
+      if (data.v4Error) { result.textContent = data.v4Error; return; }
+      const { first, plan, states, ms, baseline, scoring, current } = data.v4;
+      const lines = [`V4 ${profile} ${first.kind} in ${ms.toFixed(2)} ms · ${LEGACY_PACK.version} / ${LEGACY_PACK.fingerprint}`];
+      if (first.stats) {
+        const { requested, delivered, objective, checks, paths, rawProposals, borrowed, borrowedIds, ticketPositions, fallback } = first.stats;
+        lines.push(`Seed ${seed} · deal ${index} · requested ${labels[requested]} · delivered ${labels[delivered]} · ${objective ?? first.reason}`);
+        lines.push(Object.entries(checks).map(([stage, n]) => `${stage} ${n}`).join(" · "));
+        lines.push(`Choice probe ${paths ?? "pending"} · borrowed ${borrowed ?? 0} · fallback ${fallback ?? "none"}`);
+        const names = ids => ids.map(id => SHAPES[id].name).join(", ");
+        lines.push(`Proposed ${rawProposals.length} trays · ${rawProposals.map(names).join(" / ")}`);
+        if (first.hand) {
+          lines.push(`Accepted ${names(first.hand)} · ticket positions ${ticketPositions.map(index => index === null ? "borrowed" : index + 1).join(", ")}`);
+          if (borrowedIds.length) lines.push(`Borrowed ${names(borrowedIds)}`);
+        }
+      }
+      if (first.proof || !first.stats && first.reason) lines.push(first.proof ?? first.reason);
+      for (const compared of baseline) lines.push(`${compared.version.toUpperCase()} ${compared.status} · ${compared.stats.delivered}`);
+      if (plan) lines.push(`Lookahead ${plan.status} · ${plan.checks} checks${plan.trays ? ` · ${plan.trays.length} witnessed trays` : ""}`);
+      if (first.hand) {
+        lines.push(`Same moves · current ${current.total} · ${SCORE_MODELS[scoreModel].label} ${scoring.total}`);
+        states.forEach((state, i) => showStep(state, i ? `V4 step ${i}` : "V4 tray", true));
+        if (action === "v4-deal" || continuing) {
+          frameAPI()?.load({ ...game, hand: first.hand, bag: first.bagAfter, deal: undefined }, { manualDeals: true });
+          write({ ...game, hand: first.hand });
+          continuation = { seed, index: first.nextIndex, profile, strategy };
+          $("v4-next").disabled = false;
+        }
+      }
+      result.textContent = lines.join("\n");
+      return;
+    }
     const { generations, inspection, states, completions, opening, scoring, plan } = data;
     if (opening) {
       result.textContent = `${opening.band} opening · ${opening.trays} witness trays${opening.fallback ? " · empty fallback" : ""}. Steps beyond the revealed opening are a replay, independent of subsequent live deals.`;
@@ -225,7 +281,7 @@ function analyze(action) {
     if (worker === request) result.textContent = "The worker could not run.";
     request.terminate();
   };
-  request.postMessage({ game, action, options: { seed, weights, strategy, goal } });
+  request.postMessage({ game, action, options: { seed, weights, strategy, goal, profile, index, scoreModel } });
 }
 
 $("state").addEventListener("submit", event => { event.preventDefault(); apply(); });
@@ -235,6 +291,8 @@ $("read").addEventListener("click", () => {
   if (sandbox) write(sandbox.snapshot().game);
 });
 $("reset").addEventListener("click", () => {
+  continuation = undefined;
+  $("v4-next").disabled = true;
   worker?.terminate();
   worker = undefined;
   $("steps").replaceChildren();
@@ -260,3 +318,7 @@ $("preset").value = "demo";
 $("local-only").hidden = true;
 $("lab").hidden = false;
 iframe.src = "../play.html?lab=1";
+
+for (const action of ["v4-deal", "v4-next", "v4-compare", "v4-plan"]) {
+  $(action).addEventListener("click", () => analyze(action));
+}

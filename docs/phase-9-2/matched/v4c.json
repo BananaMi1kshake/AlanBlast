@@ -1,0 +1,230 @@
+{
+  "dealer": "v4c",
+  "cases": 10000,
+  "fullControls": 250,
+  "corpus": "ff66e0664ca2d852afc7d52270af667f0f1f1e86dcf778f52ca71faefa6abf5c",
+  "totals": {
+    "generated": 10000,
+    "unresolved": 0,
+    "invalid": 0,
+    "terminal": 0,
+    "fallbacks": 1355,
+    "singletonFallbacks": 625,
+    "borrowed": 1889,
+    "goalFallbacks": 4717,
+    "solvabilityFallbacks": 1355,
+    "rawHands": 55409,
+    "distinctFirst": 9418,
+    "pathsUnknown": 448
+  },
+  "scenarios": {
+    "opening": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "sparse": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "scatter": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "clumps": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "dense": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "wells": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "checker/conflict": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "intersection": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    }
+  },
+  "objectives": {
+    "cleanup": {
+      "requested": 2453,
+      "witnessed": 1261,
+      "budgetMiss": 749,
+      "otherMiss": 443
+    },
+    "allClear": {
+      "requested": 3993,
+      "witnessed": 1001,
+      "budgetMiss": 2571,
+      "otherMiss": 421
+    },
+    "line": {
+      "requested": 1440,
+      "witnessed": 1250,
+      "budgetMiss": 85,
+      "otherMiss": 105
+    },
+    "multiLine": {
+      "requested": 605,
+      "witnessed": 262,
+      "budgetMiss": 301,
+      "otherMiss": 42
+    },
+    "standard": {
+      "requested": 1509,
+      "witnessed": 1509,
+      "budgetMiss": 0,
+      "otherMiss": 0
+    }
+  },
+  "proofs": {
+    "standard": 6226,
+    "cleanup": 1261,
+    "line": 1250,
+    "allClear": 1001,
+    "multiLine": 262
+  },
+  "stages": {
+    "reserve": 9913073,
+    "objective": 37044296,
+    "construction": 45384861,
+    "witness": 776731,
+    "fallback": 5301485
+  },
+  "latency": {
+    "p50": 0.834,
+    "p95": 9.521,
+    "p99": 13.094,
+    "max": 68.424
+  },
+  "proposed": {
+    "orientation": [
+      3271,
+      6230,
+      6447,
+      6266,
+      6258,
+      6259,
+      6227,
+      12580,
+      12575,
+      3103,
+      3214,
+      3097,
+      3084,
+      3058,
+      3146,
+      3120,
+      3086,
+      3189,
+      3178,
+      3103,
+      3101,
+      3165,
+      3172,
+      3146,
+      3142,
+      6251,
+      6190,
+      6184,
+      6288,
+      1545,
+      1575,
+      1603,
+      1522,
+      1559,
+      1597,
+      1576,
+      1518,
+      12602
+    ],
+    "families": {
+      "single": 3271,
+      "bar2": 12677,
+      "bar3": 12524,
+      "bar4": 12486,
+      "square2": 12580,
+      "square3": 12575,
+      "corner3": 12498,
+      "pentomino-v": 12410,
+      "tetromino-t": 12571,
+      "zigzag4": 12625,
+      "pentomino-i": 12441,
+      "rectangle6": 12472,
+      "elbow4": 12495,
+      "pentomino-x": 12602
+    }
+  },
+  "accepted": {
+    "orientation": [
+      4398,
+      1604,
+      1264,
+      1283,
+      1042,
+      1160,
+      858,
+      1774,
+      1196,
+      518,
+      660,
+      647,
+      541,
+      398,
+      406,
+      434,
+      356,
+      453,
+      499,
+      483,
+      476,
+      672,
+      476,
+      610,
+      452,
+      1027,
+      848,
+      688,
+      701,
+      245,
+      228,
+      255,
+      225,
+      247,
+      249,
+      211,
+      227,
+      2189
+    ],
+    "families": {
+      "single": 4398,
+      "bar2": 2868,
+      "bar3": 2325,
+      "bar4": 2018,
+      "square2": 1774,
+      "square3": 1196,
+      "corner3": 2366,
+      "pentomino-v": 1594,
+      "tetromino-t": 1911,
+      "zigzag4": 2210,
+      "pentomino-i": 1875,
+      "rectangle6": 1389,
+      "elbow4": 1887,
+      "pentomino-x": 2189
+    }
+  }
+}

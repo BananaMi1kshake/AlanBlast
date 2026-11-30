@@ -277,6 +277,8 @@ AI development agents should refer to `AGENTS.md` for project-specific requireme
 
 Phase 9.1 pins the 38 production shape IDs and adds a localhost visual catalogue with 16 additional experimental orientations. The [shape catalogue guide](SHAPE_CATALOG.md) documents pack versions, the original audit, the family and orientation weight controls, and the seeded distribution benchmark.
 
+Phase 9.2 pins Classic deal identity and adds experimental V4 profiles A, B and C to the localhost Gameplay Lab. The [engine guide](DETERMINISTIC_ENGINE.md) covers retry and restore. The [V4 trial](docs/phase-9-2/V4.md) covers profile settings, paired benchmarks and the human playtest gate.
+
 ## Project Status
 
 Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.4. See the [release notes](RELEASE_CANDIDATE.md) for verification and open device testing.
