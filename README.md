@@ -275,6 +275,8 @@ AlanBlox is developed with the assistance of OpenAI Codex.
 
 AI development agents should refer to `AGENTS.md` for project-specific requirements, technical constraints, gameplay principles and development guidelines.
 
+Phase 9.1 pins the 38 production shape IDs and adds a localhost visual catalogue with 16 additional experimental orientations. The [shape catalogue guide](SHAPE_CATALOG.md) documents pack versions, the original audit, the family and orientation weight controls, and the seeded distribution benchmark.
+
 ## Project Status
 
 Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.4. See the [release notes](RELEASE_CANDIDATE.md) for verification and open device testing.

@@ -428,7 +428,7 @@ async function verify(socket) {
     );
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: standalone.identifier });
   await until(
-    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-16")))',
+    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-17")))',
   );
   await send("Network.emulateNetworkConditions", {
     offline: true,
@@ -588,8 +588,63 @@ async function verify(socket) {
   assert.ok(performance.frameMs.n > 0);
   assert.ok(performance.bitmapSurfaceBytes > 0);
   assert.deepEqual(await gameData(save), playerSave);
+  await device(1080, 840, false);
+  await scene("tools/shape-catalog.html");
+  await until('document.querySelectorAll(".shape-card").length === 38');
+  assert.match(await evaluate('document.querySelector("#pack-info").textContent'), /classic-v1.*fnv1a32:88733476/);
+  await evaluate(`document.querySelector("#samples").value = "32";`);
+  await click("#run");
+  await until('document.querySelector("#run-info").textContent.includes("accepted")');
+  await picture("shape-catalogue-classic");
+  await evaluate(`(() => {
+    const select = document.querySelector("#pack");
+    select.value = "lab";
+    select.dispatchEvent(new Event("change"));
+  })()`);
+  await until('document.querySelectorAll(".shape-card").length === 54');
+  assert.match(await evaluate('document.querySelector("#pack-info").textContent'), /lab-pentomino-v1/);
+  const previewsMatch = await evaluate(`(async () => {
+    const { EXPERIMENTAL_PACK } = await import(new URL("../js/shapes/experimental.js", location.href).href);
+    const { canvasFootprint } = await import(new URL("./canvas-renderer.js", location.href).href);
+    return EXPERIMENTAL_PACK.entries.slice(38).every(({ id, shape }) => {
+      const piece = document.querySelector('[data-shape-id="' + id + '"] .piece');
+      const actual = [...piece.children].map(block => [block.offsetLeft - piece.offsetLeft, block.offsetTop - piece.offsetTop]);
+      const expected = canvasFootprint(shape, 0, 0, 19);
+      return JSON.stringify(actual) === JSON.stringify(expected);
+    });
+  })()`);
+  assert.equal(previewsMatch, true);
+  await click("#families-panel summary");
+  await evaluate(`(() => {
+    const family = document.querySelector('[aria-label="Family pentomino-u weight"]');
+    family.value = "2";
+    family.dispatchEvent(new Event("input", { bubbles: true }));
+    const weight = document.querySelector('[aria-label="Orientation 38 weight"]');
+    weight.value = "0";
+    weight.dispatchEvent(new Event("input", { bubbles: true }));
+    const filter = document.querySelector("#filter");
+    filter.value = "pentomino-u";
+    filter.dispatchEvent(new Event("change"));
+  })()`);
+  assert.equal(await evaluate('document.querySelectorAll(".shape-card:not([hidden])").length'), 4);
+  assert.equal(await evaluate(`document.querySelector('[aria-label="Family pentomino-u weight"]').closest('tr').cells[3].textContent`), "11.11%");
+  await click("#families-panel summary");
+  await click("#run");
+  await until('document.querySelector("#run-info").textContent.includes("proposal timeouts")');
+  const counts = `Array.from(document.querySelectorAll('[data-shape-id="38"] dd'), n => n.textContent)`;
+  assert.deepEqual(await evaluate(counts), ["", "0%", "0 · 0%", "0 · 0%"]);
+  const results = 'document.querySelector("#run-info").textContent';
+  const firstShapeResults = await evaluate(results);
+  await click("#run");
+  await until(results + '.includes("proposal timeouts")');
+  assert.equal(await evaluate(results), firstShapeResults);
+  await device(390, 844, true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
+  await picture("shape-catalogue-lab");
+  assert.deepEqual(await gameData(save), playerSave);
   assert.deepEqual(errors, []);
   console.log(
+    "Chromium passed the seeded shape catalogue, DOM/Canvas geometry, mobile fit, and lab isolation. " +
     "Chromium passed touch trajectories and release agreement, portrait/landscape fit in four modes, modal scroll, cancellation, long pieces, reduced motion, mouse, keyboard, simulated standalone, offline, pagination, unsupported vibration, material preview/apply and local lab diagnostics.",
   );
 }

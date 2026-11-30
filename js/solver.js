@@ -13,15 +13,19 @@ for (let i = 0; i < SIZE; i++) {
   lineMasks.push(row, column);
 }
 
-const placements = SHAPES.map(shape => {
-  const masks = [];
-  for (let y = 0; y <= SIZE - shape.height; y++) {
-    for (let x = 0; x <= SIZE - shape.width; x++) {
-      masks.push(placementIndices(shape, x, y).reduce((mask, index) => mask | bits[index], 0n));
+function buildPlacementMasks(shapes) {
+  return shapes.map(shape => {
+    const masks = [];
+    for (let y = 0; y <= SIZE - shape.height; y++) {
+      for (let x = 0; x <= SIZE - shape.width; x++) {
+        masks.push(placementIndices(shape, x, y).reduce((mask, index) => mask | bits[index], 0n));
+      }
     }
-  }
-  return masks;
-});
+    return masks;
+  });
+}
+
+const placements = buildPlacementMasks(SHAPES);
 const largestFirst = SHAPES.map((_, id) => id)
   .sort((a, b) => SHAPES[b].cells.length - SHAPES[a].cells.length);
 const limitReached = Symbol("placement budget exhausted");
@@ -39,12 +43,12 @@ function afterPlacement(board, placement) {
   return occupied & ~cleared;
 }
 
-function makeSearch(maxChecks) {
+function makeSearch(maxChecks, masks = placements) {
   let checks = 0;
   const dead = new Map();
 
   function* fittingMasks(board, id) {
-    for (const mask of placements[id]) {
+    for (const mask of masks[id]) {
       if (checks >= maxChecks) throw limitReached;
       checks++;
       if ((board & mask) === 0n) yield mask;
@@ -89,9 +93,9 @@ function makeSearch(maxChecks) {
   return { search, fallback };
 }
 
-export function solveHand(board, hand, { maxChecks = Infinity } = {}) {
+function solveWithMasks(board, hand, maxChecks, masks) {
   try {
-    const search = makeSearch(maxChecks);
+    const search = makeSearch(maxChecks, masks);
     const ordered = [...hand].sort((a, b) => a - b);
     return search.search(boardMask(board), ordered) ? "solvable" : "impossible";
   } catch (error) {
@@ -100,7 +104,19 @@ export function solveHand(board, hand, { maxChecks = Infinity } = {}) {
   }
 }
 
-export function generateHand(board, remainder, { random = Math.random, attempts = 12, maxChecks = Infinity } = {}) {
+export function solveHand(board, hand, { maxChecks = Infinity } = {}) {
+  return solveWithMasks(board, hand, maxChecks, placements);
+}
+
+export function createHandVerifier(shapes) {
+  const masks = buildPlacementMasks(shapes);
+  return (board, hand, { maxChecks = Infinity } = {}) =>
+    solveWithMasks(board, hand, maxChecks, masks);
+}
+
+export function generateHand(board, remainder, {
+  random = Math.random, attempts = 12, maxChecks = Infinity, onProposal,
+} = {}) {
   const search = makeSearch(maxChecks);
   const occupied = boardMask(board);
   const stats = { rejected: 0, fallbacks: 0 };
@@ -108,6 +124,7 @@ export function generateHand(board, remainder, { random = Math.random, attempts 
   try {
     for (let i = 0; i < attempts; i++) {
       const candidate = drawCandidate(bag, random);
+      onProposal?.(candidate.hand.slice());
       bag = candidate.bag;
       if (search.search(occupied, [...candidate.hand].sort((a, b) => a - b))) {
         return { status: "solvable", hand: candidate.hand, bag, stats };

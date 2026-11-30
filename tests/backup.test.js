@@ -60,6 +60,7 @@ test("malformed or unsupported backups leave all existing data intact", () => {
     data => { data.version = 99; },
     data => { delete data.data.settings; },
     data => { data.data.classic.game.board[0] = 10000; },
+    data => { data.data.classic.game.hand[0] = 38; },
     data => { data.data.classic.game.extra = "unknown"; },
     data => { data.data.adventure.completed = [levels[3].id]; },
     data => { data.data.adventure.current = { levelId: levels[0].id, history: [{ slot: 0, x: 99, y: 0 }] }; },

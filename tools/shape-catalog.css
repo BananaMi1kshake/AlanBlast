@@ -1,0 +1,40 @@
+body {
+  background: radial-gradient(ellipse at 30% 0%, #202f54, #101728 55%) fixed;
+  overflow: auto;
+}
+.catalogue { max-width: 1120px; padding: clamp(16px, 4vw, 48px); margin: auto; }
+.catalogue-header a { color: var(--accent); font-size: .88rem; }
+.catalogue-header h1 { margin: .65em 0 .5em; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.05em; }
+.catalogue h2 { margin: 0; font-size: 1.25rem; }
+.catalogue form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.catalogue label { display: grid; gap: 5px; font-size: .85rem; }
+.catalogue input, .catalogue select, .catalogue button {
+  min-height: 40px; padding: 6px 10px; border: 1px solid #526283; border-radius: 7px;
+  background: #172340; color: var(--ink); font: inherit;
+}
+.catalogue form input { width: 115px; }
+.catalogue button { font-weight: 750; color: #13233e; background: #8ee4e4; border-color: transparent; }
+.catalogue button:disabled { opacity: .68; cursor: progress; }
+.catalogue :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.catalogue-summary { margin: 18px 0 26px; color: var(--muted); font-size: .9rem; }
+.catalogue-summary p { margin: 0 0 6px; }
+.catalogue-families { margin-bottom: 22px; border: 1px solid #394766; border-radius: 8px; }
+.catalogue-families summary { padding: 11px 13px; cursor: pointer; font-weight: 650; }
+.family-table { overflow-x: auto; margin: 0 8px 8px; }
+.catalogue table { width: 100%; min-width: 570px; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.catalogue th, .catalogue td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #394766; font-size: .87rem; }
+.catalogue thead th { color: var(--muted); }
+.catalogue td input { width: 74px; }
+.orientation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.orientation-heading label { display: flex; align-items: center; gap: 8px; }
+.orientation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 12px; }
+.shape-card { min-width: 0; border: 1px solid #394766; border-radius: 10px; background: #172240; overflow: hidden; }
+.shape-visual { display: grid; place-items: center; min-height: 114px; background: #0e172d; }
+.shape-visual .piece { --unit: 17px; }
+.shape-info { padding: 12px; }
+.shape-info h3 { margin: 0 0 4px; font-size: 1rem; }
+.shape-info p { margin: 0 0 6px; font-size: .83rem; color: var(--muted); }
+.shape-info code { display: block; margin-bottom: 9px; overflow-wrap: anywhere; }
+.shape-info dl { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; margin: 0; font-size: .83rem; }
+.shape-info dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.shape-info dd input { width: 72px; }

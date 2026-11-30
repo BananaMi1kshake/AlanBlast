@@ -49,11 +49,11 @@ function guidedHand(board, base, random, limits) {
 }
 
 export function generateHandV2(board, remainder, {
-  random = Math.random, weights = STRATEGY_WEIGHTS, strategy, limits = GENERATION_LIMITS,
+  random = Math.random, weights = STRATEGY_WEIGHTS, strategy, limits = GENERATION_LIMITS, onProposal,
 } = {}) {
   const requested = strategy ?? selectStrategy(random, weights);
   if (!Object.hasOwn(STRATEGY_WEIGHTS, requested)) throw new RangeError("Unknown deal strategy");
-  const base = generateHand(board, remainder, { random, maxChecks: limits.standardChecks });
+  const base = generateHand(board, remainder, { random, maxChecks: limits.standardChecks, onProposal });
   const stats = { ...base.stats, requested, delivered: "standard", goalFallback: false, goalChecks: 0, goalTimeouts: 0, guided: false };
   if (base.status !== "solvable" || requested === "standard") return { ...base, stats };
   if (requested === "cleanup" && board.filter(cell => cell !== null).length < limits.cleanupCells) {
@@ -75,7 +75,10 @@ export function generateHandV2(board, remainder, {
     }
     if (result.status === "timeout") stats.goalTimeouts++;
     if (i > 0) stats.rejected++;
-    if (i + 1 < limits.proposals) candidate = drawCandidate(candidate.bag, random);
+    if (i + 1 < limits.proposals) {
+      candidate = drawCandidate(candidate.bag, random);
+      onProposal?.(candidate.hand.slice());
+    }
   }
 
   if (requested === "allClear" && limits.guideChecks > 0) {

@@ -35,7 +35,16 @@ function witnessStates(opening, witness) {
   return states;
 }
 
-self.addEventListener("message", ({ data: { game, action, options } }) => {
+self.addEventListener("message", async ({ data: { game, action, options } }) => {
+  if (action === "shape-catalog") {
+    try {
+      const { benchmarkShapes } = await import("./shape-benchmark.js");
+      self.postMessage({ shapeBenchmark: benchmarkShapes(options) });
+    } catch (error) {
+      self.postMessage({ shapeBenchmarkError: error.message });
+    }
+    return;
+  }
   if (action === "opening") {
     const { witness, band, fallback, ...opening } = generateOpening({ random: randomFrom(options.seed) });
     const { theme, material, palette } = game;

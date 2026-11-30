@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape Catalogue · AlanBlox</title>
+  <link rel="stylesheet" href="../themes.css">
+  <link rel="stylesheet" href="../materials.css">
+  <link rel="stylesheet" href="../interface.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./shape-catalog.css">
+  <script type="module">
+    import { isLoopback } from "../js/sandbox.js";
+    if (isLoopback(location.hostname)) import("./shape-catalog.js");
+  </script>
+</head>
+<body data-palette="mint" data-material="classic">
+  <main class="catalogue">
+    <header class="catalogue-header">
+      <a href="./gameplay-lab.html">← Gameplay lab</a>
+      <h1>Shape catalogue</h1>
+      <p id="local-only">Serve this page on localhost to use the development tool.</p>
+    </header>
+    <div id="catalogue-content" hidden>
+      <form id="benchmark">
+        <label>Shape pack
+          <select id="pack">
+            <option value="classic">Production V2</option>
+            <option value="lab">Experimental pentominoes</option>
+          </select>
+        </label>
+        <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="9179" required></label>
+        <label>Boards <input id="samples" type="number" min="1" max="1200" step="1" value="180" required></label>
+        <button id="run" type="submit">Measure distribution</button>
+      </form>
+      <section class="catalogue-summary" aria-label="Pack and benchmark information">
+        <p id="pack-info"></p>
+        <p id="run-info" role="status" aria-live="polite"></p>
+        <p>Proposed and accepted values show piece counts and their share of all slots in that column.</p>
+      </section>
+      <details id="families-panel" class="catalogue-families">
+        <summary>Family weights and frequencies</summary>
+        <div class="family-table" role="region" aria-label="Shape family statistics" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Family</th><th scope="col">Turns / mirrors</th><th scope="col">Weight</th><th scope="col">Draw share</th><th scope="col">Proposed</th><th scope="col">Accepted</th></tr></thead>
+            <tbody id="families"></tbody>
+          </table>
+        </div>
+      </details>
+      <section aria-labelledby="orientations-title">
+        <div class="orientation-heading">
+          <h2 id="orientations-title">Orientations</h2>
+          <label>Family <select id="filter"></select></label>
+        </div>
+        <div id="orientations" class="orientation-grid"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
