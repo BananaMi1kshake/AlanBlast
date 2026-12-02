@@ -43,6 +43,7 @@ export function referenceWitness(board, hand, moves, shapes = SHAPES) {
   let grid = board.slice();
   let peak = 0;
   let firstClear = null;
+  let firstLine = null;
   const remaining = hand.slice();
   for (const [step, { id, x, y }] of moves.entries()) {
     const slot = remaining.indexOf(id);
@@ -58,9 +59,10 @@ export function referenceWitness(board, hand, moves, shapes = SHAPES) {
       if (grid.slice(i * SIZE, i * SIZE + SIZE).every(cell => cell !== null)) lines++;
       if (grid.filter((_, index) => index % SIZE === i).every(cell => cell !== null)) lines++;
     }
+    if (lines && firstLine === null) firstLine = step + 1;
     peak = Math.max(peak, lines);
     grid = clearLines(grid);
     if (firstClear === null && grid.every(cell => cell === null)) firstClear = step + 1;
   }
-  return remaining.length ? null : { board: grid, peak, firstClear, occupied: grid.filter(cell => cell !== null).length };
+  return remaining.length ? null : { board: grid, peak, firstClear, firstLine, occupied: grid.filter(cell => cell !== null).length };
 }

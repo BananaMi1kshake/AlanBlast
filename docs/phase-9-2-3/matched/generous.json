@@ -1,0 +1,300 @@
+{
+  "dealer": "generous",
+  "cases": 10000,
+  "fullControls": 250,
+  "corpus": "ff66e0664ca2d852afc7d52270af667f0f1f1e86dcf778f52ca71faefa6abf5c",
+  "totals": {
+    "generated": 10000,
+    "unresolved": 0,
+    "invalid": 0,
+    "terminal": 0,
+    "fallbacks": 3474,
+    "singletonFallbacks": 625,
+    "borrowed": 1895,
+    "goalFallbacks": 2960,
+    "solvabilityFallbacks": 1327,
+    "rawHands": 29868,
+    "distinctFirst": 6769,
+    "pathsUnknown": 351
+  },
+  "scenarios": {
+    "opening": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "sparse": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "scatter": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "clumps": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "dense": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "wells": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "checker/conflict": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    },
+    "intersection": {
+      "generated": 1250,
+      "unresolved": 0,
+      "terminal": 0
+    }
+  },
+  "objectives": {
+    "line": {
+      "requested": 3090,
+      "witnessed": 2340,
+      "budgetMiss": 750,
+      "otherMiss": 0
+    },
+    "standard": {
+      "requested": 3169,
+      "witnessed": 3169,
+      "budgetMiss": 0,
+      "otherMiss": 0
+    },
+    "allClear": {
+      "requested": 3741,
+      "witnessed": 1531,
+      "budgetMiss": 1487,
+      "otherMiss": 723
+    }
+  },
+  "proofs": {
+    "line": 3263,
+    "standard": 3377,
+    "multiLine": 1771,
+    "allClear": 1589
+  },
+  "stages": {
+    "reserve": 6286909,
+    "objective": 12829810,
+    "construction": 6404287,
+    "witness": 579614,
+    "fallback": 5256051,
+    "opportunistic": 834970,
+    "weightedCover": 9268,
+    "immediateLine": 2292496,
+    "wide": 4085800,
+    "suffix": 95310
+  },
+  "opportunistic": {
+    "empty": 1250,
+    "accepted": 1121,
+    "screened": 6593,
+    "not-found": 642,
+    "found": 1253,
+    "budget": 262
+  },
+  "effective": {
+    "line": 3090,
+    "regular": 3169,
+    "allClear": 3741
+  },
+  "weighted": {
+    "line": 3090,
+    "regular": 3169,
+    "allClear": 2620
+  },
+  "priority": {},
+  "stageResults": {},
+  "budgetDeals": 0,
+  "lineOffers": {
+    "sequential": 3340,
+    "immediate": 5275,
+    "none": 689,
+    "unknown": 690,
+    "line-immediacy-unknown": 6
+  },
+  "latency": {
+    "p50": 0.203,
+    "p95": 4.252,
+    "p99": 7.543,
+    "max": 46.872
+  },
+  "latencyByScenario": {
+    "opening": {
+      "p50": 0.095,
+      "p95": 5.053,
+      "p99": 5.814,
+      "max": 20.024
+    },
+    "sparse": {
+      "p50": 0.314,
+      "p95": 7.578,
+      "p99": 9.351,
+      "max": 18.143
+    },
+    "scatter": {
+      "p50": 0.274,
+      "p95": 2.454,
+      "p99": 3.903,
+      "max": 7.645
+    },
+    "clumps": {
+      "p50": 0.249,
+      "p95": 5.845,
+      "p99": 9.093,
+      "max": 46.872
+    },
+    "dense": {
+      "p50": 0.218,
+      "p95": 2.003,
+      "p99": 3.087,
+      "max": 38.989
+    },
+    "wells": {
+      "p50": 0.175,
+      "p95": 0.33,
+      "p99": 0.565,
+      "max": 6.714
+    },
+    "checker/conflict": {
+      "p50": 0.344,
+      "p95": 0.702,
+      "p99": 1.222,
+      "max": 8.458
+    },
+    "intersection": {
+      "p50": 0.086,
+      "p95": 0.175,
+      "p99": 0.316,
+      "max": 0.824
+    }
+  },
+  "proposed": {
+    "orientation": [
+      1725,
+      3425,
+      3499,
+      3392,
+      3441,
+      3369,
+      3325,
+      6741,
+      6776,
+      1671,
+      1732,
+      1700,
+      1651,
+      1699,
+      1745,
+      1714,
+      1669,
+      1668,
+      1723,
+      1656,
+      1679,
+      1715,
+      1674,
+      1683,
+      1724,
+      3387,
+      3350,
+      3321,
+      3365,
+      821,
+      827,
+      856,
+      796,
+      839,
+      843,
+      838,
+      781,
+      6784
+    ],
+    "families": {
+      "single": 1725,
+      "bar2": 6924,
+      "bar3": 6833,
+      "bar4": 6694,
+      "square2": 6741,
+      "square3": 6776,
+      "corner3": 6754,
+      "pentomino-v": 6827,
+      "tetromino-t": 6726,
+      "zigzag4": 6796,
+      "pentomino-i": 6737,
+      "rectangle6": 6686,
+      "elbow4": 6601,
+      "pentomino-x": 6784
+    }
+  },
+  "accepted": {
+    "orientation": [
+      4971,
+      1242,
+      1215,
+      1227,
+      1012,
+      1107,
+      807,
+      1697,
+      1186,
+      493,
+      608,
+      587,
+      495,
+      427,
+      429,
+      407,
+      378,
+      429,
+      469,
+      461,
+      449,
+      903,
+      440,
+      599,
+      447,
+      1163,
+      873,
+      707,
+      714,
+      230,
+      220,
+      262,
+      224,
+      234,
+      245,
+      219,
+      210,
+      2214
+    ],
+    "families": {
+      "single": 4971,
+      "bar2": 2457,
+      "bar3": 2239,
+      "bar4": 1914,
+      "square2": 1697,
+      "square3": 1186,
+      "corner3": 2183,
+      "pentomino-v": 1641,
+      "tetromino-t": 1808,
+      "zigzag4": 2389,
+      "pentomino-i": 2036,
+      "rectangle6": 1421,
+      "elbow4": 1844,
+      "pentomino-x": 2214
+    }
+  }
+}

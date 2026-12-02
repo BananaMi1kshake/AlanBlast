@@ -1,3 +1,4 @@
+import { ENDLESS_MODES } from "./rules/endless.js";
 import { previewStorage } from "./sandbox.js";
 import { applyBranding, presentStartup } from "./startup.js";
 import { bindSaveControls } from "./save-controls.js";
@@ -46,11 +47,15 @@ $("skip-tutorial").addEventListener("click", () => {
 
 async function render() {
   $("tutorial-invitation").hidden = tutorialStatus(preview) !== null;
-  const classic = loadProgress(preview);
-  const ended = classic.game && isGameOver(classic.game);
-  const classicLink = $("classic-link");
-  $("classic-action").textContent = classic.game && !ended ? "Continue Classic" : "Play Classic";
-  classicLink.href = ended ? "./play.html?new=1" : "./play.html";
+  for (const [mode, { title }] of Object.entries(ENDLESS_MODES)) {
+    const { game } = loadProgress(preview, mode);
+    const ended = game && isGameOver(game);
+    $(mode + "-action").textContent = (game && !ended ? "Continue " : "Play ") + title;
+    const query = new URLSearchParams();
+    if (mode === "random") query.set("mode", mode);
+    if (ended) query.set("new", "1");
+    $(mode + "-link").href = "./play.html" + (query.size ? "?" + query : "");
+  }
   try {
     const levels = await loadCampaign();
     const { completed, current } = loadAdventure(levels, preview);

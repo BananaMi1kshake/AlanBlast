@@ -1,0 +1,6734 @@
+{
+  "empty": {
+    "random": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 191,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 239,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 9,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 70,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 41,
+          "median": 74,
+          "p90": 172,
+          "p95": 173,
+          "max": 392,
+          "mean": 103.75
+        },
+        "observedMoves": {
+          "p10": 11,
+          "median": 11,
+          "p90": 19,
+          "p95": 23,
+          "max": 32,
+          "mean": 14.9375
+        },
+        "survival": {
+          "median": 11,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 14.9375
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 4,
+          "p95": 4,
+          "max": 4,
+          "mean": 1.4375
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 159,
+        "opportunities": 1,
+        "actual": 0,
+        "allMoves": 207,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 12,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 59,
+        "opportunitiesPer100Deals": 1.694915254237288,
+        "opportunitiesPer100": 0.6289308176100629,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 33,
+          "median": 46,
+          "p90": 143,
+          "p95": 201,
+          "max": 206,
+          "mean": 77.8125
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 11,
+          "p90": 17,
+          "p95": 22,
+          "max": 23,
+          "mean": 12.9375
+        },
+        "survival": {
+          "median": 11,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 12.9375
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 2,
+          "p95": 3,
+          "max": 4,
+          "mean": 1
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 2.2058823529411766
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 160,
+        "opportunities": 1,
+        "actual": 0,
+        "allMoves": 208,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 5,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 60,
+        "opportunitiesPer100Deals": 1.6666666666666667,
+        "opportunitiesPer100": 0.625,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 31,
+          "median": 57,
+          "p90": 132,
+          "p95": 189,
+          "max": 435,
+          "mean": 93.8125
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 11,
+          "p90": 19,
+          "p95": 20,
+          "max": 31,
+          "mean": 13
+        },
+        "survival": {
+          "median": 11,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 13
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 3,
+          "p95": 4,
+          "max": 6,
+          "mean": 1.5
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 2.0408163265306123
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 160,
+        "opportunities": 2,
+        "actual": 0,
+        "allMoves": 208,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 3,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 60,
+        "opportunitiesPer100Deals": 3.3333333333333335,
+        "opportunitiesPer100": 1.25,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 35,
+          "median": 57,
+          "p90": 172,
+          "p95": 184,
+          "max": 189,
+          "mean": 83.875
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 11,
+          "p90": 19,
+          "p95": 20,
+          "max": 22,
+          "mean": 13
+        },
+        "survival": {
+          "median": 11,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 13
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 2,
+          "p95": 4,
+          "max": 4,
+          "mean": 1.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 3.125
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "casual": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 635,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 683,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 37,
+        "openingClears": 1,
+        "immediate": 0,
+        "nonOpeningDeals": 217,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 357,
+          "median": 616,
+          "p90": 1444,
+          "p95": 1519,
+          "max": 1613,
+          "mean": 823.25
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 38,
+          "p90": 62,
+          "p95": 65,
+          "max": 74,
+          "mean": 42.6875
+        },
+        "survival": {
+          "median": 38,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 42.6875
+        },
+        "combo": {
+          "p10": 4,
+          "median": 7,
+          "p90": 12,
+          "p95": 13,
+          "max": 15,
+          "mean": 7.875
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 15,
+          "cap": 1
+        },
+        "moves": 1286,
+        "opportunities": 120,
+        "actual": 10,
+        "allMoves": 1334,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 69,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 434,
+        "opportunitiesPer100Deals": 27.649769585253456,
+        "opportunitiesPer100": 9.331259720062208,
+        "actualPer100": 0.7776049766718507,
+        "recurrence": {
+          "intervals": 6,
+          "p10": 2,
+          "median": 3,
+          "p90": 4,
+          "p95": 4,
+          "max": 7,
+          "mean": 3.5
+        },
+        "score": {
+          "p10": 669,
+          "median": 3814,
+          "p90": 8089,
+          "p95": 15079,
+          "max": 125407,
+          "mean": 11881.4375
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 74,
+          "p90": 110,
+          "p95": 113,
+          "max": 300,
+          "mean": 83.375
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 15,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 83.375
+        },
+        "combo": {
+          "p10": 8,
+          "median": 18,
+          "p90": 37,
+          "p95": 47,
+          "max": 99,
+          "mean": 26.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.2218045112781954,
+            "high": 18.514219384793964
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.09398496240601503,
+            "high": 1.9033674963396778
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 701,
+        "opportunities": 30,
+        "actual": 3,
+        "allMoves": 749,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 37,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 239,
+        "opportunitiesPer100Deals": 12.552301255230125,
+        "opportunitiesPer100": 4.279600570613409,
+        "actualPer100": 0.42796005706134094,
+        "recurrence": {
+          "intervals": 2,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 4,
+          "mean": 3
+        },
+        "score": {
+          "p10": 226,
+          "median": 558,
+          "p90": 1793,
+          "p95": 2635,
+          "max": 13863,
+          "mean": 1680.1875
+        },
+        "observedMoves": {
+          "p10": 17,
+          "median": 32,
+          "p90": 77,
+          "p95": 83,
+          "max": 158,
+          "mean": 46.8125
+        },
+        "survival": {
+          "median": 32,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 46.8125
+        },
+        "combo": {
+          "p10": 3,
+          "median": 7,
+          "p90": 14,
+          "p95": 16,
+          "max": 31,
+          "mean": 9.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 9.747706422018348
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 1.0600706713780919
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 15,
+          "cap": 1
+        },
+        "moves": 880,
+        "opportunities": 111,
+        "actual": 10,
+        "allMoves": 928,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 39,
+        "openingClears": 8,
+        "immediate": 0,
+        "nonOpeningDeals": 299,
+        "opportunitiesPer100Deals": 37.123745819397996,
+        "opportunitiesPer100": 12.613636363636363,
+        "actualPer100": 1.1363636363636365,
+        "recurrence": {
+          "intervals": 8,
+          "p10": 2,
+          "median": 3,
+          "p90": 9,
+          "p95": 9,
+          "max": 10,
+          "mean": 4.5
+        },
+        "score": {
+          "p10": 225,
+          "median": 1138,
+          "p90": 2414,
+          "p95": 3193,
+          "max": 125407,
+          "mean": 8882.125
+        },
+        "observedMoves": {
+          "p10": 25,
+          "median": 41,
+          "p90": 56,
+          "p95": 71,
+          "max": 300,
+          "mean": 58
+        },
+        "survival": {
+          "median": 41,
+          "gameOvers": 15,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 58
+        },
+        "combo": {
+          "p10": 4,
+          "median": 9,
+          "p90": 14,
+          "p95": 17,
+          "max": 99,
+          "mean": 14.4375
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.0130246020260492,
+            "high": 22.501850481125093
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.20847810979847117,
+            "high": 2.9027576197387517
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "greedy": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 739,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 787,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 38,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 252,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 178,
+          "median": 584,
+          "p90": 2373,
+          "p95": 2639,
+          "max": 4612,
+          "mean": 1062.1875
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 38,
+          "p90": 92,
+          "p95": 110,
+          "max": 110,
+          "mean": 49.1875
+        },
+        "survival": {
+          "median": 38,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 49.1875
+        },
+        "combo": {
+          "p10": 2,
+          "median": 7,
+          "p90": 12,
+          "p95": 14,
+          "max": 19,
+          "mean": 7.6875
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 14,
+          "cap": 2
+        },
+        "moves": 1627,
+        "opportunities": 118,
+        "actual": 6,
+        "allMoves": 1675,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 87,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 547,
+        "opportunitiesPer100Deals": 21.572212065813527,
+        "opportunitiesPer100": 7.252612169637369,
+        "actualPer100": 0.36877688998156116,
+        "recurrence": {
+          "intervals": 4,
+          "p10": 2,
+          "median": 2,
+          "p90": 5,
+          "p95": 5,
+          "max": 10,
+          "mean": 4.75
+        },
+        "score": {
+          "p10": 1144,
+          "median": 3397,
+          "p90": 16534,
+          "p95": 48646,
+          "max": 61801,
+          "mean": 11292.3125
+        },
+        "observedMoves": {
+          "p10": 35,
+          "median": 65,
+          "p90": 176,
+          "p95": 300,
+          "max": 300,
+          "mean": 104.6875
+        },
+        "survival": {
+          "median": 65,
+          "gameOvers": 14,
+          "cap": 300,
+          "survivalAtCap": 0.125,
+          "restrictedMean": 104.6875
+        },
+        "combo": {
+          "p10": 9,
+          "median": 21,
+          "p90": 42,
+          "p95": 93,
+          "max": 97,
+          "mean": 32.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.7227332457293035,
+            "high": 16.70247046186896
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.7838014369693012
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1010,
+        "opportunities": 76,
+        "actual": 2,
+        "allMoves": 1058,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 37,
+        "openingClears": 2,
+        "immediate": 1,
+        "nonOpeningDeals": 342,
+        "opportunitiesPer100Deals": 22.22222222222222,
+        "opportunitiesPer100": 7.524752475247524,
+        "actualPer100": 0.19801980198019803,
+        "recurrence": {
+          "intervals": 1,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 2,
+          "mean": 2
+        },
+        "score": {
+          "p10": 429,
+          "median": 1059,
+          "p90": 6695,
+          "p95": 8774,
+          "max": 62185,
+          "mean": 5669.625
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 47,
+          "p90": 98,
+          "p95": 116,
+          "max": 251,
+          "mean": 66.125
+        },
+        "survival": {
+          "median": 47,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 66.125
+        },
+        "combo": {
+          "p10": 5,
+          "median": 8,
+          "p90": 29,
+          "p95": 36,
+          "max": 72,
+          "mean": 15.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.48721071863581,
+            "high": 15.659140568099053
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.75
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 15,
+          "cap": 1
+        },
+        "moves": 1101,
+        "opportunities": 123,
+        "actual": 7,
+        "allMoves": 1149,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 42,
+        "openingClears": 7,
+        "immediate": 1,
+        "nonOpeningDeals": 372,
+        "opportunitiesPer100Deals": 33.064516129032256,
+        "opportunitiesPer100": 11.1716621253406,
+        "actualPer100": 0.6357856494096276,
+        "recurrence": {
+          "intervals": 6,
+          "p10": 2,
+          "median": 6,
+          "p90": 10,
+          "p95": 10,
+          "max": 13,
+          "mean": 7
+        },
+        "score": {
+          "p10": 414,
+          "median": 1525,
+          "p90": 3387,
+          "p95": 3848,
+          "max": 122877,
+          "mean": 9384.1875
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 59,
+          "p90": 92,
+          "p95": 98,
+          "max": 300,
+          "mean": 71.8125
+        },
+        "survival": {
+          "median": 59,
+          "gameOvers": 15,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 71.8125
+        },
+        "combo": {
+          "p10": 5,
+          "median": 13,
+          "p90": 21,
+          "p95": 23,
+          "max": 98,
+          "mean": 18
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.7142857142857142,
+            "high": 20.704845814977972
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 1.569713758079409
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "combo": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 2,
+          "blocked": 14
+        },
+        "moves": 2032,
+        "opportunities": 2,
+        "actual": 1,
+        "allMoves": 2080,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 111,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 682,
+        "opportunitiesPer100Deals": 0.2932551319648094,
+        "opportunitiesPer100": 0.0984251968503937,
+        "actualPer100": 0.04921259842519685,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 683,
+          "median": 4816,
+          "p90": 10880,
+          "p95": 13018,
+          "max": 20230,
+          "mean": 5789.625
+        },
+        "observedMoves": {
+          "p10": 35,
+          "median": 131,
+          "p90": 185,
+          "p95": 300,
+          "max": 300,
+          "mean": 130
+        },
+        "survival": {
+          "median": 131,
+          "gameOvers": 14,
+          "cap": 300,
+          "survivalAtCap": 0.125,
+          "restrictedMean": 130
+        },
+        "combo": {
+          "p10": 8,
+          "median": 17,
+          "p90": 30,
+          "p95": 37,
+          "max": 45,
+          "mean": 19.875
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 12,
+          "blocked": 4
+        },
+        "moves": 4310,
+        "opportunities": 25,
+        "actual": 23,
+        "allMoves": 4358,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 383,
+        "openingClears": 4,
+        "immediate": 0,
+        "nonOpeningDeals": 1438,
+        "opportunitiesPer100Deals": 1.7385257301808066,
+        "opportunitiesPer100": 0.580046403712297,
+        "actualPer100": 0.5336426914153132,
+        "recurrence": {
+          "intervals": 20,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 7,
+          "max": 28,
+          "mean": 4.75
+        },
+        "score": {
+          "p10": 14673,
+          "median": 32497,
+          "p90": 68223,
+          "p95": 75575,
+          "max": 80569,
+          "mean": 39632.3125
+        },
+        "observedMoves": {
+          "p10": 158,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 272.375
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 4,
+          "cap": 300,
+          "survivalAtCap": 0.75,
+          "restrictedMean": 272.375
+        },
+        "combo": {
+          "p10": 35,
+          "median": 56,
+          "p90": 108,
+          "p95": 113,
+          "max": 121,
+          "mean": 67.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.09269309803934031,
+            "high": 0.940996948118006
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.07666748852335833,
+            "high": 0.961266610121572
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 14,
+          "cap": 2
+        },
+        "moves": 2464,
+        "opportunities": 11,
+        "actual": 11,
+        "allMoves": 2512,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 124,
+        "openingClears": 3,
+        "immediate": 1,
+        "nonOpeningDeals": 826,
+        "opportunitiesPer100Deals": 1.3317191283292977,
+        "opportunitiesPer100": 0.44642857142857145,
+        "actualPer100": 0.44642857142857145,
+        "recurrence": {
+          "intervals": 8,
+          "p10": 3,
+          "median": 5,
+          "p90": 5,
+          "p95": 5,
+          "max": 10,
+          "mean": 5.125
+        },
+        "score": {
+          "p10": 1725,
+          "median": 6687,
+          "p90": 20613,
+          "p95": 21668,
+          "max": 27244,
+          "mean": 10472.5
+        },
+        "observedMoves": {
+          "p10": 62,
+          "median": 137,
+          "p90": 290,
+          "p95": 300,
+          "max": 300,
+          "mean": 157
+        },
+        "survival": {
+          "median": 137,
+          "gameOvers": 14,
+          "cap": 300,
+          "survivalAtCap": 0.125,
+          "restrictedMean": 157
+        },
+        "combo": {
+          "p10": 13,
+          "median": 28,
+          "p90": 41,
+          "p95": 44,
+          "max": 45,
+          "mean": 28.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.0010877102339936634,
+            "high": 0.7991933362049048
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.056526135231993346,
+            "high": 0.8723241027172033
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 13,
+          "cap": 3
+        },
+        "moves": 2621,
+        "opportunities": 27,
+        "actual": 26,
+        "allMoves": 2669,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 122,
+        "openingClears": 8,
+        "immediate": 0,
+        "nonOpeningDeals": 878,
+        "opportunitiesPer100Deals": 3.075170842824601,
+        "opportunitiesPer100": 1.0301411674933232,
+        "actualPer100": 0.9919877909194964,
+        "recurrence": {
+          "intervals": 22,
+          "p10": 2,
+          "median": 4,
+          "p90": 9,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.8182
+        },
+        "score": {
+          "p10": 2965,
+          "median": 8613,
+          "p90": 21410,
+          "p95": 25711,
+          "max": 55336,
+          "mean": 12966.4375
+        },
+        "observedMoves": {
+          "p10": 74,
+          "median": 131,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 166.8125
+        },
+        "survival": {
+          "median": 131,
+          "gameOvers": 13,
+          "cap": 300,
+          "survivalAtCap": 0.1875,
+          "restrictedMean": 166.8125
+        },
+        "combo": {
+          "p10": 10,
+          "median": 28,
+          "p90": 42,
+          "p95": 46,
+          "max": 92,
+          "mean": 31
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.47068029462990035,
+            "high": 1.4280017400176215
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.4860661049902787,
+            "high": 1.4291547570436913
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "cleanup": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 569,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 617,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 35,
+        "openingClears": 2,
+        "immediate": 0,
+        "nonOpeningDeals": 195,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 274,
+          "median": 571,
+          "p90": 1622,
+          "p95": 2268,
+          "max": 2502,
+          "mean": 888.1875
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 35,
+          "p90": 56,
+          "p95": 71,
+          "max": 74,
+          "mean": 38.5625
+        },
+        "survival": {
+          "median": 35,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 38.5625
+        },
+        "combo": {
+          "p10": 5,
+          "median": 7,
+          "p90": 13,
+          "p95": 15,
+          "max": 21,
+          "mean": 8.5625
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1627,
+        "opportunities": 35,
+        "actual": 20,
+        "allMoves": 1675,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 130,
+        "openingClears": 3,
+        "immediate": 1,
+        "nonOpeningDeals": 548,
+        "opportunitiesPer100Deals": 6.386861313868613,
+        "opportunitiesPer100": 2.15119852489244,
+        "actualPer100": 1.2292562999385372,
+        "recurrence": {
+          "intervals": 12,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 12,
+          "max": 16,
+          "mean": 5.25
+        },
+        "score": {
+          "p10": 855,
+          "median": 3369,
+          "p90": 23245,
+          "p95": 23998,
+          "max": 24614,
+          "mean": 7769.75
+        },
+        "observedMoves": {
+          "p10": 32,
+          "median": 68,
+          "p90": 182,
+          "p95": 224,
+          "max": 248,
+          "mean": 104.6875
+        },
+        "survival": {
+          "median": 68,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 104.6875
+        },
+        "combo": {
+          "p10": 8,
+          "median": 21,
+          "p90": 48,
+          "p95": 54,
+          "max": 66,
+          "mean": 25.1875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.3067828251400124,
+            "high": 3.4794711203897006
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.605245460659045,
+            "high": 2.0816653322658127
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 754,
+        "opportunities": 24,
+        "actual": 14,
+        "allMoves": 802,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 45,
+        "openingClears": 3,
+        "immediate": 3,
+        "nonOpeningDeals": 257,
+        "opportunitiesPer100Deals": 9.33852140077821,
+        "opportunitiesPer100": 3.183023872679045,
+        "actualPer100": 1.856763925729443,
+        "recurrence": {
+          "intervals": 10,
+          "p10": 2,
+          "median": 2,
+          "p90": 10,
+          "p95": 10,
+          "max": 13,
+          "mean": 5.3
+        },
+        "score": {
+          "p10": 412,
+          "median": 1100,
+          "p90": 2208,
+          "p95": 2423,
+          "max": 4320,
+          "mean": 1418.125
+        },
+        "observedMoves": {
+          "p10": 26,
+          "median": 50,
+          "p90": 59,
+          "p95": 65,
+          "max": 119,
+          "mean": 50.125
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 50.125
+        },
+        "combo": {
+          "p10": 6,
+          "median": 9,
+          "p90": 14,
+          "p95": 15,
+          "max": 19,
+          "mean": 9.9375
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.8154311649016641,
+            "high": 4.5142296368989205
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.7763975155279503,
+            "high": 2.937720329024677
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 704,
+        "opportunities": 28,
+        "actual": 17,
+        "allMoves": 752,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 35,
+        "openingClears": 7,
+        "immediate": 3,
+        "nonOpeningDeals": 240,
+        "opportunitiesPer100Deals": 11.666666666666666,
+        "opportunitiesPer100": 3.977272727272727,
+        "actualPer100": 2.414772727272727,
+        "recurrence": {
+          "intervals": 12,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 7,
+          "max": 7,
+          "mean": 4.3333
+        },
+        "score": {
+          "p10": 320,
+          "median": 1109,
+          "p90": 2102,
+          "p95": 2499,
+          "max": 3205,
+          "mean": 1343
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 41,
+          "p90": 74,
+          "p95": 80,
+          "max": 83,
+          "mean": 47
+        },
+        "survival": {
+          "median": 41,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 47
+        },
+        "combo": {
+          "p10": 5,
+          "median": 10,
+          "p90": 14,
+          "p95": 17,
+          "max": 20,
+          "mean": 10.1875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 2.407704654895666,
+            "high": 5.7663125948406675
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.2903225806451613,
+            "high": 3.678474114441417
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "straightforward": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 623,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 671,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 38,
+        "openingClears": 1,
+        "immediate": 0,
+        "nonOpeningDeals": 213,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 357,
+          "median": 616,
+          "p90": 1444,
+          "p95": 1519,
+          "max": 1613,
+          "mean": 786.75
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 38,
+          "p90": 62,
+          "p95": 65,
+          "max": 74,
+          "mean": 41.9375
+        },
+        "survival": {
+          "median": 38,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 41.9375
+        },
+        "combo": {
+          "p10": 4,
+          "median": 7,
+          "p90": 11,
+          "p95": 13,
+          "max": 15,
+          "mean": 7.5
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 15,
+          "cap": 1
+        },
+        "moves": 1293,
+        "opportunities": 115,
+        "actual": 15,
+        "allMoves": 1341,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 63,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 436,
+        "opportunitiesPer100Deals": 26.376146788990827,
+        "opportunitiesPer100": 8.894044856921887,
+        "actualPer100": 1.160092807424594,
+        "recurrence": {
+          "intervals": 8,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 7,
+          "max": 10,
+          "mean": 4.75
+        },
+        "score": {
+          "p10": 528,
+          "median": 3235,
+          "p90": 6517,
+          "p95": 8089,
+          "max": 125407,
+          "mean": 11263.875
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 74,
+          "p90": 92,
+          "p95": 158,
+          "max": 300,
+          "mean": 83.8125
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 15,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 83.8125
+        },
+        "combo": {
+          "p10": 6,
+          "median": 16,
+          "p90": 31,
+          "p95": 37,
+          "max": 99,
+          "mean": 24.4375
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9892086330935251,
+            "high": 18.4380504991192
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.471253534401508,
+            "high": 2.262443438914027
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 640,
+        "opportunities": 33,
+        "actual": 7,
+        "allMoves": 688,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 41,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 219,
+        "opportunitiesPer100Deals": 15.068493150684931,
+        "opportunitiesPer100": 5.15625,
+        "actualPer100": 1.09375,
+        "recurrence": {
+          "intervals": 5,
+          "p10": 2,
+          "median": 5,
+          "p90": 7,
+          "p95": 7,
+          "max": 7,
+          "mean": 4.6
+        },
+        "score": {
+          "p10": 226,
+          "median": 545,
+          "p90": 2147,
+          "p95": 2362,
+          "max": 14594,
+          "mean": 1671.8125
+        },
+        "observedMoves": {
+          "p10": 17,
+          "median": 32,
+          "p90": 74,
+          "p95": 86,
+          "max": 116,
+          "mean": 43
+        },
+        "survival": {
+          "median": 32,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 43
+        },
+        "combo": {
+          "p10": 3,
+          "median": 6,
+          "p90": 11,
+          "p95": 12,
+          "max": 39,
+          "mean": 8.75
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.3795066413662239,
+            "high": 11.818181818181818
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.28776978417266186,
+            "high": 2.1052631578947367
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 15,
+          "cap": 1
+        },
+        "moves": 958,
+        "opportunities": 109,
+        "actual": 8,
+        "allMoves": 1006,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 38,
+        "openingClears": 8,
+        "immediate": 0,
+        "nonOpeningDeals": 325,
+        "opportunitiesPer100Deals": 33.53846153846154,
+        "opportunitiesPer100": 11.377870563674321,
+        "actualPer100": 0.8350730688935282,
+        "recurrence": {
+          "intervals": 5,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 7,
+          "max": 7,
+          "mean": 4
+        },
+        "score": {
+          "p10": 225,
+          "median": 1207,
+          "p90": 3193,
+          "p95": 13673,
+          "max": 125407,
+          "mean": 9779.75
+        },
+        "observedMoves": {
+          "p10": 20,
+          "median": 38,
+          "p90": 71,
+          "p95": 134,
+          "max": 300,
+          "mean": 62.875
+        },
+        "survival": {
+          "median": 38,
+          "gameOvers": 15,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 62.875
+        },
+        "combo": {
+          "p10": 4,
+          "median": 9,
+          "p90": 22,
+          "p95": 41,
+          "max": 99,
+          "mean": 17.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.8185538881309686,
+            "high": 22.109826589595375
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.20366598778004075,
+            "high": 2.1775544388609713
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "solver": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 4800,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 90,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7247,
+          "median": 9346,
+          "p90": 11459,
+          "p95": 11517,
+          "max": 13268,
+          "mean": 9477.8125
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 12,
+          "median": 20,
+          "p90": 26,
+          "p95": 28,
+          "max": 37,
+          "mean": 20.25
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 118,
+        "actual": 6,
+        "allMoves": 4800,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 189,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 7.44949494949495,
+        "opportunitiesPer100": 2.483164983164983,
+        "actualPer100": 0.12626262626262627,
+        "recurrence": {
+          "intervals": 4,
+          "p10": 2,
+          "median": 2,
+          "p90": 5,
+          "p95": 5,
+          "max": 10,
+          "mean": 4.75
+        },
+        "score": {
+          "p10": 20950,
+          "median": 35408,
+          "p90": 59704,
+          "p95": 61801,
+          "max": 68308,
+          "mean": 40299
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 38,
+          "median": 63,
+          "p90": 93,
+          "p95": 97,
+          "max": 103,
+          "mean": 66.5625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.21043771043771045,
+            "high": 6.691919191919192
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.25252525252525254
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 76,
+        "actual": 2,
+        "allMoves": 4800,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 59,
+        "openingClears": 2,
+        "immediate": 1,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 4.797979797979798,
+        "opportunitiesPer100": 1.5993265993265993,
+        "actualPer100": 0.04208754208754209,
+        "recurrence": {
+          "intervals": 1,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 2,
+          "mean": 2
+        },
+        "score": {
+          "p10": 10208,
+          "median": 14723,
+          "p90": 19860,
+          "p95": 24442,
+          "max": 63714,
+          "mean": 18008.8125
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 19,
+          "median": 29,
+          "p90": 39,
+          "p95": 44,
+          "max": 72,
+          "mean": 30.5
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.08417508417508418,
+            "high": 4.44023569023569
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.12626262626262627
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 123,
+        "actual": 7,
+        "allMoves": 4800,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 77,
+        "openingClears": 7,
+        "immediate": 1,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 7.765151515151516,
+        "opportunitiesPer100": 2.5883838383838382,
+        "actualPer100": 0.1473063973063973,
+        "recurrence": {
+          "intervals": 6,
+          "p10": 2,
+          "median": 6,
+          "p90": 10,
+          "p95": 10,
+          "max": 13,
+          "mean": 7
+        },
+        "score": {
+          "p10": 10903,
+          "median": 13723,
+          "p90": 22878,
+          "p95": 36358,
+          "max": 122877,
+          "mean": 22918.125
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 21,
+          "median": 27,
+          "p90": 56,
+          "p95": 70,
+          "max": 98,
+          "mean": 36.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 6.818181818181818
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.31565656565656564
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "allClear": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 4800,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 145,
+        "openingClears": 3,
+        "immediate": 0,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7815,
+          "median": 8870,
+          "p90": 9417,
+          "p95": 10245,
+          "max": 12450,
+          "mean": 8998.25
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 13,
+          "median": 16,
+          "p90": 22,
+          "p95": 24,
+          "max": 35,
+          "mean": 18.25
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 81,
+        "actual": 84,
+        "allMoves": 4800,
+        "openingOpportunity": 4,
+        "openingUnknown": 0,
+        "unknown": 308,
+        "openingClears": 4,
+        "immediate": 4,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 5.113636363636363,
+        "opportunitiesPer100": 1.7045454545454546,
+        "actualPer100": 1.7676767676767677,
+        "recurrence": {
+          "intervals": 75,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 10,
+          "max": 23,
+          "mean": 4.3867
+        },
+        "score": {
+          "p10": 13818,
+          "median": 17891,
+          "p90": 25252,
+          "p95": 30791,
+          "max": 31421,
+          "mean": 20183.875
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 26,
+          "median": 39,
+          "p90": 54,
+          "p95": 66,
+          "max": 68,
+          "mean": 40.625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.0311447811447811,
+            "high": 2.377946127946128
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.0732323232323233,
+            "high": 2.441077441077441
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 26,
+        "actual": 26,
+        "allMoves": 4800,
+        "openingOpportunity": 3,
+        "openingUnknown": 1,
+        "unknown": 135,
+        "openingClears": 3,
+        "immediate": 3,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 1.6414141414141414,
+        "opportunitiesPer100": 0.5471380471380471,
+        "actualPer100": 0.5471380471380471,
+        "recurrence": {
+          "intervals": 20,
+          "p10": 2,
+          "median": 3,
+          "p90": 9,
+          "p95": 9,
+          "max": 11,
+          "mean": 4.45
+        },
+        "score": {
+          "p10": 11031,
+          "median": 12639,
+          "p90": 15567,
+          "p95": 16405,
+          "max": 16637,
+          "mean": 13164.4375
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 19,
+          "median": 22,
+          "p90": 28,
+          "p95": 32,
+          "max": 36,
+          "mean": 24.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 0.8627946127946128
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 0.8627946127946128
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 41,
+        "actual": 41,
+        "allMoves": 4800,
+        "openingOpportunity": 8,
+        "openingUnknown": 1,
+        "unknown": 134,
+        "openingClears": 8,
+        "immediate": 3,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 2.5883838383838382,
+        "opportunitiesPer100": 0.8627946127946128,
+        "actualPer100": 0.8627946127946128,
+        "recurrence": {
+          "intervals": 34,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 7,
+          "max": 11,
+          "mean": 3.7647
+        },
+        "score": {
+          "p10": 9449,
+          "median": 11305,
+          "p90": 13357,
+          "p95": 13655,
+          "max": 14508,
+          "mean": 11474.6875
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 16,
+          "median": 19,
+          "p90": 26,
+          "p95": 28,
+          "max": 29,
+          "mean": 20.625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.5471380471380471,
+            "high": 1.2205387205387206
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5471380471380471,
+            "high": 1.2205387205387206
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "weak": {
+      "random": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 1565,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 1709,
+        "openingOpportunity": 9,
+        "openingUnknown": 3,
+        "unknown": 84,
+        "openingClears": 4,
+        "immediate": 0,
+        "nonOpeningDeals": 539,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 46,
+          "median": 437,
+          "p90": 1444,
+          "p95": 1613,
+          "max": 4612,
+          "mean": 663.0625
+        },
+        "observedMoves": {
+          "p10": 11,
+          "median": 32,
+          "p90": 65,
+          "p95": 74,
+          "max": 110,
+          "mean": 35.6042
+        },
+        "survival": {
+          "median": 32,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 35.604166666666664
+        },
+        "combo": {
+          "p10": 0,
+          "median": 5,
+          "p90": 12,
+          "p95": 13,
+          "max": 19,
+          "mean": 5.6667
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 45,
+          "cap": 3
+        },
+        "moves": 3072,
+        "opportunities": 239,
+        "actual": 16,
+        "allMoves": 3216,
+        "openingOpportunity": 12,
+        "openingUnknown": 0,
+        "unknown": 168,
+        "openingClears": 6,
+        "immediate": 0,
+        "nonOpeningDeals": 1040,
+        "opportunitiesPer100Deals": 22.98076923076923,
+        "opportunitiesPer100": 7.779947916666667,
+        "actualPer100": 0.5208333333333334,
+        "recurrence": {
+          "intervals": 10,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 7,
+          "max": 10,
+          "mean": 4
+        },
+        "score": {
+          "p10": 40,
+          "median": 1682,
+          "p90": 8693,
+          "p95": 16534,
+          "max": 125407,
+          "mean": 7750.5208
+        },
+        "observedMoves": {
+          "p10": 11,
+          "median": 50,
+          "p90": 113,
+          "p95": 176,
+          "max": 300,
+          "mean": 67
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 45,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 67
+        },
+        "combo": {
+          "p10": 0,
+          "median": 14,
+          "p90": 37,
+          "p95": 47,
+          "max": 99,
+          "mean": 19.8125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.036682615629984,
+            "high": 13.749378418697166
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.0827129859387924,
+            "high": 1.0591578403513304
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 1871,
+        "opportunities": 107,
+        "actual": 5,
+        "allMoves": 2015,
+        "openingOpportunity": 9,
+        "openingUnknown": 3,
+        "unknown": 79,
+        "openingClears": 5,
+        "immediate": 1,
+        "nonOpeningDeals": 641,
+        "opportunitiesPer100Deals": 16.692667706708267,
+        "opportunitiesPer100": 5.718866916087654,
+        "actualPer100": 0.2672367717797969,
+        "recurrence": {
+          "intervals": 3,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 4,
+          "mean": 2.6667
+        },
+        "score": {
+          "p10": 44,
+          "median": 465,
+          "p90": 2381,
+          "p95": 6695,
+          "max": 62185,
+          "mean": 2481.2083
+        },
+        "observedMoves": {
+          "p10": 10,
+          "median": 29,
+          "p90": 83,
+          "p95": 98,
+          "max": 251,
+          "mean": 41.9792
+        },
+        "survival": {
+          "median": 29,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 41.979166666666664
+        },
+        "combo": {
+          "p10": 1,
+          "median": 6,
+          "p90": 14,
+          "p95": 29,
+          "max": 72,
+          "mean": 8.6875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.49019607843137253,
+            "high": 10.876699484294422
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0.7863695937090432
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 46,
+          "cap": 2
+        },
+        "moves": 2141,
+        "opportunities": 236,
+        "actual": 17,
+        "allMoves": 2285,
+        "openingOpportunity": 24,
+        "openingUnknown": 3,
+        "unknown": 84,
+        "openingClears": 15,
+        "immediate": 1,
+        "nonOpeningDeals": 731,
+        "opportunitiesPer100Deals": 32.28454172366621,
+        "opportunitiesPer100": 11.02288650163475,
+        "actualPer100": 0.7940214852872489,
+        "recurrence": {
+          "intervals": 14,
+          "p10": 2,
+          "median": 4,
+          "p90": 10,
+          "p95": 10,
+          "max": 13,
+          "mean": 5.5714
+        },
+        "score": {
+          "p10": 41,
+          "median": 680,
+          "p90": 2907,
+          "p95": 3387,
+          "max": 125407,
+          "mean": 6116.7292
+        },
+        "observedMoves": {
+          "p10": 10,
+          "median": 35,
+          "p90": 74,
+          "p95": 92,
+          "max": 300,
+          "mean": 47.6042
+        },
+        "survival": {
+          "median": 35,
+          "gameOvers": 46,
+          "cap": 300,
+          "survivalAtCap": 0.041666666666666664,
+          "restrictedMean": 47.60416666666666
+        },
+        "combo": {
+          "p10": 0,
+          "median": 7,
+          "p90": 17,
+          "p95": 21,
+          "max": 99,
+          "mean": 11.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.857783472133248,
+            "high": 17.23127035830619
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.12406947890818859,
+            "high": 1.8746652383502946
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "middle": {
+      "random": {
+        "sessions": 32,
+        "stops": {
+          "cap": 2,
+          "blocked": 30
+        },
+        "moves": 2601,
+        "opportunities": 2,
+        "actual": 1,
+        "allMoves": 2697,
+        "openingOpportunity": 6,
+        "openingUnknown": 2,
+        "unknown": 146,
+        "openingClears": 5,
+        "immediate": 0,
+        "nonOpeningDeals": 877,
+        "opportunitiesPer100Deals": 0.22805017103762829,
+        "opportunitiesPer100": 0.07689350249903883,
+        "actualPer100": 0.03844675124951941,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 352,
+          "median": 1233,
+          "p90": 6107,
+          "p95": 10880,
+          "max": 20230,
+          "mean": 3338.9063
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 50,
+          "p90": 161,
+          "p95": 185,
+          "max": 300,
+          "mean": 84.2813
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 30,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 84.28125
+        },
+        "combo": {
+          "p10": 5,
+          "median": 10,
+          "p90": 25,
+          "p95": 30,
+          "max": 45,
+          "mean": 14.2188
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 32,
+        "stops": {
+          "cap": 12,
+          "blocked": 20
+        },
+        "moves": 5937,
+        "opportunities": 60,
+        "actual": 43,
+        "allMoves": 6033,
+        "openingOpportunity": 8,
+        "openingUnknown": 0,
+        "unknown": 513,
+        "openingClears": 7,
+        "immediate": 1,
+        "nonOpeningDeals": 1986,
+        "opportunitiesPer100Deals": 3.0211480362537766,
+        "opportunitiesPer100": 1.010611419909045,
+        "actualPer100": 0.7242715176014822,
+        "recurrence": {
+          "intervals": 32,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 12,
+          "max": 28,
+          "mean": 4.9375
+        },
+        "score": {
+          "p10": 1394,
+          "median": 18106,
+          "p90": 53878,
+          "p95": 68223,
+          "max": 80569,
+          "mean": 23701.0313
+        },
+        "observedMoves": {
+          "p10": 44,
+          "median": 182,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 188.5313
+        },
+        "survival": {
+          "median": 182,
+          "gameOvers": 20,
+          "cap": 300,
+          "survivalAtCap": 0.375,
+          "restrictedMean": 188.53125
+        },
+        "combo": {
+          "p10": 11,
+          "median": 43,
+          "p90": 81,
+          "p95": 108,
+          "max": 121,
+          "mean": 46.1563
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.5266373763649147,
+            "high": 1.364305481872216
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2980168454488196,
+            "high": 1.0901728702694284
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 32,
+        "stops": {
+          "blocked": 30,
+          "cap": 2
+        },
+        "moves": 3218,
+        "opportunities": 35,
+        "actual": 25,
+        "allMoves": 3314,
+        "openingOpportunity": 6,
+        "openingUnknown": 2,
+        "unknown": 169,
+        "openingClears": 6,
+        "immediate": 4,
+        "nonOpeningDeals": 1083,
+        "opportunitiesPer100Deals": 3.2317636195752537,
+        "opportunitiesPer100": 1.0876320696084525,
+        "actualPer100": 0.7768800497203232,
+        "recurrence": {
+          "intervals": 18,
+          "p10": 2,
+          "median": 4,
+          "p90": 10,
+          "p95": 10,
+          "max": 13,
+          "mean": 5.2222
+        },
+        "score": {
+          "p10": 593,
+          "median": 2208,
+          "p90": 15747,
+          "p95": 20613,
+          "max": 27244,
+          "mean": 5945.3125
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 62,
+          "p90": 212,
+          "p95": 290,
+          "max": 300,
+          "mean": 103.5625
+        },
+        "survival": {
+          "median": 62,
+          "gameOvers": 30,
+          "cap": 300,
+          "survivalAtCap": 0.0625,
+          "restrictedMean": 103.5625
+        },
+        "combo": {
+          "p10": 7,
+          "median": 14,
+          "p90": 41,
+          "p95": 41,
+          "max": 45,
+          "mean": 19.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.44441967994958564,
+            "high": 1.675977653631285
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.28809212358579395,
+            "high": 1.3238289205702647
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 32,
+        "stops": {
+          "blocked": 29,
+          "cap": 3
+        },
+        "moves": 3325,
+        "opportunities": 55,
+        "actual": 43,
+        "allMoves": 3421,
+        "openingOpportunity": 16,
+        "openingUnknown": 2,
+        "unknown": 157,
+        "openingClears": 15,
+        "immediate": 3,
+        "nonOpeningDeals": 1118,
+        "opportunitiesPer100Deals": 4.919499105545617,
+        "opportunitiesPer100": 1.6541353383458646,
+        "actualPer100": 1.2932330827067668,
+        "recurrence": {
+          "intervals": 34,
+          "p10": 2,
+          "median": 4,
+          "p90": 7,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.6471
+        },
+        "score": {
+          "p10": 859,
+          "median": 2499,
+          "p90": 17139,
+          "p95": 21410,
+          "max": 55336,
+          "mean": 7154.7188
+        },
+        "observedMoves": {
+          "p10": 35,
+          "median": 74,
+          "p90": 260,
+          "p95": 300,
+          "max": 300,
+          "mean": 106.9063
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 29,
+          "cap": 300,
+          "survivalAtCap": 0.09375,
+          "restrictedMean": 106.90625
+        },
+        "combo": {
+          "p10": 6,
+          "median": 14,
+          "p90": 33,
+          "p95": 42,
+          "max": 92,
+          "mean": 20.5938
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.0238613744792833,
+            "high": 2.2027137019505894
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.7878017789072427,
+            "high": 1.800327332242226
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "strong": {
+      "random": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 9600,
+        "openingOpportunity": 6,
+        "openingUnknown": 2,
+        "unknown": 235,
+        "openingClears": 6,
+        "immediate": 0,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7383,
+          "median": 9067,
+          "p90": 11254,
+          "p95": 11517,
+          "max": 13268,
+          "mean": 9238.0313
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 13,
+          "median": 18,
+          "p90": 25,
+          "p95": 28,
+          "max": 37,
+          "mean": 19.25
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 199,
+        "actual": 90,
+        "allMoves": 9600,
+        "openingOpportunity": 8,
+        "openingUnknown": 0,
+        "unknown": 497,
+        "openingClears": 7,
+        "immediate": 4,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 6.281565656565657,
+        "opportunitiesPer100": 2.093855218855219,
+        "actualPer100": 0.946969696969697,
+        "recurrence": {
+          "intervals": 79,
+          "p10": 2,
+          "median": 3,
+          "p90": 8,
+          "p95": 10,
+          "max": 23,
+          "mean": 4.4051
+        },
+        "score": {
+          "p10": 16227,
+          "median": 25252,
+          "p90": 48646,
+          "p95": 59704,
+          "max": 68308,
+          "mean": 30241.4375
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 28,
+          "median": 46,
+          "p90": 84,
+          "p95": 93,
+          "max": 103,
+          "mean": 53.5938
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.7786195286195287,
+            "high": 4.250841750841751
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5681818181818182,
+            "high": 1.3152356902356903
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 102,
+        "actual": 28,
+        "allMoves": 9600,
+        "openingOpportunity": 6,
+        "openingUnknown": 2,
+        "unknown": 194,
+        "openingClears": 5,
+        "immediate": 4,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 3.2196969696969697,
+        "opportunitiesPer100": 1.0732323232323233,
+        "actualPer100": 0.2946127946127946,
+        "recurrence": {
+          "intervals": 21,
+          "p10": 2,
+          "median": 3,
+          "p90": 9,
+          "p95": 9,
+          "max": 11,
+          "mean": 4.3333
+        },
+        "score": {
+          "p10": 10927,
+          "median": 13940,
+          "p90": 16637,
+          "p95": 19860,
+          "max": 63714,
+          "mean": 15586.625
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 19,
+          "median": 26,
+          "p90": 32,
+          "p95": 39,
+          "max": 72,
+          "mean": 27.2813
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.23148148148148148,
+            "high": 2.5462962962962963
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.1367845117845118,
+            "high": 0.49452861952861954
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 164,
+        "actual": 48,
+        "allMoves": 9600,
+        "openingOpportunity": 16,
+        "openingUnknown": 2,
+        "unknown": 211,
+        "openingClears": 15,
+        "immediate": 4,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 5.1767676767676765,
+        "opportunitiesPer100": 1.7255892255892256,
+        "actualPer100": 0.5050505050505051,
+        "recurrence": {
+          "intervals": 40,
+          "p10": 2,
+          "median": 3,
+          "p90": 7,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.25
+        },
+        "score": {
+          "p10": 10227,
+          "median": 12082,
+          "p90": 19842,
+          "p95": 22878,
+          "max": 122877,
+          "mean": 17196.4063
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 17,
+          "median": 23,
+          "p90": 36,
+          "p95": 56,
+          "max": 98,
+          "mean": 28.3438
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.49452861952861954,
+            "high": 3.8615319865319866
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.30513468013468015,
+            "high": 0.7365319865319865
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "all": {
+      "random": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 94,
+          "cap": 34
+        },
+        "moves": 14293,
+        "opportunities": 2,
+        "actual": 1,
+        "allMoves": 14677,
+        "openingOpportunity": 24,
+        "openingUnknown": 8,
+        "unknown": 503,
+        "openingClears": 16,
+        "immediate": 0,
+        "nonOpeningDeals": 4797,
+        "opportunitiesPer100Deals": 0.04169272461955389,
+        "opportunitiesPer100": 0.013992863639543832,
+        "actualPer100": 0.006996431819771916,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 109,
+          "median": 1090,
+          "p90": 9417,
+          "p95": 10880,
+          "max": 20230,
+          "mean": 3491.2266
+        },
+        "observedMoves": {
+          "p10": 14,
+          "median": 44,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 114.6641
+        },
+        "survival": {
+          "median": 44,
+          "gameOvers": 94,
+          "cap": 300,
+          "survivalAtCap": 0.265625,
+          "restrictedMean": 114.6640625
+        },
+        "combo": {
+          "p10": 2,
+          "median": 9,
+          "p90": 22,
+          "p95": 26,
+          "max": 45,
+          "mean": 11.4297
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 80,
+          "cap": 48
+        },
+        "moves": 19806,
+        "opportunities": 613,
+        "actual": 164,
+        "allMoves": 20190,
+        "openingOpportunity": 32,
+        "openingUnknown": 0,
+        "unknown": 1241,
+        "openingClears": 23,
+        "immediate": 5,
+        "nonOpeningDeals": 6630,
+        "opportunitiesPer100Deals": 9.245852187028657,
+        "opportunitiesPer100": 3.0950217105927496,
+        "actualPer100": 0.8280319095223669,
+        "recurrence": {
+          "intervals": 129,
+          "p10": 2,
+          "median": 3,
+          "p90": 8,
+          "p95": 10,
+          "max": 28,
+          "mean": 4.5271
+        },
+        "score": {
+          "p10": 102,
+          "median": 7591,
+          "p90": 48646,
+          "p95": 61801,
+          "max": 125407,
+          "mean": 17800.0469
+        },
+        "observedMoves": {
+          "p10": 17,
+          "median": 101,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 157.7344
+        },
+        "survival": {
+          "median": 101,
+          "gameOvers": 80,
+          "cap": 300,
+          "survivalAtCap": 0.375,
+          "restrictedMean": 157.734375
+        },
+        "combo": {
+          "p10": 2,
+          "median": 30,
+          "p90": 82,
+          "p95": 97,
+          "max": 121,
+          "mean": 35.4219
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9159120310478654,
+            "high": 5.745518875948333
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.4772701774940363,
+            "high": 1.1668856767411302
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 94,
+          "cap": 34
+        },
+        "moves": 15233,
+        "opportunities": 277,
+        "actual": 65,
+        "allMoves": 15617,
+        "openingOpportunity": 24,
+        "openingUnknown": 8,
+        "unknown": 483,
+        "openingClears": 19,
+        "immediate": 9,
+        "nonOpeningDeals": 5111,
+        "opportunitiesPer100Deals": 5.4196830365877515,
+        "opportunitiesPer100": 1.8184205343661788,
+        "actualPer100": 0.4267051795444102,
+        "recurrence": {
+          "intervals": 47,
+          "p10": 2,
+          "median": 4,
+          "p90": 9,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.5957
+        },
+        "score": {
+          "p10": 100,
+          "median": 1724,
+          "p90": 15747,
+          "p95": 19335,
+          "max": 63714,
+          "mean": 6522.4141
+        },
+        "observedMoves": {
+          "p10": 14,
+          "median": 56,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 122.0078
+        },
+        "survival": {
+          "median": 56,
+          "gameOvers": 94,
+          "cap": 300,
+          "survivalAtCap": 0.265625,
+          "restrictedMean": 122.0078125
+        },
+        "combo": {
+          "p10": 2,
+          "median": 12,
+          "p90": 32,
+          "p95": 41,
+          "max": 72,
+          "mean": 15.9531
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.4052972908012127,
+            "high": 3.7727056869657853
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.18971883812235432,
+            "high": 0.7135903705695821
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 90,
+          "cap": 38
+        },
+        "moves": 15928,
+        "opportunities": 564,
+        "actual": 116,
+        "allMoves": 16312,
+        "openingOpportunity": 64,
+        "openingUnknown": 8,
+        "unknown": 490,
+        "openingClears": 53,
+        "immediate": 8,
+        "nonOpeningDeals": 5342,
+        "opportunitiesPer100Deals": 10.557843504305504,
+        "opportunitiesPer100": 3.5409342039176295,
+        "actualPer100": 0.7282772476142642,
+        "recurrence": {
+          "intervals": 93,
+          "p10": 2,
+          "median": 4,
+          "p90": 9,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.5806
+        },
+        "score": {
+          "p10": 129,
+          "median": 2010,
+          "p90": 15778,
+          "p95": 22878,
+          "max": 125407,
+          "mean": 9604.0234
+        },
+        "observedMoves": {
+          "p10": 17,
+          "median": 59,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 127.4375
+        },
+        "survival": {
+          "median": 59,
+          "gameOvers": 90,
+          "cap": 300,
+          "survivalAtCap": 0.296875,
+          "restrictedMean": 127.4375
+        },
+        "combo": {
+          "p10": 2,
+          "median": 14,
+          "p90": 33,
+          "p95": 46,
+          "max": 99,
+          "mean": 18.6094
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.947859138914969,
+            "high": 6.578115117014548
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.43701647670229726,
+            "high": 1.0533442565785904
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    }
+  },
+  "varied": {
+    "random": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 162,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 210,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 5,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 60,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 24,
+          "median": 70,
+          "p90": 218,
+          "p95": 286,
+          "max": 407,
+          "mean": 119.25
+        },
+        "observedMoves": {
+          "p10": 5,
+          "median": 11,
+          "p90": 23,
+          "p95": 23,
+          "max": 29,
+          "mean": 13.125
+        },
+        "survival": {
+          "median": 11,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 13.125
+        },
+        "combo": {
+          "p10": 1,
+          "median": 1,
+          "p90": 4,
+          "p95": 4,
+          "max": 4,
+          "mean": 2
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 113,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 161,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 8,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 44,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 21,
+          "median": 40,
+          "p90": 134,
+          "p95": 148,
+          "max": 228,
+          "mean": 68.125
+        },
+        "observedMoves": {
+          "p10": 5,
+          "median": 10,
+          "p90": 17,
+          "p95": 17,
+          "max": 17,
+          "mean": 10.0625
+        },
+        "survival": {
+          "median": 10,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 10.0625
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 2,
+          "p95": 3,
+          "max": 3,
+          "mean": 1.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 110,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 158,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 3,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 42,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 18,
+          "median": 34,
+          "p90": 203,
+          "p95": 239,
+          "max": 299,
+          "mean": 83
+        },
+        "observedMoves": {
+          "p10": 5,
+          "median": 8,
+          "p90": 14,
+          "p95": 20,
+          "max": 23,
+          "mean": 9.875
+        },
+        "survival": {
+          "median": 8,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 9.875
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 4,
+          "p95": 5,
+          "max": 5,
+          "mean": 1.625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 123,
+        "opportunities": 0,
+        "actual": 0,
+        "allMoves": 171,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 2,
+        "openingClears": 0,
+        "immediate": 0,
+        "nonOpeningDeals": 47,
+        "opportunitiesPer100Deals": 0,
+        "opportunitiesPer100": 0,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 21,
+          "median": 41,
+          "p90": 96,
+          "p95": 250,
+          "max": 427,
+          "mean": 86.4375
+        },
+        "observedMoves": {
+          "p10": 5,
+          "median": 8,
+          "p90": 13,
+          "p95": 23,
+          "max": 26,
+          "mean": 10.6875
+        },
+        "survival": {
+          "median": 8,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 10.6875
+        },
+        "combo": {
+          "p10": 0,
+          "median": 1,
+          "p90": 3,
+          "p95": 4,
+          "max": 6,
+          "mean": 1.6875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "casual": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 599,
+        "opportunities": 2,
+        "actual": 0,
+        "allMoves": 647,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 32,
+        "openingClears": 5,
+        "immediate": 0,
+        "nonOpeningDeals": 205,
+        "opportunitiesPer100Deals": 0.975609756097561,
+        "opportunitiesPer100": 0.333889816360601,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 319,
+          "median": 607,
+          "p90": 1436,
+          "p95": 1500,
+          "max": 1828,
+          "mean": 803.75
+        },
+        "observedMoves": {
+          "p10": 20,
+          "median": 35,
+          "p90": 56,
+          "p95": 68,
+          "max": 77,
+          "mean": 40.4375
+        },
+        "survival": {
+          "median": 35,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 40.4375
+        },
+        "combo": {
+          "p10": 4,
+          "median": 7,
+          "p90": 10,
+          "p95": 12,
+          "max": 12,
+          "mean": 7.3125
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1412,
+        "opportunities": 22,
+        "actual": 14,
+        "allMoves": 1460,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 97,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 476,
+        "opportunitiesPer100Deals": 4.621848739495798,
+        "opportunitiesPer100": 1.5580736543909348,
+        "actualPer100": 0.9915014164305949,
+        "recurrence": {
+          "intervals": 8,
+          "p10": 2,
+          "median": 2,
+          "p90": 4,
+          "p95": 4,
+          "max": 7,
+          "mean": 3.125
+        },
+        "score": {
+          "p10": 938,
+          "median": 4291,
+          "p90": 10574,
+          "p95": 16963,
+          "max": 24162,
+          "mean": 7173.3125
+        },
+        "observedMoves": {
+          "p10": 41,
+          "median": 74,
+          "p90": 122,
+          "p95": 170,
+          "max": 170,
+          "mean": 91.25
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 91.25
+        },
+        "combo": {
+          "p10": 8,
+          "median": 27,
+          "p90": 39,
+          "p95": 44,
+          "max": 59,
+          "mean": 28.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.6029855638563761,
+            "high": 1.9628330584625377
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5944517833553501,
+            "high": 1.5197568389057752
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 755,
+        "opportunities": 13,
+        "actual": 6,
+        "allMoves": 803,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 44,
+        "openingClears": 5,
+        "immediate": 8,
+        "nonOpeningDeals": 257,
+        "opportunitiesPer100Deals": 5.058365758754864,
+        "opportunitiesPer100": 1.7218543046357615,
+        "actualPer100": 0.7947019867549668,
+        "recurrence": {
+          "intervals": 3,
+          "p10": 2,
+          "median": 4,
+          "p90": 4,
+          "p95": 4,
+          "max": 4,
+          "mean": 3.3333
+        },
+        "score": {
+          "p10": 389,
+          "median": 770,
+          "p90": 3464,
+          "p95": 4877,
+          "max": 5904,
+          "mean": 1572.25
+        },
+        "observedMoves": {
+          "p10": 26,
+          "median": 41,
+          "p90": 92,
+          "p95": 101,
+          "max": 101,
+          "mean": 50.1875
+        },
+        "survival": {
+          "median": 41,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 50.1875
+        },
+        "combo": {
+          "p10": 4,
+          "median": 7,
+          "p90": 19,
+          "p95": 27,
+          "max": 29,
+          "mean": 11.1875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.7113953791933167,
+            "high": 2.12618365633225
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2840909090909091,
+            "high": 1.4586709886547813
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 928,
+        "opportunities": 21,
+        "actual": 13,
+        "allMoves": 976,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 50,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 315,
+        "opportunitiesPer100Deals": 6.666666666666667,
+        "opportunitiesPer100": 2.2629310344827585,
+        "actualPer100": 1.4008620689655173,
+        "recurrence": {
+          "intervals": 8,
+          "p10": 2,
+          "median": 2,
+          "p90": 4,
+          "p95": 4,
+          "max": 7,
+          "mean": 3.125
+        },
+        "score": {
+          "p10": 545,
+          "median": 1474,
+          "p90": 4472,
+          "p95": 4512,
+          "max": 8017,
+          "mean": 2156.375
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 50,
+          "p90": 95,
+          "p95": 113,
+          "max": 119,
+          "mean": 61
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 61
+        },
+        "combo": {
+          "p10": 7,
+          "median": 11,
+          "p90": 19,
+          "p95": 26,
+          "max": 35,
+          "mean": 13.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.0595975765745755,
+            "high": 3.183354187161373
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.7106598984771574,
+            "high": 2.388535031847134
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "greedy": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 818,
+        "opportunities": 1,
+        "actual": 0,
+        "allMoves": 866,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 43,
+        "openingClears": 5,
+        "immediate": 0,
+        "nonOpeningDeals": 278,
+        "opportunitiesPer100Deals": 0.3597122302158273,
+        "opportunitiesPer100": 0.12224938875305623,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 310,
+          "median": 892,
+          "p90": 2670,
+          "p95": 2681,
+          "max": 3478,
+          "mean": 1334.6875
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 47,
+          "p90": 83,
+          "p95": 95,
+          "max": 110,
+          "mean": 54.125
+        },
+        "survival": {
+          "median": 47,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 54.125
+        },
+        "combo": {
+          "p10": 4,
+          "median": 9,
+          "p90": 13,
+          "p95": 18,
+          "max": 19,
+          "mean": 9.5625
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1555,
+        "opportunities": 31,
+        "actual": 20,
+        "allMoves": 1603,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 95,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 524,
+        "opportunitiesPer100Deals": 5.916030534351145,
+        "opportunitiesPer100": 1.9935691318327975,
+        "actualPer100": 1.2861736334405145,
+        "recurrence": {
+          "intervals": 10,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 7,
+          "max": 8,
+          "mean": 3.9
+        },
+        "score": {
+          "p10": 2059,
+          "median": 5783,
+          "p90": 8317,
+          "p95": 10186,
+          "max": 16164,
+          "mean": 6211
+        },
+        "observedMoves": {
+          "p10": 65,
+          "median": 89,
+          "p90": 119,
+          "p95": 122,
+          "max": 251,
+          "mean": 100.1875
+        },
+        "survival": {
+          "median": 89,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 100.1875
+        },
+        "combo": {
+          "p10": 13,
+          "median": 27,
+          "p90": 35,
+          "p95": 35,
+          "max": 37,
+          "mean": 25.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.082822832949287,
+            "high": 2.925531914893617
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.7518796992481203,
+            "high": 1.9801980198019802
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1202,
+        "opportunities": 21,
+        "actual": 10,
+        "allMoves": 1250,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 47,
+        "openingClears": 5,
+        "immediate": 8,
+        "nonOpeningDeals": 406,
+        "opportunitiesPer100Deals": 5.172413793103448,
+        "opportunitiesPer100": 1.7470881863560732,
+        "actualPer100": 0.831946755407654,
+        "recurrence": {
+          "intervals": 2,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 5,
+          "mean": 3.5
+        },
+        "score": {
+          "p10": 577,
+          "median": 1822,
+          "p90": 3624,
+          "p95": 4368,
+          "max": 14886,
+          "mean": 2861
+        },
+        "observedMoves": {
+          "p10": 32,
+          "median": 68,
+          "p90": 101,
+          "p95": 116,
+          "max": 254,
+          "mean": 78.125
+        },
+        "survival": {
+          "median": 68,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 78.125
+        },
+        "combo": {
+          "p10": 5,
+          "median": 12,
+          "p90": 19,
+          "p95": 22,
+          "max": 38,
+          "mean": 13.6875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.8540775860906161,
+            "high": 2.6773257262444567
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.4844290657439446,
+            "high": 1.2925969447708578
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 991,
+        "opportunities": 29,
+        "actual": 19,
+        "allMoves": 1039,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 43,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 336,
+        "opportunitiesPer100Deals": 8.630952380952381,
+        "opportunitiesPer100": 2.9263370332996974,
+        "actualPer100": 1.917255297679112,
+        "recurrence": {
+          "intervals": 9,
+          "p10": 2,
+          "median": 5,
+          "p90": 7,
+          "p95": 7,
+          "max": 14,
+          "mean": 5.3333
+        },
+        "score": {
+          "p10": 382,
+          "median": 1304,
+          "p90": 2698,
+          "p95": 6145,
+          "max": 8298,
+          "mean": 2036.8125
+        },
+        "observedMoves": {
+          "p10": 23,
+          "median": 50,
+          "p90": 86,
+          "p95": 166,
+          "max": 182,
+          "mean": 64.9375
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 64.9375
+        },
+        "combo": {
+          "p10": 4,
+          "median": 10,
+          "p90": 16,
+          "p95": 21,
+          "max": 25,
+          "mean": 11.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.7626894048510688,
+            "high": 4.512195121951219
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.24804992199688,
+            "high": 2.9515938606847696
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "combo": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 7,
+          "blocked": 9
+        },
+        "moves": 3648,
+        "opportunities": 2,
+        "actual": 2,
+        "allMoves": 3696,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 143,
+        "openingClears": 5,
+        "immediate": 1,
+        "nonOpeningDeals": 1219,
+        "opportunitiesPer100Deals": 0.16406890894175555,
+        "opportunitiesPer100": 0.05482456140350877,
+        "actualPer100": 0.05482456140350877,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 5289,
+          "median": 13245,
+          "p90": 15592,
+          "p95": 16552,
+          "max": 19162,
+          "mean": 11801.875
+        },
+        "observedMoves": {
+          "p10": 128,
+          "median": 233,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 231
+        },
+        "survival": {
+          "median": 233,
+          "gameOvers": 9,
+          "cap": 300,
+          "survivalAtCap": 0.4375,
+          "restrictedMean": 231
+        },
+        "combo": {
+          "p10": 19,
+          "median": 28,
+          "p90": 34,
+          "p95": 35,
+          "max": 35,
+          "mean": 26.5625
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 12,
+          "blocked": 4
+        },
+        "moves": 4355,
+        "opportunities": 60,
+        "actual": 58,
+        "allMoves": 4403,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 392,
+        "openingClears": 5,
+        "immediate": 11,
+        "nonOpeningDeals": 1453,
+        "opportunitiesPer100Deals": 4.129387474191328,
+        "opportunitiesPer100": 1.3777267508610793,
+        "actualPer100": 1.3318025258323767,
+        "recurrence": {
+          "intervals": 48,
+          "p10": 2,
+          "median": 4,
+          "p90": 10,
+          "p95": 10,
+          "max": 155,
+          "mean": 7.4792
+        },
+        "score": {
+          "p10": 18307,
+          "median": 34559,
+          "p90": 48692,
+          "p95": 74207,
+          "max": 84531,
+          "mean": 38100.8125
+        },
+        "observedMoves": {
+          "p10": 203,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 275.1875
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 4,
+          "cap": 300,
+          "survivalAtCap": 0.75,
+          "restrictedMean": 275.1875
+        },
+        "combo": {
+          "p10": 39,
+          "median": 62,
+          "p90": 77,
+          "p95": 111,
+          "max": 122,
+          "mean": 65.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.5430333900316333,
+            "high": 2.3634489819395696
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5551688198964512,
+            "high": 2.2216677884280642
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 3,
+          "blocked": 13
+        },
+        "moves": 2759,
+        "opportunities": 25,
+        "actual": 26,
+        "allMoves": 2807,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 126,
+        "openingClears": 5,
+        "immediate": 10,
+        "nonOpeningDeals": 924,
+        "opportunitiesPer100Deals": 2.705627705627706,
+        "opportunitiesPer100": 0.9061254077564335,
+        "actualPer100": 0.9423704240666908,
+        "recurrence": {
+          "intervals": 17,
+          "p10": 2,
+          "median": 4,
+          "p90": 6,
+          "p95": 6,
+          "max": 8,
+          "mean": 4.2353
+        },
+        "score": {
+          "p10": 1640,
+          "median": 11259,
+          "p90": 22963,
+          "p95": 23994,
+          "max": 35778,
+          "mean": 13940.375
+        },
+        "observedMoves": {
+          "p10": 50,
+          "median": 155,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 175.4375
+        },
+        "survival": {
+          "median": 155,
+          "gameOvers": 13,
+          "cap": 300,
+          "survivalAtCap": 0.1875,
+          "restrictedMean": 175.4375
+        },
+        "combo": {
+          "p10": 11,
+          "median": 32,
+          "p90": 51,
+          "p95": 58,
+          "max": 68,
+          "mean": 34.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.5255258287966699,
+            "high": 1.272229999481516
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5317302664585286,
+            "high": 1.3170556447945443
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 11,
+          "cap": 5
+        },
+        "moves": 2704,
+        "opportunities": 32,
+        "actual": 30,
+        "allMoves": 2752,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 145,
+        "openingClears": 5,
+        "immediate": 10,
+        "nonOpeningDeals": 905,
+        "opportunitiesPer100Deals": 3.5359116022099446,
+        "opportunitiesPer100": 1.183431952662722,
+        "actualPer100": 1.1094674556213018,
+        "recurrence": {
+          "intervals": 20,
+          "p10": 2,
+          "median": 4,
+          "p90": 5,
+          "p95": 6,
+          "max": 6,
+          "mean": 3.9
+        },
+        "score": {
+          "p10": 2010,
+          "median": 9755,
+          "p90": 22416,
+          "p95": 26425,
+          "max": 27566,
+          "mean": 12253.6875
+        },
+        "observedMoves": {
+          "p10": 62,
+          "median": 125,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 172
+        },
+        "survival": {
+          "median": 125,
+          "gameOvers": 11,
+          "cap": 300,
+          "survivalAtCap": 0.3125,
+          "restrictedMean": 172
+        },
+        "combo": {
+          "p10": 13,
+          "median": 30,
+          "p90": 43,
+          "p95": 45,
+          "max": 50,
+          "mean": 30.625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.6628542231655072,
+            "high": 1.842897055663013
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.6353943723709063,
+            "high": 1.6585372799347868
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "cleanup": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 688,
+        "opportunities": 2,
+        "actual": 1,
+        "allMoves": 736,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 42,
+        "openingClears": 5,
+        "immediate": 1,
+        "nonOpeningDeals": 235,
+        "opportunitiesPer100Deals": 0.851063829787234,
+        "opportunitiesPer100": 0.29069767441860467,
+        "actualPer100": 0.14534883720930233,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 387,
+          "median": 974,
+          "p90": 2346,
+          "p95": 2735,
+          "max": 3491,
+          "mean": 1244.9375
+        },
+        "observedMoves": {
+          "p10": 26,
+          "median": 38,
+          "p90": 71,
+          "p95": 83,
+          "max": 95,
+          "mean": 46
+        },
+        "survival": {
+          "median": 38,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 46
+        },
+        "combo": {
+          "p10": 5,
+          "median": 9,
+          "p90": 17,
+          "p95": 19,
+          "max": 19,
+          "mean": 10.125
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1616,
+        "opportunities": 48,
+        "actual": 31,
+        "allMoves": 1664,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 134,
+        "openingClears": 5,
+        "immediate": 11,
+        "nonOpeningDeals": 544,
+        "opportunitiesPer100Deals": 8.823529411764707,
+        "opportunitiesPer100": 2.9702970297029703,
+        "actualPer100": 1.9183168316831682,
+        "recurrence": {
+          "intervals": 20,
+          "p10": 2,
+          "median": 5,
+          "p90": 14,
+          "p95": 18,
+          "max": 139,
+          "mean": 12.5
+        },
+        "score": {
+          "p10": 1017,
+          "median": 5193,
+          "p90": 15081,
+          "p95": 28970,
+          "max": 44851,
+          "mean": 10120.875
+        },
+        "observedMoves": {
+          "p10": 41,
+          "median": 104,
+          "p90": 149,
+          "p95": 191,
+          "max": 209,
+          "mean": 104
+        },
+        "survival": {
+          "median": 104,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 104
+        },
+        "combo": {
+          "p10": 10,
+          "median": 29,
+          "p90": 51,
+          "p95": 70,
+          "max": 85,
+          "mean": 32.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.6726740623900092,
+            "high": 4.176308762844891
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.0513038684626816,
+            "high": 2.7049180327868854
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1004,
+        "opportunities": 34,
+        "actual": 25,
+        "allMoves": 1052,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 47,
+        "openingClears": 5,
+        "immediate": 10,
+        "nonOpeningDeals": 340,
+        "opportunitiesPer100Deals": 10,
+        "opportunitiesPer100": 3.3864541832669324,
+        "actualPer100": 2.49003984063745,
+        "recurrence": {
+          "intervals": 14,
+          "p10": 2,
+          "median": 5,
+          "p90": 9,
+          "p95": 10,
+          "max": 13,
+          "mean": 5.2857
+        },
+        "score": {
+          "p10": 704,
+          "median": 1510,
+          "p90": 3903,
+          "p95": 4791,
+          "max": 7600,
+          "mean": 2413.0625
+        },
+        "observedMoves": {
+          "p10": 32,
+          "median": 50,
+          "p90": 92,
+          "p95": 116,
+          "max": 134,
+          "mean": 65.75
+        },
+        "survival": {
+          "median": 50,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 65.75
+        },
+        "combo": {
+          "p10": 5,
+          "median": 13,
+          "p90": 18,
+          "p95": 24,
+          "max": 29,
+          "mean": 13.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.7090466912190194,
+            "high": 5.145712038596139
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.348314606741573,
+            "high": 3.76
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 926,
+        "opportunities": 37,
+        "actual": 24,
+        "allMoves": 974,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 50,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 314,
+        "opportunitiesPer100Deals": 11.78343949044586,
+        "opportunitiesPer100": 3.9956803455723544,
+        "actualPer100": 2.591792656587473,
+        "recurrence": {
+          "intervals": 13,
+          "p10": 2,
+          "median": 5,
+          "p90": 7,
+          "p95": 9,
+          "max": 10,
+          "mean": 4.6923
+        },
+        "score": {
+          "p10": 776,
+          "median": 1511,
+          "p90": 2994,
+          "p95": 4226,
+          "max": 6882,
+          "mean": 2079.625
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 56,
+          "p90": 83,
+          "p95": 107,
+          "max": 152,
+          "mean": 60.875
+        },
+        "survival": {
+          "median": 56,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 60.875
+        },
+        "combo": {
+          "p10": 5,
+          "median": 11,
+          "p90": 17,
+          "p95": 17,
+          "max": 20,
+          "mean": 11.625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 2.262233118806824,
+            "high": 5.2042464086919455
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.517890890334976,
+            "high": 3.3880903490759753
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "straightforward": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 626,
+        "opportunities": 2,
+        "actual": 1,
+        "allMoves": 674,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 36,
+        "openingClears": 5,
+        "immediate": 0,
+        "nonOpeningDeals": 214,
+        "opportunitiesPer100Deals": 0.9345794392523364,
+        "opportunitiesPer100": 0.3194888178913738,
+        "actualPer100": 0.1597444089456869,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 319,
+          "median": 683,
+          "p90": 1500,
+          "p95": 1678,
+          "max": 1828,
+          "mean": 865.8125
+        },
+        "observedMoves": {
+          "p10": 20,
+          "median": 35,
+          "p90": 68,
+          "p95": 77,
+          "max": 80,
+          "mean": 42.125
+        },
+        "survival": {
+          "median": 35,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 42.125
+        },
+        "combo": {
+          "p10": 4,
+          "median": 7,
+          "p90": 10,
+          "p95": 12,
+          "max": 12,
+          "mean": 7.75
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 1295,
+        "opportunities": 25,
+        "actual": 20,
+        "allMoves": 1343,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 91,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 437,
+        "opportunitiesPer100Deals": 5.720823798627002,
+        "opportunitiesPer100": 1.9305019305019304,
+        "actualPer100": 1.5444015444015444,
+        "recurrence": {
+          "intervals": 9,
+          "p10": 2,
+          "median": 2,
+          "p90": 4,
+          "p95": 4,
+          "max": 10,
+          "mean": 3.4444
+        },
+        "score": {
+          "p10": 1384,
+          "median": 3173,
+          "p90": 9113,
+          "p95": 10355,
+          "max": 11065,
+          "mean": 4714.75
+        },
+        "observedMoves": {
+          "p10": 59,
+          "median": 71,
+          "p90": 104,
+          "p95": 110,
+          "max": 158,
+          "mean": 83.9375
+        },
+        "survival": {
+          "median": 71,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 83.9375
+        },
+        "combo": {
+          "p10": 12,
+          "median": 19,
+          "p90": 33,
+          "p95": 38,
+          "max": 41,
+          "mean": 22.8125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.8680732196868092,
+            "high": 2.4117364740600498
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.9034575662326,
+            "high": 1.9019751280175567
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 923,
+        "opportunities": 17,
+        "actual": 12,
+        "allMoves": 971,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 48,
+        "openingClears": 5,
+        "immediate": 8,
+        "nonOpeningDeals": 313,
+        "opportunitiesPer100Deals": 5.431309904153355,
+        "opportunitiesPer100": 1.8418201516793067,
+        "actualPer100": 1.3001083423618636,
+        "recurrence": {
+          "intervals": 4,
+          "p10": 2,
+          "median": 4,
+          "p90": 4,
+          "p95": 4,
+          "max": 18,
+          "mean": 7
+        },
+        "score": {
+          "p10": 454,
+          "median": 1375,
+          "p90": 2646,
+          "p95": 3023,
+          "max": 3248,
+          "mean": 1636.5625
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 59,
+          "p90": 86,
+          "p95": 86,
+          "max": 110,
+          "mean": 60.6875
+        },
+        "survival": {
+          "median": 59,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 60.6875
+        },
+        "combo": {
+          "p10": 6,
+          "median": 9,
+          "p90": 16,
+          "p95": 18,
+          "max": 18,
+          "mean": 10.5
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.8047597877129122,
+            "high": 2.2322186386012564
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.646539082954297,
+            "high": 1.6568047337278107
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "blocked": 16
+        },
+        "moves": 872,
+        "opportunities": 22,
+        "actual": 17,
+        "allMoves": 920,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 49,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 296,
+        "opportunitiesPer100Deals": 7.4324324324324325,
+        "opportunitiesPer100": 2.522935779816514,
+        "actualPer100": 1.9495412844036697,
+        "recurrence": {
+          "intervals": 7,
+          "p10": 2,
+          "median": 2,
+          "p90": 4,
+          "p95": 4,
+          "max": 4,
+          "mean": 2.7143
+        },
+        "score": {
+          "p10": 619,
+          "median": 1362,
+          "p90": 2859,
+          "p95": 2905,
+          "max": 2992,
+          "mean": 1624.5625
+        },
+        "observedMoves": {
+          "p10": 29,
+          "median": 47,
+          "p90": 89,
+          "p95": 95,
+          "max": 98,
+          "mean": 57.5
+        },
+        "survival": {
+          "median": 47,
+          "gameOvers": 16,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 57.5
+        },
+        "combo": {
+          "p10": 6,
+          "median": 11,
+          "p90": 15,
+          "p95": 16,
+          "max": 20,
+          "mean": 11.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.389493750975768,
+            "high": 3.2697547683923704
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.2179573392151062,
+            "high": 2.426330894538987
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "solver": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 1,
+        "actual": 0,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 91,
+        "openingClears": 5,
+        "immediate": 0,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 0.06313131313131314,
+        "opportunitiesPer100": 0.021043771043771045,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7630,
+          "median": 8932,
+          "p90": 10385,
+          "p95": 11866,
+          "max": 17542,
+          "mean": 9758.4375
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 14,
+          "median": 18,
+          "p90": 23,
+          "p95": 23,
+          "max": 46,
+          "mean": 20.5625
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 31,
+        "actual": 20,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 177,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 1.957070707070707,
+        "opportunitiesPer100": 0.6523569023569024,
+        "actualPer100": 0.4208754208754209,
+        "recurrence": {
+          "intervals": 10,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 7,
+          "max": 8,
+          "mean": 3.9
+        },
+        "score": {
+          "p10": 21344,
+          "median": 32286,
+          "p90": 43022,
+          "p95": 47959,
+          "max": 91542,
+          "mean": 34999.5625
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 33,
+          "median": 50,
+          "p90": 69,
+          "p95": 80,
+          "max": 119,
+          "mean": 55.25
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.39983164983164987,
+            "high": 0.9469696969696969
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.25252525252525254,
+            "high": 0.6102693602693603
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 21,
+        "actual": 10,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 76,
+        "openingClears": 5,
+        "immediate": 8,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 1.3257575757575757,
+        "opportunitiesPer100": 0.44191919191919193,
+        "actualPer100": 0.21043771043771045,
+        "recurrence": {
+          "intervals": 2,
+          "p10": 2,
+          "median": 2,
+          "p90": 2,
+          "p95": 2,
+          "max": 5,
+          "mean": 3.5
+        },
+        "score": {
+          "p10": 11401,
+          "median": 13936,
+          "p90": 17930,
+          "p95": 18259,
+          "max": 23336,
+          "mean": 14583
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 18,
+          "median": 22,
+          "p90": 38,
+          "p95": 39,
+          "max": 44,
+          "mean": 26.3125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.25252525252525254,
+            "high": 0.6102693602693603
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.12626262626262627,
+            "high": 0.2946127946127946
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 29,
+        "actual": 19,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 84,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 1.8308080808080809,
+        "opportunitiesPer100": 0.6102693602693603,
+        "actualPer100": 0.3998316498316498,
+        "recurrence": {
+          "intervals": 9,
+          "p10": 2,
+          "median": 5,
+          "p90": 7,
+          "p95": 7,
+          "max": 14,
+          "mean": 5.3333
+        },
+        "score": {
+          "p10": 11882,
+          "median": 12775,
+          "p90": 16216,
+          "p95": 17348,
+          "max": 24205,
+          "mean": 14032.875
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 21,
+          "median": 24,
+          "p90": 37,
+          "p95": 38,
+          "max": 51,
+          "mean": 27
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.3787878787878788,
+            "high": 0.8627946127946128
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 0.5471380471380471
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "allClear": {
+      "random": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 3,
+        "actual": 3,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 123,
+        "openingClears": 5,
+        "immediate": 1,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 0.1893939393939394,
+        "opportunitiesPer100": 0.06313131313131314,
+        "actualPer100": 0.06313131313131314,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7817,
+          "median": 8683,
+          "p90": 10147,
+          "p95": 10158,
+          "max": 10160,
+          "mean": 8911.5
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 14,
+          "median": 17,
+          "p90": 22,
+          "p95": 22,
+          "max": 23,
+          "mean": 17.75
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 44,
+        "actual": 45,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 306,
+        "openingClears": 5,
+        "immediate": 9,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 2.7777777777777777,
+        "opportunitiesPer100": 0.9259259259259259,
+        "actualPer100": 0.946969696969697,
+        "recurrence": {
+          "intervals": 34,
+          "p10": 2,
+          "median": 3,
+          "p90": 9,
+          "p95": 12,
+          "max": 13,
+          "mean": 4.4118
+        },
+        "score": {
+          "p10": 12179,
+          "median": 19165,
+          "p90": 28929,
+          "p95": 33425,
+          "max": 36817,
+          "mean": 20932
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 19,
+          "median": 32,
+          "p90": 58,
+          "p95": 70,
+          "max": 70,
+          "mean": 38.75
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.5260942760942761,
+            "high": 1.2626262626262625
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5260942760942761,
+            "high": 1.3047138047138047
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 29,
+        "actual": 29,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 154,
+        "openingClears": 5,
+        "immediate": 10,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 1.8308080808080809,
+        "opportunitiesPer100": 0.6102693602693603,
+        "actualPer100": 0.6102693602693603,
+        "recurrence": {
+          "intervals": 19,
+          "p10": 2,
+          "median": 4,
+          "p90": 6,
+          "p95": 6,
+          "max": 7,
+          "mean": 4.2105
+        },
+        "score": {
+          "p10": 9937,
+          "median": 11749,
+          "p90": 13324,
+          "p95": 15603,
+          "max": 16324,
+          "mean": 11923
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 17,
+          "median": 22,
+          "p90": 30,
+          "p95": 34,
+          "max": 37,
+          "mean": 23.0625
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 0.8838383838383838
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2735690235690236,
+            "high": 0.8838383838383838
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 16,
+        "stops": {
+          "cap": 16
+        },
+        "moves": 4752,
+        "opportunities": 46,
+        "actual": 46,
+        "allMoves": 4800,
+        "openingOpportunity": 5,
+        "openingUnknown": 8,
+        "unknown": 163,
+        "openingClears": 5,
+        "immediate": 11,
+        "nonOpeningDeals": 1584,
+        "opportunitiesPer100Deals": 2.904040404040404,
+        "opportunitiesPer100": 0.968013468013468,
+        "actualPer100": 0.968013468013468,
+        "recurrence": {
+          "intervals": 35,
+          "p10": 2,
+          "median": 4,
+          "p90": 6,
+          "p95": 9,
+          "max": 12,
+          "mean": 3.9714
+        },
+        "score": {
+          "p10": 9832,
+          "median": 11651,
+          "p90": 15117,
+          "p95": 16729,
+          "max": 16891,
+          "mean": 12431.6875
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 15,
+          "median": 23,
+          "p90": 30,
+          "p95": 30,
+          "max": 31,
+          "mean": 22.8125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.505050505050505,
+            "high": 1.40993265993266
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.505050505050505,
+            "high": 1.40993265993266
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "weak": {
+      "random": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 1579,
+        "opportunities": 3,
+        "actual": 0,
+        "allMoves": 1723,
+        "openingOpportunity": 15,
+        "openingUnknown": 24,
+        "unknown": 80,
+        "openingClears": 10,
+        "immediate": 0,
+        "nonOpeningDeals": 543,
+        "opportunitiesPer100Deals": 0.5524861878453039,
+        "opportunitiesPer100": 0.18999366687777075,
+        "actualPer100": 0,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 39,
+          "median": 489,
+          "p90": 1828,
+          "p95": 2077,
+          "max": 3478,
+          "mean": 752.5625
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 29,
+          "p90": 77,
+          "p95": 83,
+          "max": 110,
+          "mean": 35.8958
+        },
+        "survival": {
+          "median": 29,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 35.89583333333333
+        },
+        "combo": {
+          "p10": 1,
+          "median": 5,
+          "p90": 12,
+          "p95": 12,
+          "max": 19,
+          "mean": 6.2917
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 3080,
+        "opportunities": 53,
+        "actual": 34,
+        "allMoves": 3224,
+        "openingOpportunity": 15,
+        "openingUnknown": 24,
+        "unknown": 200,
+        "openingClears": 10,
+        "immediate": 18,
+        "nonOpeningDeals": 1044,
+        "opportunitiesPer100Deals": 5.076628352490421,
+        "opportunitiesPer100": 1.7207792207792207,
+        "actualPer100": 1.103896103896104,
+        "recurrence": {
+          "intervals": 18,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 7,
+          "max": 8,
+          "mean": 3.5556
+        },
+        "score": {
+          "p10": 31,
+          "median": 3425,
+          "p90": 9103,
+          "p95": 10574,
+          "max": 24162,
+          "mean": 4484.1458
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 65,
+          "p90": 119,
+          "p95": 122,
+          "max": 251,
+          "mean": 67.1667
+        },
+        "survival": {
+          "median": 65,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 67.16666666666666
+        },
+        "combo": {
+          "p10": 1,
+          "median": 17,
+          "p90": 35,
+          "p95": 37,
+          "max": 59,
+          "mean": 18.1042
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.0493337291178246,
+            "high": 2.0682156779002865
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.8040201005025126,
+            "high": 1.4437951185974562
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 2067,
+        "opportunities": 34,
+        "actual": 16,
+        "allMoves": 2211,
+        "openingOpportunity": 15,
+        "openingUnknown": 24,
+        "unknown": 94,
+        "openingClears": 10,
+        "immediate": 16,
+        "nonOpeningDeals": 705,
+        "opportunitiesPer100Deals": 4.822695035460993,
+        "opportunitiesPer100": 1.644895984518626,
+        "actualPer100": 0.7740686985970004,
+        "recurrence": {
+          "intervals": 5,
+          "p10": 2,
+          "median": 4,
+          "p90": 4,
+          "p95": 4,
+          "max": 5,
+          "mean": 3.4
+        },
+        "score": {
+          "p10": 28,
+          "median": 701,
+          "p90": 3464,
+          "p95": 4368,
+          "max": 14886,
+          "mean": 1505.4167
+        },
+        "observedMoves": {
+          "p10": 5,
+          "median": 35,
+          "p90": 92,
+          "p95": 101,
+          "max": 254,
+          "mean": 46.0625
+        },
+        "survival": {
+          "median": 35,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 46.0625
+        },
+        "combo": {
+          "p10": 1,
+          "median": 7,
+          "p90": 19,
+          "p95": 22,
+          "max": 38,
+          "mean": 8.8333
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9632068127889855,
+            "high": 1.9965698815309358
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.4612159329140461,
+            "high": 1.155115511551155
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 48,
+        "stops": {
+          "blocked": 48
+        },
+        "moves": 2042,
+        "opportunities": 50,
+        "actual": 32,
+        "allMoves": 2186,
+        "openingOpportunity": 15,
+        "openingUnknown": 24,
+        "unknown": 95,
+        "openingClears": 10,
+        "immediate": 18,
+        "nonOpeningDeals": 698,
+        "opportunitiesPer100Deals": 7.163323782234957,
+        "opportunitiesPer100": 2.4485798237022527,
+        "actualPer100": 1.5670910871694417,
+        "recurrence": {
+          "intervals": 17,
+          "p10": 2,
+          "median": 2,
+          "p90": 7,
+          "p95": 7,
+          "max": 14,
+          "mean": 4.2941
+        },
+        "score": {
+          "p10": 34,
+          "median": 742,
+          "p90": 3014,
+          "p95": 4512,
+          "max": 8298,
+          "mean": 1426.5417
+        },
+        "observedMoves": {
+          "p10": 8,
+          "median": 37,
+          "p90": 92,
+          "p95": 113,
+          "max": 182,
+          "mean": 45.5417
+        },
+        "survival": {
+          "median": 37,
+          "gameOvers": 48,
+          "cap": 300,
+          "survivalAtCap": 0,
+          "restrictedMean": 45.541666666666664
+        },
+        "combo": {
+          "p10": 1,
+          "median": 7,
+          "p90": 16,
+          "p95": 21,
+          "max": 35,
+          "mean": 8.6667
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.554662496174455,
+            "high": 3.2827303640535894
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.0597302504816957,
+            "high": 2.2332506203473947
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "middle": {
+      "random": {
+        "sessions": 32,
+        "stops": {
+          "cap": 7,
+          "blocked": 25
+        },
+        "moves": 4336,
+        "opportunities": 4,
+        "actual": 3,
+        "allMoves": 4432,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 185,
+        "openingClears": 10,
+        "immediate": 2,
+        "nonOpeningDeals": 1454,
+        "opportunitiesPer100Deals": 0.2751031636863824,
+        "opportunitiesPer100": 0.09225092250922509,
+        "actualPer100": 0.06918819188191883,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 613,
+          "median": 2735,
+          "p90": 14155,
+          "p95": 15592,
+          "max": 19162,
+          "mean": 6523.4063
+        },
+        "observedMoves": {
+          "p10": 32,
+          "median": 83,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 138.5
+        },
+        "survival": {
+          "median": 83,
+          "gameOvers": 25,
+          "cap": 300,
+          "survivalAtCap": 0.21875,
+          "restrictedMean": 138.5
+        },
+        "combo": {
+          "p10": 6,
+          "median": 19,
+          "p90": 31,
+          "p95": 34,
+          "max": 35,
+          "mean": 18.3438
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 32,
+        "stops": {
+          "cap": 12,
+          "blocked": 20
+        },
+        "moves": 5971,
+        "opportunities": 108,
+        "actual": 89,
+        "allMoves": 6067,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 526,
+        "openingClears": 10,
+        "immediate": 22,
+        "nonOpeningDeals": 1997,
+        "opportunitiesPer100Deals": 5.408112168252378,
+        "opportunitiesPer100": 1.8087422542287723,
+        "actualPer100": 1.490537598392229,
+        "recurrence": {
+          "intervals": 68,
+          "p10": 2,
+          "median": 4,
+          "p90": 10,
+          "p95": 13,
+          "max": 155,
+          "mean": 8.9559
+        },
+        "score": {
+          "p10": 1452,
+          "median": 18307,
+          "p90": 45163,
+          "p95": 48692,
+          "max": 84531,
+          "mean": 24110.8438
+        },
+        "observedMoves": {
+          "p10": 56,
+          "median": 191,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 189.5938
+        },
+        "survival": {
+          "median": 191,
+          "gameOvers": 20,
+          "cap": 300,
+          "survivalAtCap": 0.375,
+          "restrictedMean": 189.59375
+        },
+        "combo": {
+          "p10": 13,
+          "median": 43,
+          "p90": 76,
+          "p95": 85,
+          "max": 122,
+          "mean": 48.7188
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9899058747160013,
+            "high": 2.63633080534489
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.7972459649409664,
+            "high": 2.1978042999285807
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 32,
+        "stops": {
+          "cap": 3,
+          "blocked": 29
+        },
+        "moves": 3763,
+        "opportunities": 59,
+        "actual": 51,
+        "allMoves": 3859,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 173,
+        "openingClears": 10,
+        "immediate": 20,
+        "nonOpeningDeals": 1264,
+        "opportunitiesPer100Deals": 4.667721518987341,
+        "opportunitiesPer100": 1.5678979537602977,
+        "actualPer100": 1.355301621047037,
+        "recurrence": {
+          "intervals": 31,
+          "p10": 2,
+          "median": 4,
+          "p90": 8,
+          "p95": 9,
+          "max": 13,
+          "mean": 4.7097
+        },
+        "score": {
+          "p10": 1081,
+          "median": 3013,
+          "p90": 19259,
+          "p95": 22963,
+          "max": 35778,
+          "mean": 8176.7188
+        },
+        "observedMoves": {
+          "p10": 41,
+          "median": 86,
+          "p90": 272,
+          "p95": 300,
+          "max": 300,
+          "mean": 120.5938
+        },
+        "survival": {
+          "median": 86,
+          "gameOvers": 29,
+          "cap": 300,
+          "survivalAtCap": 0.09375,
+          "restrictedMean": 120.59375
+        },
+        "combo": {
+          "p10": 9,
+          "median": 16,
+          "p90": 44,
+          "p95": 51,
+          "max": 68,
+          "mean": 23.6563
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9697872530474234,
+            "high": 2.2696467629829917
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.8694762155569402,
+            "high": 1.8743177409938137
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 32,
+        "stops": {
+          "blocked": 27,
+          "cap": 5
+        },
+        "moves": 3630,
+        "opportunities": 69,
+        "actual": 54,
+        "allMoves": 3726,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 195,
+        "openingClears": 10,
+        "immediate": 19,
+        "nonOpeningDeals": 1219,
+        "opportunitiesPer100Deals": 5.660377358490566,
+        "opportunitiesPer100": 1.9008264462809918,
+        "actualPer100": 1.487603305785124,
+        "recurrence": {
+          "intervals": 33,
+          "p10": 2,
+          "median": 4,
+          "p90": 6,
+          "p95": 7,
+          "max": 10,
+          "mean": 4.2121
+        },
+        "score": {
+          "p10": 988,
+          "median": 2582,
+          "p90": 20440,
+          "p95": 22416,
+          "max": 27566,
+          "mean": 7166.6563
+        },
+        "observedMoves": {
+          "p10": 35,
+          "median": 74,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 116.4375
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 27,
+          "cap": 300,
+          "survivalAtCap": 0.15625,
+          "restrictedMean": 116.4375
+        },
+        "combo": {
+          "p10": 8,
+          "median": 16,
+          "p90": 42,
+          "p95": 43,
+          "max": 50,
+          "mean": 21.125
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 1.2459611846428402,
+            "high": 2.5360356466177016
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 1.0552903846326709,
+            "high": 1.9311587209676384
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "strong": {
+      "random": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 4,
+        "actual": 3,
+        "allMoves": 9600,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 214,
+        "openingClears": 10,
+        "immediate": 1,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 0.12626262626262627,
+        "opportunitiesPer100": 0.04208754208754209,
+        "actualPer100": 0.03156565656565657,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 7688,
+          "median": 8905,
+          "p90": 10253,
+          "p95": 10385,
+          "max": 17542,
+          "mean": 9334.9688
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 14,
+          "median": 18,
+          "p90": 23,
+          "p95": 23,
+          "max": 46,
+          "mean": 19.1563
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 75,
+        "actual": 65,
+        "allMoves": 9600,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 483,
+        "openingClears": 10,
+        "immediate": 18,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 2.367424242424242,
+        "opportunitiesPer100": 0.7891414141414141,
+        "actualPer100": 0.6839225589225589,
+        "recurrence": {
+          "intervals": 44,
+          "p10": 2,
+          "median": 3,
+          "p90": 8,
+          "p95": 10,
+          "max": 13,
+          "mean": 4.2955
+        },
+        "score": {
+          "p10": 15066,
+          "median": 23687,
+          "p90": 38361,
+          "p95": 43022,
+          "max": 91542,
+          "mean": 27965.7813
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 27,
+          "median": 43,
+          "p90": 69,
+          "p95": 70,
+          "max": 119,
+          "mean": 47
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.484006734006734,
+            "high": 1.083754208754209
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.44191919191919193,
+            "high": 0.9364478114478114
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 50,
+        "actual": 39,
+        "allMoves": 9600,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 230,
+        "openingClears": 10,
+        "immediate": 18,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 1.5782828282828283,
+        "opportunitiesPer100": 0.5260942760942761,
+        "actualPer100": 0.41035353535353536,
+        "recurrence": {
+          "intervals": 21,
+          "p10": 2,
+          "median": 4,
+          "p90": 6,
+          "p95": 6,
+          "max": 7,
+          "mean": 4.1429
+        },
+        "score": {
+          "p10": 10091,
+          "median": 12093,
+          "p90": 16324,
+          "p95": 17930,
+          "max": 23336,
+          "mean": 13253
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 17,
+          "median": 22,
+          "p90": 34,
+          "p95": 38,
+          "max": 44,
+          "mean": 24.6875
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.31565656565656564,
+            "high": 0.6839225589225589
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.2525252525252525,
+            "high": 0.5260942760942761
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 32,
+        "stops": {
+          "cap": 32
+        },
+        "moves": 9504,
+        "opportunities": 75,
+        "actual": 65,
+        "allMoves": 9600,
+        "openingOpportunity": 10,
+        "openingUnknown": 16,
+        "unknown": 247,
+        "openingClears": 10,
+        "immediate": 20,
+        "nonOpeningDeals": 3168,
+        "opportunitiesPer100Deals": 2.367424242424242,
+        "opportunitiesPer100": 0.7891414141414141,
+        "actualPer100": 0.6839225589225589,
+        "recurrence": {
+          "intervals": 44,
+          "p10": 2,
+          "median": 4,
+          "p90": 7,
+          "p95": 9,
+          "max": 14,
+          "mean": 4.25
+        },
+        "score": {
+          "p10": 10861,
+          "median": 12276,
+          "p90": 16216,
+          "p95": 16891,
+          "max": 24205,
+          "mean": 13232.2813
+        },
+        "observedMoves": {
+          "p10": 300,
+          "median": 300,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 300
+        },
+        "survival": {
+          "median": null,
+          "gameOvers": 0,
+          "cap": 300,
+          "survivalAtCap": 1,
+          "restrictedMean": 300
+        },
+        "combo": {
+          "p10": 17,
+          "median": 23,
+          "p90": 30,
+          "p95": 37,
+          "max": 51,
+          "mean": 24.9063
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.4734848484848485,
+            "high": 1.0521885521885521
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.44191919191919193,
+            "high": 0.904882154882155
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    },
+    "all": {
+      "random": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 89,
+          "cap": 39
+        },
+        "moves": 16045,
+        "opportunities": 13,
+        "actual": 7,
+        "allMoves": 16429,
+        "openingOpportunity": 40,
+        "openingUnknown": 64,
+        "unknown": 515,
+        "openingClears": 35,
+        "immediate": 3,
+        "nonOpeningDeals": 5379,
+        "opportunitiesPer100Deals": 0.2416806097787693,
+        "opportunitiesPer100": 0.08102212527267061,
+        "actualPer100": 0.04362729822374572,
+        "recurrence": {
+          "intervals": 0,
+          "p10": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "score": {
+          "p10": 153,
+          "median": 1375,
+          "p90": 10385,
+          "p95": 13983,
+          "max": 19162,
+          "mean": 4355.0313
+        },
+        "observedMoves": {
+          "p10": 14,
+          "median": 56,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 128.3516
+        },
+        "survival": {
+          "median": 56,
+          "gameOvers": 89,
+          "cap": 300,
+          "survivalAtCap": 0.3046875,
+          "restrictedMean": 128.3515625
+        },
+        "combo": {
+          "p10": 3,
+          "median": 11,
+          "p90": 23,
+          "p95": 30,
+          "max": 46,
+          "mean": 12.7031
+        },
+        "delta95AgainstRandom": null,
+        "delta95AgainstV3": null
+      },
+      "clearPriority": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 84,
+          "cap": 44
+        },
+        "moves": 19850,
+        "opportunities": 261,
+        "actual": 208,
+        "allMoves": 20234,
+        "openingOpportunity": 40,
+        "openingUnknown": 64,
+        "unknown": 1300,
+        "openingClears": 35,
+        "immediate": 67,
+        "nonOpeningDeals": 6646,
+        "opportunitiesPer100Deals": 3.927174240144448,
+        "opportunitiesPer100": 1.314861460957179,
+        "actualPer100": 1.0478589420654911,
+        "recurrence": {
+          "intervals": 139,
+          "p10": 2,
+          "median": 3,
+          "p90": 10,
+          "p95": 13,
+          "max": 155,
+          "mean": 6.4245
+        },
+        "score": {
+          "p10": 117,
+          "median": 9090,
+          "p90": 37293,
+          "p95": 44851,
+          "max": 91542,
+          "mean": 15290.0547
+        },
+        "observedMoves": {
+          "p10": 14,
+          "median": 110,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 158.0781
+        },
+        "survival": {
+          "median": 110,
+          "gameOvers": 84,
+          "cap": 300,
+          "survivalAtCap": 0.34375,
+          "restrictedMean": 158.078125
+        },
+        "combo": {
+          "p10": 2,
+          "median": 31,
+          "p90": 68,
+          "p95": 75,
+          "max": 122,
+          "mean": 33.5703
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.8248424696929252,
+            "high": 1.7378693050555671
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.6888852896196518,
+            "high": 1.39526242997782
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "generous": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 93,
+          "cap": 35
+        },
+        "moves": 16257,
+        "opportunities": 160,
+        "actual": 118,
+        "allMoves": 16641,
+        "openingOpportunity": 40,
+        "openingUnknown": 64,
+        "unknown": 545,
+        "openingClears": 35,
+        "immediate": 62,
+        "nonOpeningDeals": 5450,
+        "opportunitiesPer100Deals": 2.9357798165137616,
+        "opportunitiesPer100": 0.9841914252322077,
+        "actualPer100": 0.7258411761087532,
+        "recurrence": {
+          "intervals": 61,
+          "p10": 2,
+          "median": 4,
+          "p90": 7,
+          "p95": 9,
+          "max": 18,
+          "mean": 4.5574
+        },
+        "score": {
+          "p10": 147,
+          "median": 2540,
+          "p90": 15654,
+          "p95": 18259,
+          "max": 35778,
+          "mean": 6126.5313
+        },
+        "observedMoves": {
+          "p10": 14,
+          "median": 74,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 130.0078
+        },
+        "survival": {
+          "median": 74,
+          "gameOvers": 93,
+          "cap": 300,
+          "survivalAtCap": 0.2734375,
+          "restrictedMean": 130.0078125
+        },
+        "combo": {
+          "p10": 2,
+          "median": 14,
+          "p90": 34,
+          "p95": 39,
+          "max": 68,
+          "mean": 16.7109
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.6319069855742763,
+            "high": 1.1930225311175602
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.5192434481647453,
+            "high": 0.8535219332027223
+          }
+        },
+        "delta95AgainstV3": null
+      },
+      "veryGenerous": {
+        "sessions": 128,
+        "stops": {
+          "blocked": 91,
+          "cap": 37
+        },
+        "moves": 16048,
+        "opportunities": 216,
+        "actual": 168,
+        "allMoves": 16432,
+        "openingOpportunity": 40,
+        "openingUnknown": 64,
+        "unknown": 586,
+        "openingClears": 35,
+        "immediate": 66,
+        "nonOpeningDeals": 5381,
+        "opportunitiesPer100Deals": 4.014123768816205,
+        "opportunitiesPer100": 1.345962113659023,
+        "actualPer100": 1.0468594217347955,
+        "recurrence": {
+          "intervals": 101,
+          "p10": 2,
+          "median": 4,
+          "p90": 7,
+          "p95": 9,
+          "max": 14,
+          "mean": 4.1386
+        },
+        "score": {
+          "p10": 86,
+          "median": 2260,
+          "p90": 15117,
+          "p95": 16891,
+          "max": 27566,
+          "mean": 5837.7578
+        },
+        "observedMoves": {
+          "p10": 13,
+          "median": 68,
+          "p90": 300,
+          "p95": 300,
+          "max": 300,
+          "mean": 128.375
+        },
+        "survival": {
+          "median": 68,
+          "gameOvers": 91,
+          "cap": 300,
+          "survivalAtCap": 0.2890625,
+          "restrictedMean": 128.375
+        },
+        "combo": {
+          "p10": 2,
+          "median": 14,
+          "p90": 30,
+          "p95": 38,
+          "max": 51,
+          "mean": 16.1484
+        },
+        "delta95AgainstRandom": {
+          "nonOpeningOpportunities": {
+            "draws": 2000,
+            "low": 0.9335220729068688,
+            "high": 1.6306056395484099
+          },
+          "nonOpeningClears": {
+            "draws": 2000,
+            "low": 0.8274702350650974,
+            "high": 1.2093591006033508
+          }
+        },
+        "delta95AgainstV3": null
+      }
+    }
+  }
+}

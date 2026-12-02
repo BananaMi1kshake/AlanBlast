@@ -3,11 +3,15 @@ import { EXPANDED_MATERIALS } from "./material-library.js";
 import { ALL_MATERIALS, LEGACY_MATERIALS } from "./material-rotation.js";
 import { WORLDS } from "./themes.js";
 
-export const PROFILE_KEY = "alanblox.profile.v1";
+export const LEGACY_PROFILE_KEY = "alanblox.profile.v1";
+export const PROFILE_KEY = "alanblox.profile.v2";
+const endlessStats = Object.freeze({ started: "Games started", completed: "Games completed", blocks: "Blocks placed",
+  lines: "Lines cleared", allClears: "Full-board clears", combo: "Highest combo",
+  simultaneous: "Largest simultaneous clear", points: "Total score earned", bestRun: "Best newly recorded run" });
+
 export const STAT_NAMES = Object.freeze({
-  classic: { started: "Games started", completed: "Games completed", blocks: "Blocks placed",
-    lines: "Lines cleared", allClears: "Full-board clears", combo: "Highest combo",
-    simultaneous: "Largest simultaneous clear", points: "Total score earned", bestRun: "Best newly recorded run" },
+  classic: endlessStats,
+  random: endlessStats,
   adventure: { attempts: "Total attempts", gems: "Gems collected", lines: "Lines cleared", combo: "Highest combo" },
   daily: { attempts: "Total attempts", wins: "Successful runs", gems: "Gems collected", lines: "Lines cleared",
     combo: "Highest combo", bestRun: "Best score across days" },
@@ -15,12 +19,12 @@ export const STAT_NAMES = Object.freeze({
 export const MATERIAL_ORDER = [...LEGACY_MATERIALS, ...ALL_MATERIALS.filter(id => !LEGACY_MATERIALS.includes(id))];
 
 export const ACHIEVEMENTS = [
-  ["first-line", "First Line", "Clear a line in Classic.", p => p.classic.lines >= 1],
-  ["multi-line", "Double Take", "Clear at least two lines together in Classic.", p => p.classic.simultaneous >= 2],
-  ["all-clear", "Clean Slate", "Clear the entire board in Classic.", p => p.classic.allClears >= 1],
-  ...[10, 25, 50].map(value => ["combo-" + value, "Combo " + value, "Reach a Classic combo of " + value + ".", p => p.classic.combo >= value]),
+  ["first-line", "First Line", "Clear a line in Classic or Random.", p => p.classic.lines >= 1],
+  ["multi-line", "Double Take", "Clear at least two lines together in Classic or Random.", p => p.classic.simultaneous >= 2],
+  ["all-clear", "Clean Slate", "Clear the entire board in Classic or Random.", p => p.classic.allClears >= 1],
+  ...[10, 25, 50].map(value => ["combo-" + value, "Combo " + value, "Reach a combo of " + value + " in Classic or Random.", p => p.classic.combo >= value]),
   ...[10000, 50000, 100000].map(value => ["score-" + value, value.toLocaleString("en-US") + " Points",
-    "Reach " + value.toLocaleString("en-US") + " points in one Classic run.", p => p.classic.bestRun >= value]),
+    "Reach " + value.toLocaleString("en-US") + " points in one Classic or Random run.", p => p.classic.bestRun >= value]),
   ["all-materials", "Material Collector", "Discover the original eight materials.", p => LEGACY_MATERIALS.every(id => p.materials.includes(id))],
   ["first-world", "Ocean Explorer", "Complete the first tour's Ocean levels.", (p, context) => context.firstWorld === true],
   ["campaign", "Grand Tour", "Complete every released Adventure level.", (p, context) => context.campaign === true],
@@ -28,7 +32,7 @@ export const ACHIEVEMENTS = [
 ];
 
 export const freshProfile = () => ({
-  version: 1,
+  version: 2,
   ...Object.fromEntries(Object.entries(STAT_NAMES).map(([mode, fields]) =>
     [mode, Object.fromEntries(Object.keys(fields).map(field => [field, 0]))])),
   materials: ["classic"], achievements: [],
@@ -37,8 +41,10 @@ export const freshProfile = () => ({
 export function loadProfile(storage = globalThis.localStorage) {
   const profile = freshProfile();
   try {
-    const data = JSON.parse(storage.getItem(PROFILE_KEY));
-    if (data?.version !== 1) return profile;
+    const current = storage.getItem(PROFILE_KEY);
+    const saved = JSON.parse(current ?? storage.getItem(LEGACY_PROFILE_KEY));
+    const data = current === null && saved?.version === 1 ? migrateProfile(saved) : saved;
+    if (data?.version !== 2) return profile;
     for (const mode of Object.keys(STAT_NAMES)) {
       for (const key of Object.keys(STAT_NAMES[mode])) {
         const value = data[mode]?.[key];
@@ -51,6 +57,20 @@ export function loadProfile(storage = globalThis.localStorage) {
     profile.achievements = ACHIEVEMENTS.map(([id]) => id).filter(id => achievements.includes(id));
   } catch { /* Local play can continue with a fresh profile. */ }
   return profile;
+}
+
+export function migrateProfile(legacy) {
+  return { ...legacy, version: 2, random: legacy.classic, classic: freshProfile().classic };
+}
+
+function combinedEndless(profile) {
+  const all = {};
+  for (const key of Object.keys(endlessStats)) {
+    const a = profile.classic[key];
+    const b = profile.random[key];
+    all[key] = ["combo", "simultaneous", "bestRun"].includes(key) ? Math.max(a, b) : a + b;
+  }
+  return { ...profile, classic: all };
 }
 
 function saveProfile(profile, storage) {
@@ -73,8 +93,9 @@ function addMaterial(profile, material) {
 }
 
 function expandedDiscoveries(profile, context) {
+  const shared = combinedEndless(profile);
   for (const [id, rule] of Object.entries(EXPANDED_MATERIALS)) {
-    if (rule.earns(profile, context)) addMaterial(profile, id);
+    if (rule.earns(shared, context)) addMaterial(profile, id);
   }
 }
 
@@ -83,7 +104,8 @@ export function completedDailyDates(storage) {
 }
 
 function updateAchievements(profile, context) {
-  const earned = ACHIEVEMENTS.filter(([id, , , earned]) => !profile.achievements.includes(id) && earned(profile, context));
+  const shared = combinedEndless(profile);
+  const earned = ACHIEVEMENTS.filter(([id, , , earned]) => !profile.achievements.includes(id) && earned(shared, context));
   profile.achievements.push(...earned.map(([id]) => id));
   return earned.map(([, title]) => title);
 }
@@ -104,8 +126,9 @@ export function restoreDiscoveries(levels, completed, storage = globalThis.local
 export function recordGameplay(mode, event, context = {}, storage = globalThis.localStorage) {
   const profile = loadProfile(storage);
   const stats = profile[mode];
+  const endless = mode === "classic" || mode === "random";
   if (event.type === "start") {
-    if (mode === "classic") stats.started++;
+    if (endless) stats.started++;
     else stats.attempts++;
   } else if (event.type === "end") {
     stats.completed++;
@@ -114,7 +137,7 @@ export function recordGameplay(mode, event, context = {}, storage = globalThis.l
     const lines = result.rows.length + result.columns.length;
     stats.lines += lines;
     stats.combo = Math.max(stats.combo, result.game.combo);
-    if (mode === "classic") {
+    if (endless) {
       stats.blocks += shape.cells.length;
       stats.points += result.points;
       stats.simultaneous = Math.max(stats.simultaneous, lines);
@@ -122,7 +145,7 @@ export function recordGameplay(mode, event, context = {}, storage = globalThis.l
       if (event.over) stats.completed++;
       if (result.fullBoardClear) {
         stats.allClears++;
-        const discovery = LEGACY_MATERIALS[stats.allClears];
+        const discovery = LEGACY_MATERIALS[profile.classic.allClears + profile.random.allClears];
         if (discovery) addMaterial(profile, discovery);
       }
     } else {

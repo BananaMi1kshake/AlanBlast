@@ -238,3 +238,5 @@
 @media (orientation: landscape) and (max-height: 560px) {
   #material-picker { right: max(12px, calc((100vw - 914px) / 2), env(safe-area-inset-right)); }
 }
+
+.game-mode { color: var(--ink); font-size: .79rem; font-weight: 750; }

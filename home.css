@@ -121,3 +121,19 @@
   .hero-action { min-height: 48px; }
   .home .menu-extras { margin-block-start: 7px; }
 }
+
+/* Three primary modes fit inside the same portrait and short landscape shell. */
+.home .mode-cards { gap: clamp(8px, 1.5dvh, 14px); }
+.hero-action.random {
+  --face-top: #386bb5;
+  --face: #27518d;
+  --rim: #83b8ed;
+  --depth: #183862;
+}
+.hero-action .action-label small { display: block; margin-top: 3px; font: 650 .7rem/1 var(--font-body, system-ui); }
+@media (orientation: landscape) and (max-height: 420px) {
+  .home .mode-cards { gap: 6px; }
+  .hero-action { min-height: 42px; padding-block: 4px; }
+  .hero-action .action-label { font-size: clamp(18px, 5dvh, 22px); }
+  #resume-adventure { min-height: 26px; padding-block: 4px; }
+}

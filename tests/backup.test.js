@@ -8,7 +8,7 @@ import { createGame } from "../js/game.js";
 import { loadProfile, PROFILE_KEY, restoreDiscoveries } from "../js/profile.js";
 import { memoryStorage } from "../js/sandbox.js";
 import { loadSettings, saveSettings } from "../js/settings.js";
-import { CLASSIC_KEY, loadProgress, saveProgress } from "../js/storage.js";
+import { RANDOM_KEY, loadProgress, saveProgress } from "../js/storage.js";
 
 const json = async path => JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));
 const { levels } = await json("adventure/levels.json");
@@ -44,10 +44,10 @@ test("versioned backup transfers all mode state, preferences, unlocks, and tutor
 
 test("older saves export with normalized combo, appearance, and preferences", () => {
   const source = memoryStorage();
-  source.setItem(CLASSIC_KEY, JSON.stringify({ game: { board: Array(64).fill(null), score: 2, hand: [1, 2, 3], bag: [] }, highScore: 20 }));
+  source.setItem(RANDOM_KEY, JSON.stringify({ game: { board: Array(64).fill(null), score: 2, hand: [1, 2, 3], bag: [] }, highScore: 20 }));
   const value = parseBackup(exportFrom(source), levels, daily);
-  assert.equal(value.classic.game.combo, 0);
-  assert.equal(value.classic.game.material, "classic");
+  assert.equal(value.random.game.combo, 0);
+  assert.equal(value.random.game.material, "classic");
   assert.equal(value.settings.materialMode, "automatic");
   assert.equal(value.profile.classic.started, 0);
 });
@@ -59,9 +59,9 @@ test("malformed or unsupported backups leave all existing data intact", () => {
   const invalidChanges = [
     data => { data.version = 99; },
     data => { delete data.data.settings; },
-    data => { data.data.classic.game.board[0] = 10000; },
-    data => { data.data.classic.game.hand[0] = 38; },
-    data => { data.data.classic.game.extra = "unknown"; },
+    data => { data.data.random.game.board[0] = 10000; },
+    data => { data.data.random.game.hand[0] = 38; },
+    data => { data.data.random.game.extra = "unknown"; },
     data => { data.data.adventure.completed = [levels[3].id]; },
     data => { data.data.adventure.current = { levelId: levels[0].id, history: [{ slot: 0, x: 99, y: 0 }] }; },
     data => { data.data.daily.days["2026-11-31"] = { history: [], best: [] }; },

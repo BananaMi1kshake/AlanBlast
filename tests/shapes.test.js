@@ -11,7 +11,7 @@ import { createShapePack, distinctTransforms, geometryFromRows, normalizeCells }
 import { EXPERIMENTAL_PACK } from "../js/shapes/experimental.js";
 import { LEGACY_PACK } from "../js/shapes/packs.js";
 import { createShapeProfile } from "../js/shapes/weights.js";
-import { CLASSIC_KEY, loadProgress } from "../js/storage.js";
+import { RANDOM_KEY, loadProgress } from "../js/storage.js";
 import { canvasFootprint } from "../tools/canvas-renderer.js";
 import { randomFrom } from "../tools/player-strategies.js";
 import { benchmarkShapes } from "../tools/shape-benchmark.js";
@@ -226,7 +226,7 @@ test("existing saves keep all classic IDs and cannot accept lab IDs", () => {
     hand: [37, null, 0], bag: Array.from({ length: 37 }, (_, i) => 37 - i), score: 45,
   };
   const load = saved => {
-    storage.setItem(CLASSIC_KEY, JSON.stringify({ game: saved, highScore: 999 }));
+    storage.setItem(RANDOM_KEY, JSON.stringify({ game: saved, highScore: 999 }));
     return loadProgress(storage);
   };
   assert.deepEqual(load(game), {
