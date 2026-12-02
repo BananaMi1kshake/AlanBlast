@@ -47,7 +47,11 @@ The `alanblox-phase-9-2-1` branch adds a deterministic opportunistic all-clear p
 
 Classic now searches for all-clears first, then immediate and sequential line clears, constructive setup, and a verified fallback. Random retains the former Classic V2 rules and inherits existing Classic saves and records. Both modes keep separate seeds, active sessions, personal bests and statistics. Clear Priority V1 is available in the existing Gameplay Lab. [Generation, migration and measured results](docs/phase-9-2-3/RESULTS.md)
 
-## Phase 9.3 — Mobile responsiveness
+## Phase 9.3.0 — Physical mobile performance diagnosis
+
+Classic and Random can record live timings, and the Performance Lab can reproduce fixed workloads with isolated effects and a hybrid Canvas comparison. Physical iPhone reports will determine the next renderer experiments. [Architecture audit and device instructions](docs/phase-9-3-0/DIAGNOSIS.md)
+
+## Phase 9.3.1 — Mobile responsiveness experiments
 
 ### Implementation
 

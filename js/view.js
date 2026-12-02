@@ -19,7 +19,7 @@ export function makePiece(shape) {
   return piece;
 }
 
-export function createView(motion) {
+export function createView(motion, flags = {}) {
   const board = document.querySelector("#board");
   const tray = document.querySelector("#tray");
   const slots = [...tray.querySelectorAll("button")];
@@ -53,7 +53,7 @@ export function createView(motion) {
     board.append(row);
   }
 
-  const effects = createEffects(document.querySelector("#effects"), cells, motion);
+  const effects = createEffects(document.querySelector("#effects"), cells, motion, flags);
   document.documentElement.style.setProperty("--theme-duration", `${MOTION.theme}ms`);
   const scheduler = { request: callback => requestAnimationFrame(callback), cancel: id => cancelAnimationFrame(id) };
   const animateScore = createCounter(value => { score.textContent = value; }, scheduler);
@@ -69,6 +69,7 @@ export function createView(motion) {
   let focused = 0;
   let paint;
   let boardLayer;
+  let monitor;
   const sceneProperties = ["--scene-glow", "--scene-top", "--scene-bottom", "--world-detail", "--world-size"];
 
   function stopThemeFade() {
@@ -97,7 +98,7 @@ export function createView(motion) {
     themeColor.content = paint["--chrome"];
   }
 
-  function preview(game, shape, x, y) {
+  function applyPreview(game, shape, x, y) {
     if (previewKey?.board === game.board && previewKey.shape === shape && previewKey.x === x && previewKey.y === y) {
       return previewKey.valid;
     }
@@ -120,14 +121,27 @@ export function createView(motion) {
     return valid;
   }
 
-  motion.addEventListener("change", () => {
-    if (!motion.matches || !previous) return;
-    stopThemeFade();
-    animateScore(previous.score, false);
-    animateBest(previousBest, false);
-    for (const slot of slots) slot.firstElementChild?.getAnimations().forEach(animation => animation.cancel());
-    best.parentElement.getAnimations().forEach(animation => animation.cancel());
-  });
+  function preview(game, shape, x, y) {
+    const start = monitor?.start();
+    const valid = applyPreview(game, shape, x, y);
+    monitor?.finish("preview", start);
+    return valid;
+  }
+
+  function performanceChanged() {
+    if (!previous) return;
+    if (flags.transitions || motion.matches) stopThemeFade();
+    if (flags.score || motion.matches) {
+      animateScore(previous.score, false);
+      animateBest(previousBest, false);
+      best.parentElement.getAnimations().forEach(animation => animation.cancel());
+    }
+    if (flags.interface || motion.matches) {
+      for (const slot of slots) slot.firstElementChild?.getAnimations().forEach(animation => animation.cancel());
+    }
+    if (flags.particles || flags.clears || flags.score || flags.interface) effects.reset();
+  }
+  motion.addEventListener("change", () => { if (motion.matches) performanceChanged(); });
 
   function render(game, highScore, gameOver, move, refill, adventure) {
     const { fullBoardClear = false, bonus = 0 } = move?.result ?? {};
@@ -149,56 +163,66 @@ export function createView(motion) {
     });
     slots.forEach((button, index) => {
       const shape = SHAPES[game.hand[index]];
-      button.disabled = !shape || gameOver;
+      const disabled = !shape || gameOver;
+      if (button.disabled !== disabled) button.disabled = disabled;
       if (previous?.hand[index] === game.hand[index]) return;
       button.setAttribute("aria-label", shape ? shape.name : "Used piece");
       button.setAttribute("aria-pressed", "false");
       const piece = shape ? makePiece(shape) : null;
       button.replaceChildren(...(piece ? [piece] : []));
-      if (piece && refill && !motion.matches) piece.animate([
+      if (piece && refill && !motion.matches && !flags.interface) piece.animate([
         { opacity: .45, transform: "translateY(8px) scale(.88)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },
       ], { duration: MOTION.refill, delay: index * MOTION.refillStagger, fill: "backwards", easing: "ease-out" });
     });
-    animateScore(game.score, !!previous && !motion.matches);
-    animateBest(highScore, !!previous && !motion.matches);
+    animateScore(game.score, !!previous && !motion.matches && !flags.score);
+    animateBest(highScore, !!previous && !motion.matches && !flags.score);
     const digits = String(game.score).length;
     if (digits !== String(previous?.score).length || !previous) score.style.setProperty("--score-digits", digits);
-    score.setAttribute("aria-label", String(game.score));
-    best.setAttribute("aria-label", String(highScore));
-    if (previous && highScore > previousBest && !motion.matches) {
+    if (game.score !== previous?.score) score.setAttribute("aria-label", String(game.score));
+    if (!previous || highScore !== previousBest) best.setAttribute("aria-label", String(highScore));
+    if (previous && highScore > previousBest && !motion.matches && !flags.score) {
       const card = best.parentElement;
       card.getAnimations().filter(animation => animation.id === "record").forEach(animation => animation.cancel());
       const pulse = card.animate([{ transform: "scale(1)" }, { transform: "scale(1.045)" }, { transform: "scale(1)" }],
         { duration: MOTION.counter });
       pulse.id = "record";
     }
-    combo.textContent = game.combo;
-    combo.setAttribute("aria-label", `${game.combo}, ${game.comboWindow} placements left in combo window`);
-    comboWindow.forEach((pip, index) => pip.classList.toggle("active", index < game.comboWindow));
+    if (game.combo !== previous?.combo) combo.textContent = game.combo;
+    if (game.combo !== previous?.combo || game.comboWindow !== previous?.comboWindow) {
+      combo.setAttribute("aria-label", `${game.combo}, ${game.comboWindow} placements left in combo window`);
+    }
+    if (game.comboWindow !== previous?.comboWindow) {
+      comboWindow.forEach((pip, index) => pip.classList.toggle("active", index < game.comboWindow));
+    }
     if (game.theme !== previous?.theme || game.material !== previous?.material || game.palette !== previous?.palette) {
-      setTheme(game, !!previous && !motion.matches);
+      setTheme(game, !!previous && !motion.matches && !flags.transitions);
     }
     boardLayer?.update(game);
-    clearNotice.hidden = !fullBoardClear;
+    if (clearNotice.hidden === fullBoardClear) clearNotice.hidden = !fullBoardClear;
     const changed = fullBoardClear && game.material !== previous?.material;
     const name = changed ? ` · ${MATERIALS[game.material].name}` : "";
-    clearNotice.textContent = fullBoardClear ? `Full-board clear! +${bonus} bonus${name}` : "";
-    overlay.hidden = !gameOver || !!adventure;
+    const notice = fullBoardClear ? `Full-board clear! +${bonus} bonus${name}` : "";
+    if (clearNotice.textContent !== notice) clearNotice.textContent = notice;
+    const hideResult = !gameOver || !!adventure;
+    if (overlay.hidden !== hideResult) overlay.hidden = hideResult;
     if (gameOver && !adventure) {
       finalScore.textContent = game.score;
       finalBest.textContent = highScore;
       recordBadge.hidden = game.record !== true;
     }
-    overMessage.textContent = game.exhausted ? "No solvable hand exists." : "No remaining piece fits.";
-    board.inert = gameOver;
+    if (game.exhausted !== previous?.exhausted || !previous) {
+      overMessage.textContent = game.exhausted ? "No solvable hand exists." : "No remaining piece fits.";
+    }
+    if (board.inert !== gameOver) board.inert = gameOver;
     previous = game;
     previousGems = gems;
     previousBest = highScore;
   }
 
   return {
-    board, tray, cells, slots, render, preview, motion,
+    board, tray, cells, slots, render, preview, motion, performanceChanged,
+    monitor(next) { monitor = next; },
     resetFeedback() {
       effects.reset();
       animateScore(0, false);

@@ -33,7 +33,7 @@ const server = createServer(async (request, response) => {
   try {
     let data = await readFile(file);
     if (offerUpdate && path === prefix + "sw.js") {
-      data = data.toString().replace('${prefix}21', '${prefix}22');
+      data = data.toString().replace('${prefix}22', '${prefix}23');
     }
     if (offerUpdate && path === prefix + "js/build-info.js") {
       data = data.toString().replace(/BUILD_COMMIT = "[^"]+"/, `BUILD_COMMIT = "${updateRevision}"`);
@@ -436,7 +436,7 @@ async function verify(socket) {
     );
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: standalone.identifier });
   await until(
-    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-21")))',
+    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-22")))',
   );
   await send("Network.emulateNetworkConditions", {
     offline: true,
@@ -644,6 +644,24 @@ async function verify(socket) {
   const performance = await evaluate(`JSON.parse(document.querySelector("#report").value)`);
   assert.ok(performance.frameMs.n > 0);
   assert.ok(performance.bitmapSurfaceBytes > 0);
+  await evaluate(`document.querySelector("#renderer").value = "dom";
+    document.querySelector("#fixture").value = "cold";`);
+  await click("#load");
+  await click("#script");
+  await until('document.querySelector("#report").value.includes("expectedAccepted")');
+  const cold = await evaluate('JSON.parse(document.querySelector("#report").value)');
+  assert.equal(cold.script.accepted, 3);
+  assert.equal(cold.rules, "clear-priority-v1");
+  assert.equal(cold.timings.worker.n, 1);
+  assert.equal(cold.timings.refill.n, 1);
+  assert.equal(cold.events.find(event => event.type === "worker-reply").details.afterCompletedReply, false);
+  assert.equal(cold.timings.storage, null);
+  await evaluate('document.querySelector("#fixture").value = "warm"');
+  await click("#load");
+  await click("#script");
+  await until('document.querySelector("#report").value.includes("expectedAccepted") && JSON.parse(document.querySelector("#report").value).scenario === "warm"');
+  const warm = await evaluate('JSON.parse(document.querySelector("#report").value)');
+  assert.equal(warm.events.find(event => event.type === "worker-reply").details.afterCompletedReply, true);
   assert.deepEqual(await gameData(save), playerSave);
   await device(1080, 840, false);
   await scene("tools/shape-catalog.html");
@@ -727,7 +745,7 @@ async function verify(socket) {
   const generosityVector = JSON.parse(await readFile(join(project, "tests/fixtures/generosity-replay-v1.json"), "utf8"));
   await device(390, 844, true);
   await scene("index.html");
-  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.6"');
+  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.7"');
   await click("#open-settings");
   await click("#developer-mode summary");
   await send("Network.emulateNetworkConditions", {
@@ -797,7 +815,7 @@ async function verify(socket) {
   await until('window.playtestExport?.moves.length === 3');
   const labExport = await evaluate('window.playtestExport');
   assert.equal(labExport.seed, generosityVector.seed);
-  assert.equal(labExport.build.version, "0.8.0-rc.6");
+  assert.equal(labExport.build.version, "0.8.0-rc.7");
   assert.equal(labExport.deals.length, 2);
   assert.equal(labExport.allClears, 1);
   // The new profile deals and reports its priority through the same offline lab.
@@ -816,7 +834,7 @@ async function verify(socket) {
     offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
   });
   await scene("play.html?mode=random");
-  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.6"');
+  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.7"');
   await click("#open-settings");
   offerUpdate = true;
   await click("#check-update");
@@ -825,7 +843,7 @@ async function verify(socket) {
   await until(`document.querySelector("#app-build")?.title === "${updateRevision}"`);
   assert.deepEqual(await gameData(save), playerSave);
   assert.deepEqual(await gameData("alanblox.profile.v2"), initialProfile);
-  assert.ok(await evaluate('caches.keys().then(keys => keys.some(k => k.endsWith("shell-22")) && !keys.some(k => k.endsWith("shell-21")))'));
+  assert.ok(await evaluate('caches.keys().then(keys => keys.some(k => k.endsWith("shell-23")) && !keys.some(k => k.endsWith("shell-22")))'));
   await scene("index.html");
   await until('document.querySelector("#classic-action")?.textContent === "Play Classic" && document.querySelector("#random-action")?.textContent === "Continue Random"');
   await click("#classic-link");
@@ -840,12 +858,40 @@ async function verify(socket) {
   await click(`[data-index="${y * 8 + x}"]`);
   classic = await gameData("alanblox.classic.v2");
   assert.ok(classic.highScore > 0);
-
+  assert.equal(await evaluate('document.querySelector(".performance-overlay")'), null);
+  await click("#open-settings");
+  await click("#developer-mode summary");
+  await click("#open-performance");
+  await until('document.querySelector("#performance-panel")?.hidden === false');
+  await click('[data-performance-effect="audio"]');
+  await click('[data-performance-effect="particles"]');
+  await click("#performance-record");
+  await click("#resume");
+  await until('document.querySelector(".performance-overlay")?.hidden === false');
+  await until('document.querySelector(".performance-overlay polyline").getAttribute("points").length > 1');
+  const target = searchHand(classic.game.board, classic.game.hand.filter(Number.isInteger)).sequence[0];
+  await click(`#tray button[data-slot="${classic.game.hand.indexOf(target.id)}"]`);
+  await click(`[data-index="${target.y * 8 + target.x}"]`);
+  await click("#open-settings");
+  await click("#performance-record");
+  const live = await evaluate('JSON.parse(document.querySelector("#performance-output").value)');
+  assert.equal(live.mode, "classic");
+  assert.equal(live.rules, "clear-priority-v1");
+  assert.equal(live.effectsDisabled.audio, true);
+  assert.equal(live.effectsDisabled.particles, true);
+  assert.ok(live.timings.frame.n > 0 && live.timings.placement.n > 0 && live.timings.save.n > 0 && live.timings.storage.n > 0);
+  assert.equal(live.peakParticles, 0);
+  assert.match(live.units.pointer, /Hardware/);
+  await click("#resume");
+  await until('!document.querySelector("#settings").open');
+  classic = await gameData("alanblox.classic.v2");
   assert.deepEqual(await gameData(save), playerSave);
   await click("#mode-back");
   await until('document.querySelector("#classic-action")?.textContent === "Continue Classic"');
   await click("#random-link");
   await until('document.querySelector("#game-mode")?.textContent === "Random"');
+  assert.equal(await evaluate('document.querySelector("#open-performance").hidden'), false);
+  assert.equal(await evaluate('document.querySelector(".performance-overlay")'), null);
   assert.deepEqual(await gameData(save), playerSave);
   assert.deepEqual(await gameData("alanblox.classic.v2"), classic);
   const fixtureClassic = JSON.parse(await readFile(join(project, "tests/fixtures/clear-priority-replay.json"), "utf8"));
@@ -858,7 +904,7 @@ async function verify(socket) {
   assert.equal(cpHash, fixtureClassic.sha256);
   assert.deepEqual(errors, []);
   console.log(
-    "Chromium passed the seeded shape catalogue, deterministic Classic and V4 replay, worker parity, V4 continuation, generosity playtest reload/export, DOM/Canvas geometry, mobile fit, and lab isolation, offline Developer Mode, independent Classic and Random records, Clear Priority replay, and safe updates. " +
+    "Chromium passed the seeded shape catalogue, deterministic Classic and V4 replay, worker parity, V4 continuation, generosity playtest reload/export, DOM/Canvas geometry, mobile fit, and lab isolation, offline Developer Mode, independent Classic and Random records, Clear Priority replay, live performance reports, cold/warm lab fixtures, and safe updates. " +
     "Chromium passed touch trajectories and release agreement, portrait/landscape fit in four modes, modal scroll, cancellation, long pieces, reduced motion, mouse, keyboard, simulated standalone, offline, pagination, unsupported vibration, material preview/apply and local lab diagnostics.",
   );
 }

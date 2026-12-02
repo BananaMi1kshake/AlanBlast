@@ -5,6 +5,7 @@ export function createSaveBuffer(source) {
   const pending = new Map();
   let unavailable = !source;
   let conflicted = false;
+  let monitor;
 
   function getItem(key) {
     if (pending.has(key)) return pending.get(key);
@@ -58,6 +59,13 @@ export function createSaveBuffer(source) {
   return {
     getItem, setItem: (key, value) => stage(key, value), removeItem: key => stage(key, null), check, flush,
     invalidate() { conflicted = true; },
+    instrument(next) { monitor = next; },
+    serialize(value) {
+      const start = monitor?.start();
+      const text = JSON.stringify(value);
+      monitor?.finish("save", start);
+      return text;
+    },
   };
 }
 

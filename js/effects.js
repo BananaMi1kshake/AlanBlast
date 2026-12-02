@@ -17,7 +17,7 @@ const pop = [
   { transform: "scale(.97)", opacity: 0 },
 ];
 
-export function createEffects(layer, cells, motion) {
+export function createEffects(layer, cells, motion, flags = {}) {
   const live = new Map();
   const ghosts = new Map();
   const particles = new Set();
@@ -58,6 +58,7 @@ export function createEffects(layer, cells, motion) {
   }
 
   function burst(indices, count, colors, duration, material, confetti = false) {
+    if (flags.particles) return;
     const budget = Math.min(particleLimit, Math.round(count * intensity));
     for (let i = 0; i < budget; i++) {
       if (particles.size >= particleLimit) remove(particles.values().next().value);
@@ -92,7 +93,7 @@ export function createEffects(layer, cells, motion) {
       if (ghosts.has(i)) remove(ghosts.get(i));
       ghosts.delete(i);
       snaps.get(i)?.cancel();
-      if (result.game.board[i] === null) continue;
+      if (result.game.board[i] === null || flags.interface) continue;
       const snap = cells[i].animate([
         { transform: `scale(${profile.impact.join(",")})` },
         { transform: `scale(${profile.rebound.join(",")})`, offset: .56 },
@@ -105,28 +106,30 @@ export function createEffects(layer, cells, motion) {
     const lines = result.rows.length + result.columns.length;
     const duration = lines > 1 ? MOTION.multiClear : MOTION.singleClear;
     if (lines) {
-      const wave = node(result.fullBoardClear ? "fx-wave all" : "fx-wave");
-      wave.dataset.material = material;
-      play(wave, [
-        { opacity: result.fullBoardClear ? .9 : Math.min(.7, .38 + lines * .1), transform: "scale(.8)" },
-        { opacity: 0, transform: "scale(1.06)" },
-      ], { duration: result.fullBoardClear ? MOTION.theme : duration });
-      for (const i of result.cleared) {
-        if (ghosts.has(i)) remove(ghosts.get(i));
-        snaps.get(i)?.cancel();
-        snaps.delete(i);
-        const ghost = node("fx-cleared");
-        ghost.dataset.material = material;
-        ghost.style.gridArea = `${Math.floor(i / SIZE) + 1} / ${i % SIZE + 1}`;
-        ghost.style.setProperty("--block", colorAt(i));
-        ghosts.set(i, ghost);
-        const delay = (i % SIZE + Math.floor(i / SIZE)) * duration * .022;
-        play(ghost, [
-          { transform: "scale(1)", opacity: 1 },
-          { transform: "scale(1.04)", opacity: 1, offset: .24 },
-          { transform: profile.dissolve, opacity: 0 },
-        ], { duration: duration * .68, delay });
-        live.get(ghost).onfinish = () => { ghosts.delete(i); remove(ghost); };
+      if (!flags.clears) {
+        const wave = node(result.fullBoardClear ? "fx-wave all" : "fx-wave");
+        wave.dataset.material = material;
+        play(wave, [
+          { opacity: result.fullBoardClear ? .9 : Math.min(.7, .38 + lines * .1), transform: "scale(.8)" },
+          { opacity: 0, transform: "scale(1.06)" },
+        ], { duration: result.fullBoardClear ? MOTION.theme : duration });
+        for (const i of result.cleared) {
+          if (ghosts.has(i)) remove(ghosts.get(i));
+          snaps.get(i)?.cancel();
+          snaps.delete(i);
+          const ghost = node("fx-cleared");
+          ghost.dataset.material = material;
+          ghost.style.gridArea = `${Math.floor(i / SIZE) + 1} / ${i % SIZE + 1}`;
+          ghost.style.setProperty("--block", colorAt(i));
+          ghosts.set(i, ghost);
+          const delay = (i % SIZE + Math.floor(i / SIZE)) * duration * .022;
+          play(ghost, [
+            { transform: "scale(1)", opacity: 1 },
+            { transform: "scale(1.04)", opacity: 1, offset: .24 },
+            { transform: profile.dissolve, opacity: 0 },
+          ], { duration: duration * .68, delay });
+          live.get(ghost).onfinish = () => { ghosts.delete(i); remove(ghost); };
+        }
       }
       const sources = result.fullBoardClear
         ? Array.from({ length: SIZE ** 2 }, (_, index) => index)
@@ -141,18 +144,20 @@ export function createEffects(layer, cells, motion) {
       burst(parts, Math.min(4, parts.length + 1), [colorAt(parts[0]), paint["--particle"]], MOTION.placement + 110, material);
     }
 
-    // Keep an all-clear total visible if the next piece lands during the celebration.
-    for (const label of layer.querySelectorAll(result.fullBoardClear ? ".fx-score" : ".fx-score:not(.full-total)")) remove(label);
-    const score = node(result.fullBoardClear ? "fx-score full-total" : "fx-score", `+${result.points}`);
-    if (!result.fullBoardClear) position(score, lines ? result.cleared : parts);
-    play(score, [
-      { transform: "translate(-50%, 0) scale(.92)", opacity: 0 },
-      { transform: "translate(-50%, -20px) scale(1)", opacity: 1, offset: .24 },
-      { transform: "translate(-50%, -44px)", opacity: 0 },
-    ], { duration: MOTION.floatingScore });
+    if (!flags.score) {
+      // Keep an all-clear total visible if the next piece lands during the celebration.
+      for (const label of layer.querySelectorAll(result.fullBoardClear ? ".fx-score" : ".fx-score:not(.full-total)")) remove(label);
+      const score = node(result.fullBoardClear ? "fx-score full-total" : "fx-score", `+${result.points}`);
+      if (!result.fullBoardClear) position(score, lines ? result.cleared : parts);
+      play(score, [
+        { transform: "translate(-50%, 0) scale(.92)", opacity: 0 },
+        { transform: "translate(-50%, -20px) scale(1)", opacity: 1, offset: .24 },
+        { transform: "translate(-50%, -44px)", opacity: 0 },
+      ], { duration: MOTION.floatingScore });
+    }
 
     const combo = result.game.combo;
-    if (result.fullBoardClear || (combo > previous.combo && !layer.querySelector(".fx-banner.all-clear"))) {
+    if (!flags.clears && (result.fullBoardClear || (combo > previous.combo && !layer.querySelector(".fx-banner.all-clear")))) {
       for (const label of layer.querySelectorAll(".fx-banner")) remove(label);
       const message = result.fullBoardClear ? "ALL CLEAR"
         : combo >= 10 ? "Incredible" : combo >= 7 ? "Amazing" : combo >= 4 ? "Great" : "Nice";
@@ -175,7 +180,7 @@ export function createEffects(layer, cells, motion) {
   }
 
   function collectGems(indices, target) {
-    if (motion.matches || !indices?.length || !target) return;
+    if (motion.matches || flags.interface || !indices?.length || !target) return;
     const destination = target.getBoundingClientRect();
     const bounds = layer.getBoundingClientRect();
     const grid = readBoardGeometry(cells[0].closest(".board"));

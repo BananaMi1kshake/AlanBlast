@@ -2,7 +2,7 @@ import { appearanceFor } from "./material-rotation.js";
 import { MATERIALS, visualProfile } from "./themes.js";
 import { paintWorld } from "./world-art.js";
 
-export function bindMaterialPicker({ getGame, available, apply, onOpen, cue, motion }) {
+export function bindMaterialPicker({ getGame, available, apply, onOpen, cue, motion, flags = {} }) {
   const dialog = document.querySelector("#material-picker");
   const opener = document.querySelector("#open-material");
   const close = dialog.querySelector("#close-material");
@@ -28,7 +28,7 @@ export function bindMaterialPicker({ getGame, available, apply, onOpen, cue, mot
     index = 0;
     showPreview();
     dialog.showModal();
-    if (!motion.matches) dialog.animate([
+    if (!motion.matches && !flags.transitions && !flags.interface) dialog.animate([
       { opacity: 0, transform: "translateY(-4px) scale(.98)" },
       { opacity: 1, transform: "translateY(0) scale(1)" },
     ], { duration: 110, easing: "ease-out" });

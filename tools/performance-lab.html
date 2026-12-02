@@ -12,7 +12,9 @@
     <header><h1>Performance Lab</h1><p>Drag and place the same pieces in each run. Reports stay on this device.</p></header>
     <form id="controls">
       <label>Renderer <select id="renderer"><option value="dom">DOM</option><option value="bitmap">Canvas board</option></select></label>
-      <label>Fixture <select id="fixture"><option value="cross">Intersecting lines</option><option value="all">Full-board clear</option><option value="textured">Textured drag</option></select></label>
+      <label>Fixture <select id="fixture"></select></label>
+      <label>Generation <select id="rules"><option value="classic">Classic</option><option value="random">Random</option></select></label>
+      <label>Fixed seed <input id="seed" value="000000000000002a" pattern="[a-fA-F0-9]{16}" required maxlength="16" spellcheck="false"></label>
       <label>Material <select id="material"></select></label>
       <label>Touch clearance <input id="lift" type="number" min="0" max="2.5" step=".05" value="1.15"></label>
       <label>Pickup (ms) <input id="pickup" type="number" min="0" max="250" value="44"></label>
@@ -20,13 +22,21 @@
       <label>Preview opacity <input id="opacity" type="number" min=".15" max=".9" step=".01" value=".55"></label>
       <label>Particle intensity <input id="intensity" type="number" min="0" max="2" step=".1" value="1"></label>
       <label class="toggle"><input id="reduced" type="checkbox"> Reduced effects</label>
-      <div class="actions"><button id="load" type="submit" disabled>Load fixture</button><button id="capture" type="button" disabled>Start recording</button></div>
+      <details class="wide"><summary>Isolate effects</summary><div class="performance-flags" id="lab-effects"></div></details>
+      <div class="actions"><button id="load" type="submit" disabled>Load fixture</button><button id="capture" type="button" disabled>Start recording</button><button id="script" type="button" disabled>Run scripted</button></div>
     </form>
     <p id="renderer-status" role="status">Opening sandbox…</p>
+    <p id="fixture-instructions"></p>
     <iframe id="preview" src="../play.html?lab=performance" title="Isolated AlanBlox board"></iframe>
+    <div class="device-fields">
+      <label>Device model <input id="device" maxlength="60" placeholder="iPhone model"></label>
+      <label>iOS version <input id="ios" maxlength="30"></label>
+      <label>Responsiveness (1–5) <input id="rating" type="number" min="1" max="5"></label>
+    </div>
     <label for="report">Diagnostic report</label>
     <textarea id="report" rows="9" readonly spellcheck="false"></textarea>
     <button id="export" type="button">Download report</button>
+    <button id="select" type="button">Select report to copy</button>
   </main>
 </body>
 </html>

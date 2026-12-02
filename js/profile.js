@@ -74,7 +74,7 @@ function combinedEndless(profile) {
 }
 
 function saveProfile(profile, storage) {
-  try { storage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch { /* Storage might be unavailable. */ }
+  try { storage.setItem(PROFILE_KEY, storage.serialize ? storage.serialize(profile) : JSON.stringify(profile)); } catch { /* Storage might be unavailable. */ }
 }
 
 export function adventureProgress(levels, completed) {

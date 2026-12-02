@@ -11,9 +11,9 @@ export function moveFeedback({ lines, combo, fullBoardClear, record, over, gems 
   return { sounds: withGem(sounds, .14), vibration };
 }
 
-export function createFeedback(audio, haptics, settings, currentMaterial = () => undefined) {
+export function createFeedback(audio, haptics, settings, currentMaterial = () => undefined, flags = {}) {
   function configure() {
-    audio.configure(settings);
+    audio.configure(flags.audio ? { ...settings, sound: false } : settings);
     haptics.configure(settings);
   }
 
