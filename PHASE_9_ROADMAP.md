@@ -51,19 +51,9 @@ Classic now searches for all-clears first, then immediate and sequential line cl
 
 Classic and Random can record live timings, and the Performance Lab can reproduce fixed workloads with isolated effects and a hybrid Canvas comparison. Physical iPhone reports will determine the next renderer experiments. [Architecture audit and device instructions](docs/phase-9-3-0/DIAGNOSIS.md)
 
-## Phase 9.3.1 — Mobile responsiveness experiments
+## Phase 9.3.1 — Gameplay surface and touch
 
-### Implementation
-
-Use branch `alanblox-phase-9-3`. Profile the shipped DOM using `js/input.js`, `js/drag-geometry.js`, `js/preview-state.js`, `js/view.js`, `js/effects.js`, `js/save-buffer.js`, `js/hand-request.js`, `sw.js` and `tools/performance-lab.{html,js,css}`. Fix the fixture initialization ordering in the dev lab. Extend instrumentation for input handler duration, next-frame estimate, commit save time, geometry reads, worker startup/steady latency, long tasks where exposed, memory and background/foreground reloads. Compare full and reduced effects on the same fixtures. Separately try a Canvas particle overlay only if physical traces implicate those effects.
-
-### Acceptance
-
-Production keeps the existing DOM unless a measured alternative preserves exact placement, accessibility, material fidelity and offline recovery with a repeatable improvement. Aim for at least 95% of drag frames within 20 ms at 60 Hz on representative devices, with a refresh-adjusted target on faster displays. Document commits and long frames separately and prevent new effects from regressing drag. Compare at least five paired repetitions per variant and device, cold/warm, Safari and Home Screen. Keep input available during every effect and preserve the pinned worker result through interruption. Browser estimates and compositor presentation are separate measures.
-
-### Tests and dependencies
-
-Physical iPhone and Android access, Safari/Web Inspector, current viewport/keyboard/touch tests, and matching full/reduced/effect-board fixtures. Use narrow portrait, notched portrait, landscape and desktop plus the checklist below. Profile DOM before any renderer redesign. This work can run independently from shape expansion with a fixed legacy fixture set.
+Classic, Random and the authored modes use a dedicated Canvas 2D gameplay surface with baked materials, a DOM compatibility option, frame-coalesced input, and a visual nearby placement outline. The current release keeps the same deterministic gameplay rules. Physical iPhone responsiveness remains open. [Implementation and verification](docs/phase-9-3-1/RENDERING.md)
 
 ## Phase 9.4 — Materials and identity
 

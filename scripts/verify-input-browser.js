@@ -33,7 +33,7 @@ const server = createServer(async (request, response) => {
   try {
     let data = await readFile(file);
     if (offerUpdate && path === prefix + "sw.js") {
-      data = data.toString().replace('${prefix}22', '${prefix}23');
+      data = data.toString().replace('${prefix}23', '${prefix}24');
     }
     if (offerUpdate && path === prefix + "js/build-info.js") {
       data = data.toString().replace(/BUILD_COMMIT = "[^"]+"/, `BUILD_COMMIT = "${updateRevision}"`);
@@ -288,6 +288,44 @@ async function verify(socket) {
     assert.ok(overflow.length > 0);
     return;
   }
+  await device(390, 844, true);
+  await scene("play.html?mode=random");
+  await until('document.querySelectorAll(".cell").length === 64');
+  const occupied = { ...fixture, game: { ...fixture.game, board: fixture.game.board.map((id, i) => i === 27 ? 1 : id) } };
+  await loadFixture(occupied);
+  await until('document.querySelector("#board .canvas-board[data-atlas=classic]") && document.querySelector("#tray .canvas-tray")');
+  const helpGrid = await geometryDetail();
+  await touchAt({ x: helpGrid.px, y: helpGrid.py });
+  await midTouch(targets(helpGrid, 3, 3));
+  await until('document.querySelector(".floating canvas") && document.querySelectorAll(".cell")[27].classList.contains("preview-invalid") && document.querySelector(".preview-assist")');
+  assert.equal(await evaluate('Number(document.querySelector(".preview-assist").dataset.index)'), 19);
+  await endTouch();
+  await until('!document.querySelector(".floating")');
+  assert.equal((await gameData(save)).game.score, 0);
+  assert.equal((await gameData(save)).game.hand[0], 0);
+  assert.equal(await evaluate('document.querySelector(".preview-assist")'), null);
+  await touchAt({ x: helpGrid.px, y: helpGrid.py });
+  await midTouch(targets(helpGrid, 3, 3));
+  await until('document.querySelector(".preview-assist")');
+  await midTouch(targets(helpGrid, 3, 2));
+  await until('document.querySelectorAll(".cell")[19].classList.contains("preview-valid") && !document.querySelector(".preview-assist")');
+  await endTouch();
+  await until(score(1));
+  await click("#open-settings");
+  await click("#placement-assistance");
+  await click("#resume");
+  await until('!document.querySelector("#settings").open');
+  await click('#tray button[data-slot="1"]');
+  await evaluate('document.querySelectorAll(".cell")[27].dispatchEvent(new PointerEvent("pointerover",{bubbles:true}))');
+  assert.equal(await evaluate('document.querySelector(".preview-assist")'), null);
+  assert.ok(await evaluate('Boolean(document.querySelector(".preview-invalid"))'));
+  await evaluate(`window.oldSurfaces = [...document.querySelectorAll("#board canvas, #tray canvas")];
+    document.querySelector("#board canvas").dispatchEvent(new Event("contextlost"));`);
+  await until('!document.querySelector("#board canvas") && !document.querySelector("#tray canvas")');
+  assert.ok(await evaluate('oldSurfaces.every(surface => surface.width === 1 && !surface.isConnected)'));
+  assert.equal((await gameData(save)).game.score, 1);
+  await evaluate('localStorage.removeItem("alanblox.graphics.v1")');
+
   await device(320, 568, true);
   await scene("play.html?mode=random");
   await reset();
@@ -436,7 +474,7 @@ async function verify(socket) {
     );
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: standalone.identifier });
   await until(
-    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-22")))',
+    'navigator.serviceWorker.controller && caches.keys().then(keys=>keys.some(k=>k.endsWith("shell-23")))',
   );
   await send("Network.emulateNetworkConditions", {
     offline: true,
@@ -745,7 +783,7 @@ async function verify(socket) {
   const generosityVector = JSON.parse(await readFile(join(project, "tests/fixtures/generosity-replay-v1.json"), "utf8"));
   await device(390, 844, true);
   await scene("index.html");
-  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.7"');
+  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.8"');
   await click("#open-settings");
   await click("#developer-mode summary");
   await send("Network.emulateNetworkConditions", {
@@ -815,7 +853,7 @@ async function verify(socket) {
   await until('window.playtestExport?.moves.length === 3');
   const labExport = await evaluate('window.playtestExport');
   assert.equal(labExport.seed, generosityVector.seed);
-  assert.equal(labExport.build.version, "0.8.0-rc.7");
+  assert.equal(labExport.build.version, "0.8.0-rc.8");
   assert.equal(labExport.deals.length, 2);
   assert.equal(labExport.allClears, 1);
   // The new profile deals and reports its priority through the same offline lab.
@@ -834,7 +872,7 @@ async function verify(socket) {
     offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
   });
   await scene("play.html?mode=random");
-  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.7"');
+  await until('document.querySelector("#app-version")?.textContent === "0.8.0-rc.8"');
   await click("#open-settings");
   offerUpdate = true;
   await click("#check-update");
@@ -843,7 +881,7 @@ async function verify(socket) {
   await until(`document.querySelector("#app-build")?.title === "${updateRevision}"`);
   assert.deepEqual(await gameData(save), playerSave);
   assert.deepEqual(await gameData("alanblox.profile.v2"), initialProfile);
-  assert.ok(await evaluate('caches.keys().then(keys => keys.some(k => k.endsWith("shell-23")) && !keys.some(k => k.endsWith("shell-22")))'));
+  assert.ok(await evaluate('caches.keys().then(keys => keys.some(k => k.endsWith("shell-24")) && !keys.some(k => k.endsWith("shell-23")))'));
   await scene("index.html");
   await until('document.querySelector("#classic-action")?.textContent === "Play Classic" && document.querySelector("#random-action")?.textContent === "Continue Random"');
   await click("#classic-link");
@@ -904,7 +942,7 @@ async function verify(socket) {
   assert.equal(cpHash, fixtureClassic.sha256);
   assert.deepEqual(errors, []);
   console.log(
-    "Chromium passed the seeded shape catalogue, deterministic Classic and V4 replay, worker parity, V4 continuation, generosity playtest reload/export, DOM/Canvas geometry, mobile fit, and lab isolation, offline Developer Mode, independent Classic and Random records, Clear Priority replay, live performance reports, cold/warm lab fixtures, and safe updates. " +
+    "Chromium passed the seeded shape catalogue, deterministic Classic and V4 replay, worker parity, V4 continuation, generosity playtest reload/export, DOM/Canvas geometry, assistance, invalid drop, context-loss fallback, mobile fit, and lab isolation, offline Developer Mode, independent Classic and Random records, Clear Priority replay, live performance reports, cold/warm lab fixtures, and safe updates. " +
     "Chromium passed touch trajectories and release agreement, portrait/landscape fit in four modes, modal scroll, cancellation, long pieces, reduced motion, mouse, keyboard, simulated standalone, offline, pagination, unsupported vibration, material preview/apply and local lab diagnostics.",
   );
 }

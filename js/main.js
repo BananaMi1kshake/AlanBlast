@@ -1,3 +1,4 @@
+import { bindGraphics, loadGraphics } from "./graphics.js";
 import { ENDLESS_MODES } from "./rules/endless.js";
 import { browserStorage, createSaveBuffer } from "./save-buffer.js";
 import { takePlayAccess } from "./play-access.js";
@@ -43,6 +44,8 @@ addEventListener("pagehide", closeHandWorker);
 function mount(session, levels, mode = levels ? "adventure" : "classic", newAttempt = session.newlyStarted) {
   const settings = loadSettings(sandbox ? storage : browserStorage());
   const flags = {};
+  const graphics = loadGraphics(sandbox ? storage : browserStorage());
+  if (sandbox) graphics.graphics = "dom";
   const audio = createAudio();
   const haptics = createHaptics();
   const feedback = createFeedback(audio, haptics, settings, () => session.game.material, flags);
@@ -53,7 +56,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     $("game-mode").textContent = ENDLESS_MODES[mode].title;
     $("game-mode").hidden = false;
   }
-  const view = createView(preference.motion, flags);
+  const view = createView(preference.motion, flags, graphics);
   const pending = $("hand-pending");
   const retryHand = $("retry-hand");
   const playAgain = $("play-again");
@@ -106,7 +109,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   }
 
   function context() {
-    return { mode, rules: session.game.deal?.rules ?? ENDLESS_MODES[mode].rules, renderer: "DOM",
+    return { mode, rules: session.game.deal?.rules ?? ENDLESS_MODES[mode].rules, renderer: view.renderer(), renderScale: Number(document.documentElement.dataset.renderScale) || null,
       material: session.game.material, theme: session.game.theme, particles: view.particleCount(),
       preferences: { sound: settings.sound, reducedMotion: preference.motion.matches } };
   }
@@ -183,6 +186,8 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     return accepted;
   }, feedback.cue, { inspect: toolAccess && !adventure ? frame => inputTrace?.(frame) : undefined,
     monitor: () => monitor, flags });
+
+  view.onRendererChange(input.reset);
 
   function update(refill = false, event) {
     const over = session.over;
@@ -302,6 +307,10 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     },
     onInteraction: () => feedback.cue("ui"), vibrationSupported: haptics.supported, flags,
   });
+  if (!sandbox) bindGraphics(graphics, () => {
+    input.reset();
+    view.configureRenderer(graphics.graphics);
+  });
   if (Object.hasOwn(ENDLESS_MODES, mode)) bindMaterialPicker({
     getGame: () => session.game,
     available: () => loadProfile(storage).materials,
@@ -381,7 +390,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
       },
       tuneEffects: view.effects,
       ...(performanceLab && {
-        useBoardLayer: view.useBoardLayer, setMonitor, effects, context,
+        useBoardLayer: view.useBoardLayer, setRenderer: view.configureRenderer, surfaceBytes: view.surfaceBytes, setMonitor, effects, context,
         closeWorker() {
           resetFeedback();
           closeHandWorker();

@@ -17,7 +17,7 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
   const point = event => ({ x: event.clientX, y: event.clientY });
   const transform = ({ left, top, scaleX = 1, scaleY = scaleX }) =>
     `translate3d(${left}px, ${top}px, 0) scale(${scaleX}, ${scaleY})`;
-  board.style.setProperty("--preview-opacity", tuning.previewOpacity);
+  view.opacity(tuning.previewOpacity);
 
   function report() {
     if (!inspect) return;
@@ -41,11 +41,13 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     returning.button.classList.remove("returning");
     returning.ghost.remove();
     returning = null;
+    view.dropPiece();
   }
 
   function select(slot) {
     selected = slot;
     view.select(slot);
+    if (slot !== null) view.prepareAssistance(getGame(), slot);
     view.preview(getGame());
   }
 
@@ -62,29 +64,41 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     }
   }
 
-  function draw(progress) {
+  function draw(progress, logicalOnly = false) {
     const { pointer, offsets, grid, target, shape, ghost } = drag;
-    const frame = dragFrame(pointer, offsets, progress);
     const next = dragTarget(grid, pointer, offsets, target, tuning.hysteresis);
     const game = getGame();
-    if (!target || next.x !== target.x || next.y !== target.y || drag.previewBoard !== game.board) {
+    const boardRight = grid.left + SIZE * grid.stepX - grid.gapX;
+    const approached = !drag.touch || (drag.rect.left >= boardRight ? pointer.x < drag.rect.left
+      : drag.rect.right <= grid.left ? pointer.x > drag.rect.right : pointer.y < drag.rect.top);
+    if (!target || next.x !== target.x || next.y !== target.y || drag.previewBoard !== game.board ||
+        approached !== drag.approached) {
       drag.target = next;
       drag.previewBoard = game.board;
-      drag.valid = view.preview(game, shape, next.x, next.y);
+      drag.approached = approached;
+      drag.valid = view.preview(game, shape, next.x, next.y, approached);
       ghost.classList.toggle("invalid", !drag.valid);
     }
+    if (logicalOnly) return;
+    const frame = dragFrame(pointer, offsets, progress);
     const visual = tuning.snapVisual ? { ...frame, ...visualOrigin(frame, grid, shape, next, true) } : frame;
-    ghost.style.transform = transform(visual);
+    if (!drag.visual || visual.left !== drag.visual.left || visual.top !== drag.visual.top ||
+        visual.scaleX !== drag.visual.scaleX || visual.scaleY !== drag.visual.scaleY) ghost.style.transform = transform(visual);
     drag.visual = visual;
     drag.progress = progress;
     report();
   }
 
-  function pickupFrame(now) {
+  function moveFrame(now) {
+    if (!drag) return;
     drag.frame = undefined;
+    const trace = monitor();
+    const start = trace?.start();
+    if (!drag.ghost) begin();
     const duration = view.motion.matches || flags.pickup ? 0 : tuning.pickupMs;
     draw(duration ? Math.max(0, Math.min(1, (now - drag.started) / duration)) : 1);
-    if (drag.progress < 1) drag.frame = requestAnimationFrame(pickupFrame);
+    if (drag.progress < 1) drag.frame = requestAnimationFrame(moveFrame);
+    trace?.finish("drag", start);
   }
 
   function begin() {
@@ -92,11 +106,14 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     const ghost = document.createElement("span");
     ghost.className = "floating";
     ghost.setAttribute("aria-hidden", "true");
-    const piece = makePiece(shape);
-    piece.style.setProperty("--unit-x", `${grid.unitX}px`);
-    piece.style.setProperty("--unit-y", `${grid.unitY}px`);
-    piece.style.setProperty("--gap-x", `${grid.gapX}px`);
-    piece.style.setProperty("--gap-y", `${grid.gapY}px`);
+    let piece = view.dragPiece(shape, grid, drag.slot);
+    if (!piece) {
+      piece = makePiece(shape);
+      piece.style.setProperty("--unit-x", `${grid.unitX}px`);
+      piece.style.setProperty("--unit-y", `${grid.unitY}px`);
+      piece.style.setProperty("--gap-x", `${grid.gapX}px`);
+      piece.style.setProperty("--gap-y", `${grid.gapY}px`);
+    }
     ghost.append(piece);
     document.body.append(ghost);
     drag.ghost = ghost;
@@ -127,6 +144,7 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
       animation.onfinish = finishReturn;
     } else {
       ghost?.remove();
+      view.dropPiece();
     }
     view.preview(getGame());
     report();
@@ -162,28 +180,22 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     const safe = parseFloat(getComputedStyle(tray.closest(".game-shell")).paddingBottom) || 0;
     const clearance = touch ? touchClearance(grid, bottom - safe, tuning.touchLift) : 0;
     drag = {
-      slot, button, shape, pointerId: event.pointerId, start, pointer: start, touch, rect, grid, clearance,
+      slot, button, shape, pointerId: event.pointerId, start, pointer: { ...start }, touch, rect, grid, clearance,
       scale: viewport?.scale ?? 1, offsets: grabOffset(rect, size, start, touch, clearance, tuning.grabAnchor),
     };
     button.classList.add("pressed");
+    view.pressPiece(slot);
     try { button.setPointerCapture(event.pointerId); } catch { /* Document listeners also track uncaptured pointers. */ }
     report();
   });
 
   document.addEventListener("pointermove", event => {
     if (!drag || event.pointerId !== drag.pointerId) return;
-    const trace = monitor();
-    const start = trace?.start();
-    drag.pointer = point(event);
-    if (drag.ghost || pastThreshold()) {
-      if (!drag.ghost) begin();
-      trace?.pointer(event.timeStamp);
-      draw(drag.progress);
-      if (drag.progress < 1 && drag.frame === undefined) drag.frame = requestAnimationFrame(pickupFrame);
-    } else {
-      report();
-    }
-    trace?.finish("drag", start);
+    drag.pointer.x = event.clientX;
+    drag.pointer.y = event.clientY;
+    if (!drag.ghost && !pastThreshold()) { report(); return; }
+    monitor()?.pointer(event.timeStamp);
+    if (drag.frame === undefined) drag.frame = requestAnimationFrame(moveFrame);
   });
 
   document.addEventListener("pointerup", event => {
@@ -204,7 +216,7 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     } else {
       // Sample the release position without advancing the visual enlargement.
       // The logical target never depends on the enlargement timer.
-      draw(drag.progress);
+      draw(drag.progress, true);
     }
 
     const { target, valid, slot, button } = drag;
@@ -328,7 +340,7 @@ export function bindInput(view, getGame, place, playSound, { inspect, monitor = 
     configure(values) {
       reset();
       tuning = inputTuning(values);
-      board.style.setProperty("--preview-opacity", tuning.previewOpacity);
+      view.opacity(tuning.previewOpacity);
       return tuning;
     },
   };

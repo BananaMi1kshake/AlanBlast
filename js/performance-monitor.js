@@ -1,6 +1,6 @@
 const limit = 720;
 const displayPeriod = 500;
-const metrics = ["frame", "pointer", "release", "drag", "preview", "placement", "render", "save", "storage", "worker", "refill"];
+const metrics = ["frame", "pointer", "release", "drag", "preview", "placement", "render", "save", "storage", "worker", "refill", "canvasPaint", "canvasPreview"];
 const thresholds = [16.7, 20, 33.3, 50];
 
 function ring(capacity) {

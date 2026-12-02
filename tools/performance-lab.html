@@ -11,13 +11,15 @@
   <main>
     <header><h1>Performance Lab</h1><p>Drag and place the same pieces in each run. Reports stay on this device.</p></header>
     <form id="controls">
-      <label>Renderer <select id="renderer"><option value="dom">DOM</option><option value="bitmap">Canvas board</option></select></label>
+      <label>Renderer <select id="renderer"><option value="dom">DOM</option><option value="canvas">Dedicated Canvas 2D</option><option value="bitmap">Hybrid Canvas board</option></select></label>
+      <label>Canvas resolution <select id="resolution"><option value="light">1×</option>
+        <option value="standard" selected>1.5×</option><option value="high">2×</option><option value="native">Native (up to 4×)</option></select></label>
       <label>Fixture <select id="fixture"></select></label>
       <label>Generation <select id="rules"><option value="classic">Classic</option><option value="random">Random</option></select></label>
       <label>Fixed seed <input id="seed" value="000000000000002a" pattern="[a-fA-F0-9]{16}" required maxlength="16" spellcheck="false"></label>
       <label>Material <select id="material"></select></label>
       <label>Touch clearance <input id="lift" type="number" min="0" max="2.5" step=".05" value="1.15"></label>
-      <label>Pickup (ms) <input id="pickup" type="number" min="0" max="250" value="44"></label>
+      <label>Pickup (ms) <input id="pickup" type="number" min="0" max="250" value="0"></label>
       <label>Grab anchor <select id="anchor"><option value="grab">Touched spot</option><option value="center">Center</option></select></label>
       <label>Preview opacity <input id="opacity" type="number" min=".15" max=".9" step=".01" value=".55"></label>
       <label>Particle intensity <input id="intensity" type="number" min="0" max="2" step=".1" value="1"></label>

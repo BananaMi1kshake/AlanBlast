@@ -1,0 +1,31 @@
+.canvas-board, .canvas-tray {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.canvas-held { display: block; pointer-events: none; }
+:root[data-renderer="canvas"] :is(#board, #tray) { position: relative; }
+:root[data-renderer="canvas"] #board .cell {
+  background: none;
+  box-shadow: none;
+}
+:root[data-renderer="canvas"] #board .cell::before,
+:root[data-renderer="canvas"] #board .cell::after { content: none; }
+:root[data-renderer="canvas"] #board .cell:not(:focus-visible) { outline: none; }
+:root[data-renderer="canvas"] #board .cell:focus-visible { z-index: 1; }
+:root[data-renderer="canvas"] #tray .piece { visibility: hidden; }
+:root[data-renderer="canvas"] #effects, :root[data-renderer="canvas"] #scene-fade { display: none !important; }
+:root:not([data-renderer="canvas"]) .cell.preview-assist {
+  outline: 2px solid #fff1b8;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 4px #212a41;
+}
+
+#graphics-quality {
+  max-width: min(135px, 38vw);
+  padding: 4px;
+  font: inherit;
+  font-size: .82rem;
+}

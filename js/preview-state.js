@@ -1,6 +1,6 @@
 import { canPlace, SIZE } from "./game.js";
 
-export const PREVIEW = Object.freeze({ valid: 1, invalid: 2, line: 4 });
+export const PREVIEW = Object.freeze({ valid: 1, invalid: 2, line: 4, assist: 8 });
 
 export function createPreviewState() {
   const rows = new Uint8Array(SIZE);
