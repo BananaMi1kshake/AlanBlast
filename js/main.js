@@ -42,9 +42,10 @@ addEventListener("pagehide", closeHandWorker);
 
 function mount(session, levels, mode = levels ? "adventure" : "classic", newAttempt = session.newlyStarted) {
   const settings = loadSettings(sandbox ? storage : browserStorage());
+  const flags = {};
   const audio = createAudio();
   const haptics = createHaptics();
-  const feedback = createFeedback(audio, haptics, settings, () => session.game.material);
+  const feedback = createFeedback(audio, haptics, settings, () => session.game.material, flags);
   bindFeedbackLifecycle(audio, haptics);
   const preference = createMotionPreference(settings);
   document.documentElement.dataset.mode = mode;
@@ -52,7 +53,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     $("game-mode").textContent = ENDLESS_MODES[mode].title;
     $("game-mode").hidden = false;
   }
-  const view = createView(preference.motion);
+  const view = createView(preference.motion, flags);
   const pending = $("hand-pending");
   const retryHand = $("retry-hand");
   const playAgain = $("play-again");
@@ -67,6 +68,9 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   let notificationTimer;
   let inputTrace;
   let diagnostics;
+  let monitor;
+  let refillStarted;
+  let workerWarm = false;
   let manualLabDeals = false;
   let playtestObserver;
 
@@ -85,8 +89,42 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     if (state === "conflict") input.reset();
   }
 
+  function setMonitor(next) {
+    monitor = next;
+    refillStarted = undefined;
+    buffer?.instrument(next);
+    view.monitor(next);
+    next?.particles(view.particleCount());
+  }
+
+  function effects(disabled) {
+    Object.assign(flags, disabled);
+    document.documentElement.dataset.perf = Object.keys(flags).filter(key => flags[key]).join(" ");
+    view.performanceChanged();
+    feedback.configure();
+    monitor?.event("effects", { ...flags });
+  }
+
+  function context() {
+    return { mode, rules: session.game.deal?.rules ?? ENDLESS_MODES[mode].rules, renderer: "DOM",
+      material: session.game.material, theme: session.game.theme, particles: view.particleCount(),
+      preferences: { sound: settings.sound, reducedMotion: preference.motion.matches } };
+  }
+
+  function flushSave() {
+    if (!buffer) return;
+    const start = monitor?.start();
+    const result = buffer.flush();
+    monitor?.finish("storage", start);
+    reportSave(result);
+  }
+
   function mayWrite() {
-    if (!buffer || buffer.check()) return true;
+    if (!buffer) return true;
+    const start = monitor?.start();
+    const writable = buffer.check();
+    monitor?.finish("storage", start);
+    if (writable) return true;
     reportSave("conflict");
     return false;
   }
@@ -104,19 +142,21 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     notificationTimer = setTimeout(() => { toast.hidden = true; }, 3800);
   }
 
-  const input = bindInput(view, () => session.game, (slot, x, y) => {
+  function commitMove(slot, x, y) {
     if (!mayWrite()) return false;
     const material = session.game.material;
     const theme = session.game.theme;
     const shape = SHAPES[session.game.hand[slot]];
     const result = session.play(slot, x, y);
     if (!result) return false;
+    if (result.refill) refillStarted = monitor?.start();
     input.reset();
     lastMove = { result, slot, x, y };
     const over = update(result.refill, { type: "move", result, shape, over: session.over });
     const { game, fullBoardClear } = result;
     const lines = result.rows.length + result.columns.length;
     const gems = result.gemsCollected?.length ?? 0;
+    if (lines) monitor?.event(fullBoardClear ? "all-clear" : "line-clear", { lines, material: game.material, theme: game.theme });
     feedback.move({ lines, combo: game.combo, fullBoardClear, record: result.firstRecord,
       over, material, gems, won: result.won });
     const summary = lines ? `Cleared ${lines} ${lines === 1 ? "line" : "lines"}. ` : "";
@@ -133,19 +173,33 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     playtestObserver?.({ type: "move", slot, x, y, lines, fullBoardClear, over });
     if (session.waiting) deal();
     return true;
-  }, feedback.cue, { inspect: toolAccess && !adventure ? frame => inputTrace?.(frame) : undefined });
+  }
+
+  const input = bindInput(view, () => session.game, (slot, x, y) => {
+    const start = monitor?.start();
+    const accepted = commitMove(slot, x, y);
+    monitor?.finish("placement", start);
+    if (!accepted) monitor?.event("invalid-placement");
+    return accepted;
+  }, feedback.cue, { inspect: toolAccess && !adventure ? frame => inputTrace?.(frame) : undefined,
+    monitor: () => monitor, flags });
 
   function update(refill = false, event) {
     const over = session.over;
     session.persist();
     if (event) record(event);
-    if (buffer) reportSave(buffer.flush());
+    flushSave();
     adventure?.render();
     const renderStarted = diagnostics && performance.now();
+    const viewStarted = monitor?.start();
     view.render(session.game, session.best, over, lastMove, refill, adventure && {
       gems: session.run.gems, gemTarget: adventure.gemTarget(),
     });
     if (diagnostics) sample(diagnostics.render, renderStarted);
+    if (monitor) {
+      monitor.finish("render", viewStarted);
+      monitor.particles(view.particleCount());
+    }
     return over;
   }
 
@@ -165,15 +219,24 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     }
     const job = session.prepareDeal();
     if (!job) return;
+    refillStarted ??= monitor?.start();
     session.persist();
-    if (buffer) reportSave(buffer.flush());
+    flushSave();
     pending.textContent = "Finding a playable hand…";
     pending.hidden = false;
     retryHand.hidden = true;
     view.tray.setAttribute("aria-busy", "true");
     const measuredRun = diagnostics;
     const dealStarted = measuredRun && performance.now();
+    const workerMonitor = monitor;
+    const workerStarted = workerMonitor?.start();
+    const knownWarm = workerWarm;
     cancelDeal = requestHand(job, result => {
+      const roundTripMs = workerMonitor?.finish("worker", workerStarted);
+      workerWarm = Boolean(result.identity);
+      workerMonitor?.event("worker-reply", { afterCompletedReply: knownWarm, index: job.index,
+        status: result.kind ?? result.status, roundTripMs });
+
       if (measuredRun && measuredRun === diagnostics) sample(measuredRun.deal, dealStarted);
       cancelDeal = undefined;
       view.tray.removeAttribute("aria-busy");
@@ -183,6 +246,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
           : result.status === "timeout" ? "The hand search timed out." : "The hand search could not run.";
         view.announce(pending.textContent);
         retryHand.hidden = false;
+        refillStarted = undefined;
         return;
       }
       if (!session.applyDeal(result)) return;
@@ -195,12 +259,19 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
         return;
       }
       update(true);
+      monitor?.finish("refill", refillStarted);
+      refillStarted = undefined;
       if (focusTray || view.board.contains(document.activeElement)) view.slots[0].focus({ preventScroll: true });
     }, timeout);
   }
 
   function resetFeedback() {
-    cancelDeal?.();
+    if (cancelDeal) {
+      cancelDeal();
+      cancelDeal = undefined;
+      workerWarm = false;
+    }
+    refillStarted = undefined;
     input.reset();
     view.resetFeedback();
     lastMove = undefined;
@@ -229,14 +300,14 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
       feedback.configure();
       if (event.isTrusted) audio.activate();
     },
-    onInteraction: () => feedback.cue("ui"), vibrationSupported: haptics.supported,
+    onInteraction: () => feedback.cue("ui"), vibrationSupported: haptics.supported, flags,
   });
   if (Object.hasOwn(ENDLESS_MODES, mode)) bindMaterialPicker({
     getGame: () => session.game,
     available: () => loadProfile(storage).materials,
     onOpen: input.reset,
     cue: feedback.cue,
-    motion: preference.motion,
+    motion: preference.motion, flags,
     apply(material) {
       if (!mayWrite() || !session.equipMaterial(material)) return;
       lastMove = undefined;
@@ -251,6 +322,25 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   });
   update(false, newAttempt ? { type: "start" } : null);
   if (session.waiting) deal();
+
+  if (!sandbox && Object.hasOwn(ENDLESS_MODES, mode)) {
+    const trigger = $("open-performance");
+    trigger.hidden = false;
+    trigger.addEventListener("click", async () => {
+      const panel = $("performance-panel");
+      trigger.disabled = true;
+      try {
+        const { bindPerformancePanel } = await import("./performance-ui.js");
+        bindPerformancePanel(panel, { monitor: setMonitor, effects, context });
+        panel.hidden = false;
+        trigger.hidden = true;
+        panel.querySelector("input").focus({ preventScroll: true });
+      } catch {
+        trigger.disabled = false;
+        trigger.textContent = "Reload performance diagnostics";
+      }
+    });
+  }
 
   if (generationLab) {
     window.alanbloxPlaytest = {
@@ -290,7 +380,14 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
         return input.configure(values);
       },
       tuneEffects: view.effects,
-      ...(performanceLab && { useBoardLayer: view.useBoardLayer }),
+      ...(performanceLab && {
+        useBoardLayer: view.useBoardLayer, setMonitor, effects, context,
+        closeWorker() {
+          resetFeedback();
+          closeHandWorker();
+          workerWarm = false;
+        },
+      }),
       monitor(enabled) {
         diagnostics = enabled ? { render: [], deal: [] } : undefined;
       },

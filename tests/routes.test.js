@@ -8,7 +8,7 @@ test("the offline app shell caches and routes game and progress pages under the 
   const scope = "https://example.test/AlanBlast/";
   const handlers = new Map();
   const files = new Set();
-  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-20`]);
+  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-21`]);
   let claimed = false;
   let skipped = 0;
   const cache = {
@@ -39,7 +39,7 @@ test("the offline app shell caches and routes game and progress pages under the 
   message({ ...event, source: { url: scope + "index.html" } });
   await activationRequest;
   assert.equal(skipped, 1);
-  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-21`]);
+  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-22`]);
 
   async function fetchFromWorker(path, mode = "navigate") {
     let response;
@@ -74,5 +74,9 @@ test("the offline app shell caches and routes game and progress pages under the 
   for (const file of ["js/build-info.js", "js/dealers/v4.js", "js/dealers/generous.js", "tools/generation-playtest.js"]) {
     assert.equal(await fetchFromWorker("./" + file, "cors"), scope + file);
   }
-  assert.ok(!files.has(scope + "tools/performance-lab.html"));
+  assert.equal(await fetchFromWorker("./tools/performance-lab.html"), scope + "tools/performance-lab.html");
+  for (const file of ["tools/performance-lab.js", "tools/performance-fixtures.js", "tools/board-bitmap.js",
+    "performance.css", "js/performance-ui.js", "js/performance-monitor.js", "js/performance-report.js", "js/performance-effects.js"]) {
+    assert.equal(await fetchFromWorker("./" + file, "cors"), scope + file);
+  }
 });

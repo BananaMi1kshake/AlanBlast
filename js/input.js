@@ -6,7 +6,7 @@ const directions = {
   ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
 };
 
-export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
+export function bindInput(view, getGame, place, playSound, { inspect, monitor = () => undefined, flags = {} } = {}) {
   const { board, tray, slots } = view;
   let selected = null;
   let drag = null;
@@ -82,7 +82,7 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
 
   function pickupFrame(now) {
     drag.frame = undefined;
-    const duration = view.motion.matches ? 0 : tuning.pickupMs;
+    const duration = view.motion.matches || flags.pickup ? 0 : tuning.pickupMs;
     draw(duration ? Math.max(0, Math.min(1, (now - drag.started) / duration)) : 1);
     if (drag.progress < 1) drag.frame = requestAnimationFrame(pickupFrame);
   }
@@ -103,7 +103,7 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
     drag.button.classList.remove("pressed");
     drag.button.classList.add("dragging");
     drag.started = performance.now();
-    drag.progress = view.motion.matches || !tuning.pickupMs ? 1 : 0;
+    drag.progress = view.motion.matches || flags.pickup || !tuning.pickupMs ? 1 : 0;
     select(drag.slot);
     playSound("pickup");
   }
@@ -115,7 +115,7 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
     if (frame !== undefined) cancelAnimationFrame(frame);
     button.classList.remove("pressed", "dragging");
     if (button.hasPointerCapture(pointerId)) button.releasePointerCapture(pointerId);
-    if (ghost && animateReturn && !view.motion.matches && tuning.returnMs) {
+    if (ghost && animateReturn && !view.motion.matches && !flags.interface && tuning.returnMs) {
       finishReturn();
       button.classList.add("returning");
       const animation = ghost.animate([
@@ -172,13 +172,18 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
 
   document.addEventListener("pointermove", event => {
     if (!drag || event.pointerId !== drag.pointerId) return;
+    const trace = monitor();
+    const start = trace?.start();
     drag.pointer = point(event);
-    if (!drag.ghost) {
-      if (!pastThreshold()) { report(); return; }
-      begin();
+    if (drag.ghost || pastThreshold()) {
+      if (!drag.ghost) begin();
+      trace?.pointer(event.timeStamp);
+      draw(drag.progress);
+      if (drag.progress < 1 && drag.frame === undefined) drag.frame = requestAnimationFrame(pickupFrame);
+    } else {
+      report();
     }
-    draw(drag.progress);
-    if (drag.progress < 1 && drag.frame === undefined) drag.frame = requestAnimationFrame(pickupFrame);
+    trace?.finish("drag", start);
   });
 
   document.addEventListener("pointerup", event => {
@@ -206,11 +211,12 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
     const restoreFocus = document.activeElement === button;
     if (valid) {
       reset();
-      place(slot, target.x, target.y);
+      if (place(slot, target.x, target.y)) monitor()?.release(event.timeStamp);
       if (restoreFocus && button.disabled) {
         slots.find(candidate => !candidate.disabled)?.focus({ preventScroll: true });
       }
     } else {
+      monitor()?.event("invalid-placement", { source: "drag" });
       stopDrag(true);
       select(null);
       view.announce("That piece does not fit here.");
@@ -219,13 +225,18 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
   });
 
   function cancelDrag(event) {
-    if (drag?.pointerId === event.pointerId) reset();
+    if (drag?.pointerId === event.pointerId) {
+      monitor()?.event("pointer-cancel", { source: event.type });
+      reset();
+    }
   }
 
   function checkLayout() {
     gridCache = drag ? readBoardGeometry(board) : undefined;
-    if (drag && (boardMoved(drag.grid, gridCache) || Math.abs(drag.scale - (viewport?.scale ?? 1)) > .01)) reset();
-    else if (returning) finishReturn();
+    if (drag && (boardMoved(drag.grid, gridCache) || Math.abs(drag.scale - (viewport?.scale ?? 1)) > .01)) {
+      monitor()?.event("pointer-cancel", { source: "layout" });
+      reset();
+    } else if (returning) finishReturn();
   }
 
   document.addEventListener("pointerdown", event => {
@@ -234,7 +245,11 @@ export function bindInput(view, getGame, place, playSound, { inspect } = {}) {
   document.addEventListener("touchstart", event => {
     if (drag?.touch && event.touches.length > 1) reset();
   }, { passive: true });
-  document.addEventListener("touchcancel", () => { if (drag?.touch) reset(); }, { passive: true });
+  document.addEventListener("touchcancel", () => {
+    if (!drag?.touch) return;
+    monitor()?.event("pointer-cancel", { source: "touchcancel" });
+    reset();
+  }, { passive: true });
   document.addEventListener("pointercancel", cancelDrag);
   tray.addEventListener("lostpointercapture", cancelDrag);
   window.addEventListener("resize", checkLayout);

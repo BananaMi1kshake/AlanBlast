@@ -26,3 +26,10 @@ iframe {
   background: #101d41;
 }
 textarea { display: block; width: 100%; margin: 4px 0 8px; font: .79rem ui-monospace, monospace; }
+
+.wide { grid-column: 1 / -1; }
+.performance-flags { display: grid; gap: 4px; margin: 6px 0; }
+.performance-flags label { display: block; }
+.device-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+#fixture-instructions { font-size: .85rem; }
+.actions { flex-wrap: wrap; }

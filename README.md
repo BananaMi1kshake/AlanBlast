@@ -287,9 +287,11 @@ Phase 9.2.1 adds Balanced, Generous and Very Generous experiments. The isolated 
 
 Settings → **Developer Mode** opens the isolated Gameplay Lab on GitHub Pages. Settings also shows the build commit and can install a waiting update. [Phone playtesting, updates and rollback](docs/PAGES_PLAYTEST.md)
 
+Phase 9.3.0 adds opt-in live diagnostics in Classic and Random and extends the isolated Performance Lab with matched fixtures, effect controls and local device reports. [Architecture audit, limits and physical iPhone testing](docs/phase-9-3-0/DIAGNOSIS.md)
+
 ## Project Status
 
-Clear Priority Classic, Random, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.6. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
+Clear Priority Classic, Random, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.7. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
 
 ## Disclaimer
 

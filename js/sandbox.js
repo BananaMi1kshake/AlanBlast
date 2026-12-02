@@ -22,6 +22,7 @@ export function isPerformanceFrame(child, parent) {
   const play = new URL(child);
   const lab = new URL(parent);
   return play.searchParams.get("lab") === "performance"
+    && play.pathname === new URL("./play.html", play).pathname
     && (play.protocol === "https:" || isLoopback(play.hostname))
     && lab.origin === play.origin
     && lab.pathname === new URL("./tools/performance-lab.html", play).pathname;

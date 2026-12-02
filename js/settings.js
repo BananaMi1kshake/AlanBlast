@@ -46,7 +46,7 @@ export function createMotionPreference(settings) {
   return { motion, sync };
 }
 
-export function bindSettings(settings, preference, { onOpen, onRestart, onChange, onInteraction, vibrationSupported, storage }) {
+export function bindSettings(settings, preference, { onOpen, onRestart, onChange, onInteraction, vibrationSupported, storage, flags = {} }) {
   const dialog = document.querySelector("#settings");
   const opener = document.querySelector("#open-settings");
   dialog.querySelector("#app-version").textContent = APP_VERSION;
@@ -77,7 +77,7 @@ export function bindSettings(settings, preference, { onOpen, onRestart, onChange
 
   function close() {
     if (closing) return;
-    if (preference.motion.matches) {
+    if (preference.motion.matches || flags.transitions || flags.interface) {
       finish();
       return;
     }
@@ -95,7 +95,7 @@ export function bindSettings(settings, preference, { onOpen, onRestart, onChange
     panel.hidden = false;
     confirmation.hidden = true;
     dialog.showModal();
-    if (!preference.motion.matches) {
+    if (!preference.motion.matches && !flags.transitions && !flags.interface) {
       dialog.animate([
         { opacity: 0, transform: "translateY(12px) scale(.985)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },

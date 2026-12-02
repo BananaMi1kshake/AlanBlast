@@ -11,11 +11,15 @@ Open AlanBlox on its existing GitHub Pages site. From the main menu or normal ga
 
 [Open the Gameplay Lab](https://bananami1kshake.github.io/AlanBlast/tools/gameplay-lab.html)
 
+## Record performance on iPhone
+
+From Classic or Random, follow **Settings → Developer Mode → Live performance diagnostics**. The **Performance Lab** is also available from the menu’s Developer Mode for isolated comparisons. Both tools export local reports. [Device instructions and interpretation](phase-9-3-0/DIAGNOSIS.md)
+
 ## Update an installed iPhone PWA
 
 1. Go online and open **Settings → Build and updates**. Tap **Check for updates**, then **Install update** when offered. The current app window reloads when the new worker takes control.
 2. If upgrading from an older build without that button, close the AlanBlox Home Screen app and any Safari tabs on the project, then reopen it. Repeat after the download if needed.
-3. Check for **0.8.0-rc.6** and its build commit in Settings. Leave the Home Screen icon and website data in place. The former Classic save and personal best appear under **Random**. The new **Classic** begins with an independent record.
+3. Check for **0.8.0-rc.7** and its build commit in Settings. Leave the Home Screen icon and website data in place. The former Classic save and personal best appear under **Random**. The new **Classic** begins with an independent record.
 4. Test offline after installation. Check first and later refills, drops at the edges, background/resume mid-tray and mid-refill, and reporting from the installed app. Check both endless records along with Adventure and Daily.
 
 ## Deployment and rollback
@@ -24,6 +28,4 @@ GitHub Pages serves the existing project path from `main`. The visible build com
 
 Run `npm run verify:release` and `npm run verify:input` on the integrated tree before pushing. A change to a cached asset also requires an app-shell revision in `sw.js`. Keep the hosted Gameplay Lab module graph in its cache list so it can start and deal offline after the app shell has installed.
 
-The release before this integration is `626955dbc30c1033b92ea0010c135cf94606d99f`. To roll back from the integration, use `git revert -m 1 <integration-merge-sha>` on a branch from current `main`. Test the result before pushing it forward. The revert leaves saved games, settings and older run data in the browser. If intervening releases changed the shell, use a fresh cache revision for the rollback. A worker generation without the update message may finish activating after all app windows close.
-
-The earlier shell can read the preserved legacy Random slot and legacy profile snapshot. The Clear Priority save and newer mode statistics remain stored for forward recovery. After rollback, version 2 backups and play since the upgrade may require the newer build to restore or reconcile. Download a backup before rolling back if available.
+The release before Phase 9.3.0 is `4e8816cf71d26921b9840a2d1d69e52faa5bd7ba`. Both endless save slots are compatible with that build. To roll back from the integration, use `git revert -m 1 <integration-merge-sha>` on a branch from current `main`. Test the result before pushing it forward. The revert leaves saved games, settings and older run data in the browser. If intervening releases changed the shell, use a fresh cache revision for the rollback. A worker generation without the update message may finish activating after all app windows close.

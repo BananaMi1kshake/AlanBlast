@@ -68,7 +68,9 @@ export function loadProgress(storage, mode = "random") {
 
 export function saveProgress(game, highScore, storage, mode = "random") {
   try {
-    (storage ?? globalThis.localStorage).setItem(ENDLESS_MODES[mode].storageKey, JSON.stringify(progressRecord({ game, highScore }, mode)));
+    const target = storage ?? globalThis.localStorage;
+    const value = progressRecord({ game, highScore }, mode);
+    target.setItem(ENDLESS_MODES[mode].storageKey, target.serialize ? target.serialize(value) : JSON.stringify(value));
   } catch {
     // Private browsing and storage restrictions should not interrupt play.
   }

@@ -1,5 +1,5 @@
 const prefix = `alanblox:${self.registration.scope}:shell-`;
-const cacheName = `${prefix}21`;
+const cacheName = `${prefix}22`;
 const shell = [
   "./index.html",
   "./play.html",
@@ -89,6 +89,10 @@ const playtest = [
   "./tools/generation-playtest.js", "./tools/lab-worker.js", "./tools/dealer-comparison.js",
   "./tools/constructive-dealer.js", "./tools/classic-scoring.js", "./tools/classic-openings.js",
   "./tools/analysis-core.js", "./tools/player-strategies.js",
+  "./tools/performance-lab.html", "./tools/performance-lab.css", "./tools/performance-lab.js",
+  "./tools/performance-fixtures.js", "./tools/board-bitmap.js",
+  "./performance.css", "./js/performance-ui.js", "./js/performance-monitor.js",
+  "./js/performance-report.js", "./js/performance-effects.js",
   "./js/experimental-generator.js", "./js/engine/replay.js",
   "./js/dealers/v4.js", "./js/dealers/generous.js", "./js/dealers/generosity-profile.js",
   "./js/dealers/clear-cover.js", "./js/dealers/analysis.js", "./js/dealers/planning.js", "./js/dealers/tickets.js",
@@ -118,7 +122,7 @@ const shellUrls = new Set([...shell, ...textures, ...playtest].map(path => new U
 const home = self.registration.scope;
 const index = new URL("./index.html", home).href;
 const pages = new Set([
-  "./index.html", "./play.html", "./adventure.html", "./progress.html", "./daily.html", "./tools/gameplay-lab.html",
+  "./index.html", "./play.html", "./adventure.html", "./progress.html", "./daily.html", "./tools/gameplay-lab.html", "./tools/performance-lab.html",
 ].map(path => new URL(path, home).href));
 const audioDirectory = new URL("./audio/", home).href;
 
