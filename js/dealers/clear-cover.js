@@ -25,9 +25,18 @@ const firstBit = mask => bits.findIndex(bit => Boolean(mask & bit));
 const move = ({ id, x, y }) => ({ id, x, y });
 
 export function shortAllClear(board, order, maxChecks) {
+  return tileClear(board, order, maxChecks, false);
+}
+
+export function shortSequentialLine(board, order, maxChecks) {
+  return tileClear(board, order, maxChecks, true);
+}
+
+function tileClear(board, order, maxChecks, lineOnly) {
   const start = boardMask(board);
   const count = occupancy(start);
-  const possible = (start ? unionsByCell[firstBit(start)] : unions)
+  const possible = lineOnly ? lineMasks.map(mask => ({ mask, cells: occupancy(mask & ~start) + count }))
+    .sort((a, b) => a.cells - b.cells) : (start ? unionsByCell[firstBit(start)] : unions)
     .filter(({ mask, cells }) => cells > count && cells <= count + 27 && (start & mask) === start);
   const rank = new Map(order.map((id, i) => [id, i]));
   let checks = 0;
@@ -41,9 +50,9 @@ export function shortAllClear(board, order, maxChecks) {
     for (const [i, anchor] of pending.entries()) {
       charge();
       if (anchor.mask & mask) continue;
-      const { next } = playedMask(mask, anchor.mask);
+      const { next, lines } = playedMask(mask, anchor.mask);
       const sequence = [...placed, move(anchor)];
-      if (!next) return sequence;
+      if (lineOnly ? lines > 0 : !next) return sequence;
       const suffix = replay(next, pending.filter((_, j) => i !== j), sequence);
       if (suffix) return suffix;
     }
@@ -74,11 +83,11 @@ export function shortAllClear(board, order, maxChecks) {
   }
 
   try {
-    for (let depth = 1; depth <= 3; depth++) {
+    for (let depth = lineOnly ? 2 : 1; depth <= 3; depth++) {
       for (const { mask, cells } of possible) {
         const missing = cells - count;
         if (missing > depth * 9) break;
-        const sequence = tile(mask ^ start, missing, depth);
+        const sequence = tile(lineOnly ? mask & ~start : mask ^ start, missing, depth);
         if (sequence) return { status: "found", sequence, checks };
       }
     }
@@ -91,7 +100,7 @@ export function shortAllClear(board, order, maxChecks) {
 
 // Cover the gaps of a nearly full line using any legal footprint. The board may
 // retain other blocks. Actual simultaneous clears are counted after placement.
-export function immediateLine(board, order, minimum, maxChecks) {
+export function immediateLine(board, order, minimum, maxChecks, preferMulti = false) {
   const start = boardMask(board);
   const gaps = lineMasks.map(line => line & ~start)
     .filter(mask => occupancy(mask) <= 5)
@@ -99,23 +108,26 @@ export function immediateLine(board, order, minimum, maxChecks) {
   let checks = 0;
   let best;
   let bestCells = Infinity;
+  let bestLines = 0;
   const seen = new Set();
   for (const gap of gaps) {
     const candidates = byCell[firstBit(gap)];
     if (!candidates) continue;
     for (const id of order) {
       for (const anchor of candidates[id]) {
-        if (checks >= maxChecks) return { status: best ? "found" : "budget", sequence: best, checks };
+        if (checks >= maxChecks) return { status: best ? "found" : "budget", sequence: best, checks, exhausted: true };
         checks++;
         if ((anchor.mask & gap) !== gap || (anchor.mask & start) || seen.has(anchor.mask)) continue;
         seen.add(anchor.mask);
         const { next, lines } = playedMask(start, anchor.mask);
         if (lines < minimum) continue;
         const cells = occupancy(next);
-        if (cells >= bestCells) continue;
+        if (preferMulti && lines < bestLines) continue;
+        if ((!preferMulti || lines === bestLines) && cells >= bestCells) continue;
+        bestLines = lines;
         bestCells = cells;
         best = [move(anchor)];
-        if (!cells) return { status: "found", sequence: best, checks };
+        if (!cells && !preferMulti) return { status: "found", sequence: best, checks };
       }
     }
   }

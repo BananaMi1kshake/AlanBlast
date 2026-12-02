@@ -56,6 +56,6 @@ test("the final tutorial move clears both directions, changes material, and only
   assert.deepEqual(result.columns, [3]);
   assert.equal(result.game.material, "yarn");
   assert.equal(tutorialStatus(store), "completed");
-  assert.equal(store.getItem("alanblox.profile.v1"), null);
+  assert.equal(store.getItem("alanblox.profile.v2"), null);
   assert.equal(store.getItem("alanblox.adventure.v1"), null);
 });

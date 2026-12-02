@@ -1,3 +1,4 @@
+import { clearPriorityDeal } from "../dealers/clear-priority.js";
 import { CLASSIC_RULES, rulesFor } from "../rules/registry.js";
 import { classicDeal } from "./deal.js";
 import { createState, isGameOver, needsHand } from "./state.js";
@@ -10,7 +11,8 @@ export function encodeState(game) {
 }
 
 export function replay({ rules = CLASSIC_RULES.id, seed, moves }) {
-  return replayRules(rulesFor(rules), classicDeal, seed, moves);
+  const descriptor = rulesFor(rules);
+  return replayRules(descriptor, descriptor.dealer === "clear-priority" ? clearPriorityDeal : classicDeal, seed, moves);
 }
 
 export function replayRules(descriptor, dealer, seed, moves) {

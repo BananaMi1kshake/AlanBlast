@@ -28,7 +28,7 @@ const seeds = Array.from({ length: runs }, (_, run) => (0x8310453 + run * 19531)
 const openings = seeds.map(seed => startType === "varied" ? generateOpening({ random: randomFrom(seed ^ 0x7fc00) }) : null);
 for (const strategy of players) {
   const stats = { hands: 0, opportunities: 0, unknown: 0, singleLine: 0, multiLine: 0, lines: 0, moves: 0, occupancy: {},
-    opportunistic: {}, weighted: {}, effective: {}, delivered: {}, significantGaps: [], audits: [],
+    opportunistic: {}, weighted: {}, effective: {}, priority: {}, budgetDeals: 0, delivered: {}, significantGaps: [], audits: [],
     shapeCounts: Array(SHAPES.length).fill(0), rawShapeCounts: Array(SHAPES.length).fill(0),
     fallbacks: 0, borrowed: 0, solvabilityFallbacks: 0, singletonFallbacks: 0, v2Fallbacks: 0, goals: {}, comboLengths: {}, comboExpirations: 0, stages: {},
     shapePaths: { found: 0, one: 0, budget: 0 },
@@ -75,6 +75,10 @@ for (const strategy of players) {
           if (dealStats.opportunistic.accepted) increment(stats.opportunistic, "accepted");
           if (dealStats.weighted) increment(stats.weighted, dealStats.weighted);
           increment(stats.effective, dealStats.effective);
+        }
+        if (dealStats.priority) {
+          increment(stats.priority, dealStats.priority);
+          stats.budgetDeals += Number(dealStats.exhausted.length > 0);
         }
         if (dealStats.delivered) increment(stats.delivered, dealStats.delivered);
         stats.fallbacks += Number(!!dealStats.fallback || !!dealStats.goalFallback || !!dealStats.v2Fallback);

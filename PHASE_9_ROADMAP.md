@@ -41,7 +41,11 @@ Phase 9.1 manifest and existing independent array and Adventure validators. Add 
 
 ## Phase 9.2.1 — Generous and balanced generation
 
-The `alanblox-phase-9-2-1` branch adds a deterministic opportunistic all-clear pass and three trial profiles. Human playtests will compare how recognizable and varied the offers feel. Production remains on V2. [Experiment and mobile lab](docs/phase-9-2-1/GENERATION.md) · [Measurements and limitations](docs/phase-9-2-1/RESULTS.md)
+The `alanblox-phase-9-2-1` branch adds a deterministic opportunistic all-clear pass and three trial profiles. Human playtests will compare how recognizable and varied the offers feel. Production remained on V2 in that phase. [Experiment and mobile lab](docs/phase-9-2-1/GENERATION.md) · [Measurements and limitations](docs/phase-9-2-1/RESULTS.md)
+
+## Phase 9.2.3 — Clear Priority Classic and Random
+
+Classic now searches for all-clears first, then immediate and sequential line clears, constructive setup, and a verified fallback. Random retains the former Classic V2 rules and inherits existing Classic saves and records. Both modes keep separate seeds, active sessions, personal bests and statistics. Clear Priority V1 is available in the existing Gameplay Lab. [Generation, migration and measured results](docs/phase-9-2-3/RESULTS.md)
 
 ## Phase 9.3 — Mobile responsiveness
 

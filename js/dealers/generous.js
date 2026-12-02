@@ -27,21 +27,24 @@ function select(config, random) {
   return objectives.find(goal => (draw -= config[goal]) < 0);
 }
 
-function playWitness(board, hand, sequence) {
+export function playWitness(board, hand, sequence) {
   let game = { ...createState(), board, hand };
   let firstClear = null;
   let peak = 0;
+  let firstLine = null;
   for (const [index, { id, x, y }] of sequence.entries()) {
     const result = place(game, game.hand.indexOf(id), x, y);
     if (!result) return null;
     if (firstClear === null && result.fullBoardClear) firstClear = index + 1;
-    peak = Math.max(peak, result.rows.length + result.columns.length);
+    const lines = result.rows.length + result.columns.length;
+    if (lines && firstLine === null) firstLine = index + 1;
+    peak = Math.max(peak, lines);
     game = result.game;
   }
-  return game.hand.every(id => id === null) ? { firstClear, peak, board: game.board } : null;
+  return game.hand.every(id => id === null) ? { firstClear, firstLine, peak, board: game.board } : null;
 }
 
-function finish(board, pool, prefix) {
+export function finishWitness(board, pool, prefix, maxChecks = limits.suffix) {
   if (prefix.length === 3) return { sequence: prefix, checks: 0 };
   const fact = playWitness(board, prefix.map(move => move.id), prefix);
   if (!fact) return { checks: 0 };
@@ -50,8 +53,8 @@ function finish(board, pool, prefix) {
   let checks = 0;
   for (const group of [diverse, bagAfter]) {
     const rest = group.slice(0, 3 - prefix.length);
-    if (rest.length !== 3 - prefix.length || checks >= limits.suffix) continue;
-    const result = searchHand(fact.board, rest, { maxChecks: limits.suffix - checks });
+    if (rest.length !== 3 - prefix.length || checks >= maxChecks) continue;
+    const result = searchHand(fact.board, rest, { maxChecks: maxChecks - checks });
     checks += result.checks;
     if (result.sequence) return { sequence: [...prefix, ...result.sequence], checks };
   }
@@ -78,7 +81,7 @@ export function dealGenerous(job) {
       cover = shortAllClear(board, order, limits.cover);
       checks[stage] += cover.checks;
       if (cover.sequence) {
-        const result = finish(board, pool, cover.sequence);
+        const result = finishWitness(board, pool, cover.sequence);
         checks.suffix += result.checks;
         cover = { ...cover, sequence: result.sequence, status: result.sequence ? "found" : "suffix-unresolved" };
       }
@@ -109,7 +112,7 @@ export function dealGenerous(job) {
       checks.wide += result.checks;
       stageBudget = result.status === "timeout";
       if (result.sequence) {
-        const suffix = finish(board, pool, result.sequence);
+        const suffix = finishWitness(board, pool, result.sequence);
         checks.suffix += suffix.checks;
         sequence = suffix.sequence;
       }
@@ -122,7 +125,7 @@ export function dealGenerous(job) {
     checks.immediateLine += result.checks;
     stageBudget = result.status === "budget";
     if (result.sequence) {
-      const suffix = finish(board, pool, result.sequence);
+      const suffix = finishWitness(board, pool, result.sequence);
       checks.suffix += suffix.checks;
       sequence = suffix.sequence;
     }

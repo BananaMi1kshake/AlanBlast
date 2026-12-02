@@ -1,10 +1,10 @@
 import { generateHandV2, selectStrategy } from "../generator.js";
-import { CLASSIC_RULES } from "../rules/registry.js";
+import { CLASSIC_RULES, CLEAR_PRIORITY_RULES } from "../rules/registry.js";
 import { dealRandom, validSeed } from "./random.js";
 
 export function validDealState(value) {
   return !!value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 3
-    && value.rules === CLASSIC_RULES.id && validSeed(value.seed)
+    && [CLASSIC_RULES.id, CLEAR_PRIORITY_RULES.id].includes(value.rules) && validSeed(value.seed)
     && Number.isSafeInteger(value.index) && value.index >= 0 && value.index < Number.MAX_SAFE_INTEGER;
 }
 
@@ -17,8 +17,8 @@ export function dealIdentity(job) {
   return `${job.rules}/${job.seed}/${job.index}`;
 }
 
-export function classicDeal(job) {
-  if (!validDealState({ rules: job.rules, index: job.index, seed: job.seed })) throw new TypeError("Invalid Classic deal");
+export function classicDeal(job, observers = {}) {
+  if (job.rules !== CLASSIC_RULES.id || !validDealState({ rules: job.rules, index: job.index, seed: job.seed })) throw new TypeError("Invalid Classic deal");
   const { board, bag, seed, index } = job;
   const { limits, weights } = CLASSIC_RULES;
   const objective = dealRandom(seed, index, "objective");
@@ -27,6 +27,7 @@ export function classicDeal(job) {
     bagBelow: dealRandom(seed, index, "bag").below,
     tieBelow: dealRandom(seed, index, "tie").below,
     limits,
+    onWork: observers.onWork, onWitness: observers.onWitness, onProposal: observers.onProposal,
   });
   const identity = dealIdentity(job);
   if (result.status === "solvable") {

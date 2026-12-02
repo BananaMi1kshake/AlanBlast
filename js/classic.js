@@ -1,7 +1,7 @@
 import { dealIdentity, pendingDeal } from "./engine/deal.js";
 import { newSeed } from "./engine/random.js";
 import { applyDeal } from "./engine/transition.js";
-import { CLASSIC_RULES } from "./rules/registry.js";
+import { ENDLESS_MODES } from "./rules/endless.js";
 import { createGame, isGameOver, needsHand, placePiece } from "./game.js";
 import { loadProgress, saveProgress } from "./storage.js";
 import { MATERIALS, visualProfile } from "./themes.js";
@@ -15,8 +15,9 @@ function newGame(appearance) {
   return { ...game, ...picked, ...(rotation && { rotation }) };
 }
 
-export function createClassicSession(storage, appearance) {
-  const restored = loadProgress(storage);
+// Legacy callers use the original V2 session. Production passes its explicit mode.
+export function createClassicSession(storage, appearance, mode = "random") {
+  const restored = loadProgress(storage, mode);
   let game = restored.game ?? newGame(appearance);
   let best = restored.highScore;
 
@@ -46,7 +47,7 @@ export function createClassicSession(storage, appearance) {
     },
     prepareDeal() {
       if (!needsHand(game)) return null;
-      game.deal ??= { rules: CLASSIC_RULES.id, seed: newSeed(), index: 0 };
+      game.deal ??= { rules: ENDLESS_MODES[mode].rules, seed: newSeed(), index: 0 };
       return pendingDeal(game);
     },
     applyDeal(result) {
@@ -64,7 +65,7 @@ export function createClassicSession(storage, appearance) {
       return true;
     },
     restart() { game = newGame(appearance); },
-    persist() { saveProgress(game, best, storage); },
+    persist() { saveProgress(game, best, storage, mode); },
     load(next) {
       game = structuredClone(next);
       best = game.score;

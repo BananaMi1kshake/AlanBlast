@@ -45,7 +45,7 @@ function materialCard(profile, id) {
     $("material-name").textContent = MATERIALS[id].name;
     const index = MATERIAL_ORDER.indexOf(id);
     $("material-requirement").textContent = extra?.requirement ?? (index
-      ? `Complete an Adventure level in ${world.name}, or earn Classic all-clear number ${index}.`
+      ? `Complete an Adventure level in ${world.name}, or earn endless all-clear number ${index}.`
       : "Available from the start.");
     paintWorld($("material-art"), world);
     $("material-detail").showModal();
@@ -65,7 +65,7 @@ function materials(profile) {
     appearance.hidden = !appearance.hidden;
     fragment.hidden = !appearance.hidden;
     $("screen-pager").hidden = !appearance.hidden;
-    toggle.textContent = appearance.hidden ? "Classic appearance" : "Back to collection";
+    toggle.textContent = appearance.hidden ? "Endless appearance" : "Back to collection";
     toggle.setAttribute("aria-expanded", String(!appearance.hidden));
   };
   const mode = $("appearance-mode");
@@ -91,7 +91,8 @@ function statistics(profile, levels, completed) {
   $("progress-title").textContent = "Personal statistics";
   $("progress-description").textContent = "Lifetime counters began in Phase 7.";
   const panels = [
-    ["Classic", { "Personal best": loadProgress(preview).highScore, "Materials discovered": profile.materials.length }],
+    ["Classic", { "Personal best": loadProgress(preview, "classic").highScore, "Materials discovered": profile.materials.length }],
+    ["Random", { "Personal best": loadProgress(preview, "random").highScore }],
     ["Adventure", { "Levels completed": completed.length, "Worlds completed": adventureProgress(levels, completed).worlds.length }],
     ["Daily", {}],
   ];
@@ -113,7 +114,7 @@ function statistics(profile, levels, completed) {
     const mode = Object.keys(STAT_NAMES)[statMode];
     const fields = { ...panels[statMode][1] };
     for (const [key, label] of Object.entries(STAT_NAMES[mode])) {
-      if (mode !== "classic" || key !== "bestRun") fields[label] = profile[mode][key];
+      if (!["classic", "random"].includes(mode) || key !== "bestRun") fields[label] = profile[mode][key];
     }
     pager.update(Object.entries(fields), compact.matches ? 3 : 6, items => {
       const list = node("dl", "", "stat-list world-card");

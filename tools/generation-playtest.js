@@ -1,3 +1,4 @@
+import { ENDLESS_MODES } from "../js/rules/endless.js";
 import { APP_VERSION, BUILD_COMMIT } from "../js/build-info.js";
 import { createGame } from "../js/game.js";
 import { newSeed, validSeed } from "../js/engine/random.js";
@@ -11,7 +12,7 @@ const explain = byId("explain");
 const details = byId("diagnostics");
 const privateKey = "alanblox.lab.playtest.v1";
 const labels = {
-  v2: "V2", v3: "V3", v4a: "V4 A", v4b: "V4 B", v4c: "V4 C",
+  clearPriority: "Clear Priority V1", v2: "V2", v3: "V3", v4a: "V4 A", v4b: "V4 B", v4c: "V4 C",
   balanced: "Balanced", generous: "Generous", veryGenerous: "Very Generous", custom: "Custom",
 };
 for (const [dealer, label] of Object.entries(labels)) field.add(new Option(label, dealer));
@@ -70,7 +71,8 @@ function start(dealer, seed, custom) {
   clearTimeout(pending?.timer);
   pending = undefined;
   const config = custom ?? GENEROUS_PROFILES[dealer];
-  const rules = config ? generosityId(config) : "phase-9.2/" + dealer;
+  const rules = config ? generosityId(config) : dealer === "clearPriority"
+    ? ENDLESS_MODES.classic.rules : "phase-9.2/" + dealer;
   run = { version: 1, dealer, seed, custom, rules, index: 0, stopped: null, game: createGame(),
     moves: [], deals: [], allClears: 0, singleLines: 0, multiLines: 0 };
   persist();

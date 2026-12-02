@@ -60,6 +60,6 @@ test("old saves pin a new stream only at a fresh deal and portable backups round
   saveProgress({ ...migrated.game, deal: { ...deal, rules: "v4" } }, 8, storage);
   assert.equal(loadProgress(storage).game.deal, undefined);
   const polluted = JSON.parse(exportBackup([], [], clone));
-  polluted.data.classic.game.deal.rules = "v4";
-  assert.throws(() => prepareImport(JSON.stringify(polluted), [], [], storage), /Classic save/);
+  polluted.data.random.game.deal.rules = "v4";
+  assert.throws(() => prepareImport(JSON.stringify(polluted), [], [], storage), /Random save/);
 });

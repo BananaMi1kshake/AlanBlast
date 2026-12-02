@@ -12,12 +12,12 @@ The project focuses on responsive controls, rewarding audiovisual feedback, colo
 
 ## Features and roadmap
 
-### Playable in Phase 8
+### Playable modes and features
 
-- Shared 8×8 puzzle board with endless Classic and a 48-level Adventure campaign.
+- Shared 8×8 puzzle board with endless Classic and Random, and a 48-level Adventure campaign.
 - Offline Daily Challenges, an interactive tutorial, a library of 24 materials, local statistics, and achievements.
 - Portable local save backups and opt-in installation guidance.
-- Main menu with separate Classic and Adventure resume options.
+- Main menu with separate Classic, Random and Adventure resume options.
 - Adventure gem, score, line, combo, and all-clear objectives, with sequential world unlocks.
 - Three block pieces per round.
 - Intuitive drag-and-drop controls.
@@ -181,7 +181,7 @@ See [release candidate 0.8.0-rc.4](RELEASE_CANDIDATE.md) for the visual review, 
 - [x] Five Classic scoring probes and an experimental constructive V3 dealer
 - [x] HTTPS-accessible renderer and haptics labs with local reports
 
-Normal Classic uses the approved empty start, current scoring and V2. The [Classic balance study](CLASSIC_BALANCE.md) includes the 10,000-opening validation, scoring tables and seeded simulations. The [mobile performance lab](docs/phase-8-3/PERFORMANCE.md) documents the HTTPS project path and comparison results. The [iPhone haptics audit](NATIVE_IOS.md) covers browser support and a potential native wrapper.
+Phase 8.3 approved the empty start, current scoring and V2. The V2 dealer now powers Random. The [Classic balance study](CLASSIC_BALANCE.md) includes the 10,000-opening validation, scoring tables and seeded simulations. The [mobile performance lab](docs/phase-8-3/PERFORMANCE.md) documents the HTTPS project path and comparison results. The [iPhone haptics audit](NATIVE_IOS.md) covers browser support and a potential native wrapper.
 
 ### Release testing
 
@@ -196,7 +196,9 @@ Normal Classic uses the approved empty start, current scoring and V2. The [Class
 
 Drag a piece from the tray to the board. On touchscreens the piece floats above your finger so you can see the target. You can also select a piece and tap its top-left target on the board. With a keyboard, activate a piece, use the arrow keys to move its preview, and press Enter or Space to place it. Escape cancels the selection.
 
-**Classic.** The tray refills after all three pieces are placed. Each new hand can be completed in at least one placement sequence on the board at deal time. Your choices can still leave unplaceable pieces. The game ends if none of the revealed pieces fits, or if the dealer proves no new hand has a legal completion sequence. Restart resets the board, session score, combo, and palette to Ocean, and keeps the best score.
+**Classic.** Clear Priority V1 looks first for an all-clear, then a line clear, then a setup for a future tray. The tray refills after all three pieces are placed. Each new hand can be completed in at least one placement sequence on the board at deal time. Your choices can still leave unplaceable pieces. The game ends if none of the revealed pieces fits, or if the dealer proves no new hand has a legal completion sequence. Restart resets the board, session score, combo, and palette to Ocean, and keeps the best score.
+
+**Random.** The former Classic V2 dealer offers traditional varied trays. It shares Classic’s scoring, controls and materials, and has its own resume, personal best and statistics. Existing Classic saves and best scores appear under Random.
 
 **Adventure.** Choose a world and complete its objectives using a fixed set of trays. Some levels limit placements. Completion unlocks the next level and leaves earlier levels available for replay. See the [Adventure guide](ADVENTURE.md) for the rules, level format, editor, validation, and playtesting checklist.
 
@@ -208,15 +210,17 @@ These are provisional AlanBlox rules. Scoring parity with Block Blast has not be
 - Clearing **n** rows or columns together earns **10 × n + 5 × n × (n − 1) / 2** line points before the combo multiplier. One, two, three, and four lines are worth **10, 25, 45, and 70**. Rows and columns are identified before removal, and each shared cell is removed once.
 - Each clearing placement advances the combo once, including moves that clear multiple lines, and refreshes its window to three placements. The first clear uses **×1**, and subsequent clearing moves use the new combo count as the multiplier. There is no gameplay cap.
 - A valid placement without a clear uses one step of the window. A clear after one or two misses continues the combo. Three misses expire it, and the next clear starts again at ×1. Invalid or canceled moves, a new deal, elapsed time, and reloading do not consume the window.
-- A move that leaves the board empty after line removal adds a flat **100 points** and, in Classic, advances the palette through **Ocean → Sunset Loom → Forest Workshop → Midnight Geode → Candy Bounce → Glacier → Moonlit Kiln → Sunset Bakery → Ocean**. The multiplier applies to line points only.
+- A move that leaves the board empty after line removal adds a flat **100 points** and, in Classic and Random, advances the palette through **Ocean → Sunset Loom → Forest Workshop → Midnight Geode → Candy Bounce → Glacier → Moonlit Kiln → Sunset Bakery → Ocean**. The multiplier applies to line points only.
 
 Tune the provisional constants in `js/scoring.js`. Scores are carried forward as earned. Saves keep the revealed pieces, proposal bag, score, best score, world, material, combo count, and combo window. Phase 1 saves start with zero combo and the first palette. An active Phase 2 combo starts with a fresh three-placement window because it had just cleared a line under the old rules. Existing revealed hands are kept, including hands dealt under the old rules.
 
 ### Solvable hand generation
 
-Each newly revealed tray has a legal completion sequence. The dealer reserves a solvable shuffle-bag hand, then may search for a line clear, net cleanup, or full-board clear within that tray. The default request mix is 40% Standard, 30% line clear, 20% cleanup, and 10% all-clear. A missed objective returns the reserved hand. An all-clear may occur before the tray is spent, and no piece is changed after it is revealed.
+Each newly revealed tray has a legal completion sequence. Classic tries these objectives in order: full-board clear, immediate line clear, sequential line clear, constructive setup, and a verified regular hand. It accepts every full-board clear it verifies. Deterministic work limits keep tray generation responsive. [Clear Priority rules and benchmarks](docs/phase-9-2-3/RESULTS.md)
 
-The worker receives only the board and remaining bag. A base timeout leaves the deal pending and can be retried. The [V2 generation report](GENERATION_V2.md) documents the algorithms, seeded baseline, balance comparison, and playtesting targets.
+Random uses the former Classic V2 dealer. It reserves a solvable shuffle-bag hand, then may search for a line clear, net cleanup, or full-board clear. The default request mix is 40% Standard, 30% line clear, 20% cleanup, and 10% all-clear. A missed objective returns the reserved hand. An all-clear may occur before the tray is spent, and no piece is changed after it is revealed.
+
+The worker receives the board, remaining bag, rules ID, seed and deal index. A base timeout leaves the deal pending and can be retried. The [V2 generation report](GENERATION_V2.md) documents the algorithms, seeded baseline, balance comparison, and playtesting targets.
 
 ### Visual feedback
 
@@ -285,7 +289,7 @@ Settings → **Developer Mode** opens the isolated Gameplay Lab on GitHub Pages.
 
 ## Project Status
 
-Classic, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.5. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
+Clear Priority Classic, Random, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.6. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
 
 ## Disclaimer
 

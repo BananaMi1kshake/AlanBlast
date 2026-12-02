@@ -1,3 +1,4 @@
+import { ENDLESS_MODES } from "./rules/endless.js";
 import { browserStorage, createSaveBuffer } from "./save-buffer.js";
 import { takePlayAccess } from "./play-access.js";
 import { bindSaveControls } from "./save-controls.js";
@@ -47,6 +48,10 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
   bindFeedbackLifecycle(audio, haptics);
   const preference = createMotionPreference(settings);
   document.documentElement.dataset.mode = mode;
+  if (!sandbox && Object.hasOwn(ENDLESS_MODES, mode)) {
+    $("game-mode").textContent = ENDLESS_MODES[mode].title;
+    $("game-mode").hidden = false;
+  }
   const view = createView(preference.motion);
   const pending = $("hand-pending");
   const retryHand = $("retry-hand");
@@ -226,7 +231,7 @@ function mount(session, levels, mode = levels ? "adventure" : "classic", newAtte
     },
     onInteraction: () => feedback.cue("ui"), vibrationSupported: haptics.supported,
   });
-  if (mode === "classic") bindMaterialPicker({
+  if (Object.hasOwn(ENDLESS_MODES, mode)) bindMaterialPicker({
     getGame: () => session.game,
     available: () => loadProfile(storage).materials,
     onOpen: input.reset,
@@ -372,7 +377,9 @@ if (!hasAccess) {
   const settings = loadSettings(sandbox ? storage : browserStorage());
   const profile = loadProfile(storage);
   const material = profile.materials.includes(settings.favoriteMaterial) ? settings.favoriteMaterial : "classic";
-  const session = createClassicSession(storage, { mode: settings.materialMode, material, materials: profile.materials });
+  const mode = requestedMode === "random" ? "random" : "classic";
+  const session = createClassicSession(storage, { mode: settings.materialMode, material, materials: profile.materials },
+    sandbox ? "random" : mode);
   let newAttempt = session.newlyStarted;
   if (params.has("new") && !sandbox) {
     if (session.over) {
@@ -382,5 +389,5 @@ if (!hasAccess) {
     params.delete("new");
     history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : ""));
   }
-  mount(session, undefined, "classic", newAttempt);
+  mount(session, undefined, mode, newAttempt);
 }

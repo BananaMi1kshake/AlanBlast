@@ -8,7 +8,7 @@ test("the offline app shell caches and routes game and progress pages under the 
   const scope = "https://example.test/AlanBlast/";
   const handlers = new Map();
   const files = new Set();
-  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-19`]);
+  const cachesByName = new Set([`${scope}old`, `alanblox:${scope}:shell-20`]);
   let claimed = false;
   let skipped = 0;
   const cache = {
@@ -39,7 +39,7 @@ test("the offline app shell caches and routes game and progress pages under the 
   message({ ...event, source: { url: scope + "index.html" } });
   await activationRequest;
   assert.equal(skipped, 1);
-  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-20`]);
+  assert.deepEqual([...cachesByName], [`${scope}old`, `alanblox:${scope}:shell-21`]);
 
   async function fetchFromWorker(path, mode = "navigate") {
     let response;
@@ -49,6 +49,8 @@ test("the offline app shell caches and routes game and progress pages under the 
   }
   assert.equal(await fetchFromWorker("./"), scope + "index.html");
   assert.equal(await fetchFromWorker("./play.html?new=1"), scope + "play.html");
+  assert.equal(await fetchFromWorker("./play.html?mode=random"), scope + "play.html");
+  assert.equal(await fetchFromWorker("./js/dealers/clear-priority.js", "cors"), scope + "js/dealers/clear-priority.js");
   assert.equal(await fetchFromWorker("./adventure.html"), scope + "adventure.html");
   assert.equal(await fetchFromWorker("./daily.html?date=2026-11-03"), scope + "daily.html");
   assert.equal(await fetchFromWorker("./progress.html?view=materials"), scope + "progress.html");
