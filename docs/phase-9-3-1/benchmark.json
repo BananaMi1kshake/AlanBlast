@@ -1,0 +1,7419 @@
+{
+  "repeat": 4,
+  "rate": 4,
+  "viewport": "390×844 @ native DPR 3",
+  "results": {
+    "rc7-dom": {
+      "textured/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 66.6,
+              "max": 66.6
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 16.5,
+              "p95": 44.1,
+              "p99": 61.1,
+              "max": 61.1
+            },
+            "release": null,
+            "drag": {
+              "n": 66,
+              "p50": 1,
+              "p95": 18.5,
+              "p99": 23.3,
+              "max": 23.3
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 13,
+            "50": 2,
+            "16.7": 35,
+            "33.3": 9
+          },
+          "worst": 66.6,
+          "fps": {
+            "current": 60,
+            "rolling": 49
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 1019648,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 16.5,
+              "p95": 21.4,
+              "p99": 34.7,
+              "max": 34.7
+            },
+            "release": null,
+            "drag": {
+              "n": 66,
+              "p50": 0.9,
+              "p95": 12.5,
+              "p99": 14.8,
+              "max": 14.8
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 31,
+            "33.3": 0
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 355612,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 16.5,
+              "p95": 19.6,
+              "p99": 28.1,
+              "max": 28.1
+            },
+            "release": null,
+            "drag": {
+              "n": 66,
+              "p50": 0.8,
+              "p95": 8.1,
+              "p99": 13.1,
+              "max": 13.1
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.2,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 45,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 336960,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 16.5,
+              "p95": 32.4,
+              "p99": 37.9,
+              "max": 37.9
+            },
+            "release": null,
+            "drag": {
+              "n": 66,
+              "p50": 1.1,
+              "p95": 13.5,
+              "p99": 14.4,
+              "max": 14.4
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0,
+              "p95": 1.3,
+              "p99": 1.3,
+              "max": 1.3
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 0,
+            "16.7": 51,
+            "33.3": 2
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 58,
+            "rolling": 57
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 333812,
+          "worker": []
+        }
+      ],
+      "rapid/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 20,
+              "p50": 16.7,
+              "p95": 66.7,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "placement": {
+              "n": 3,
+              "p50": 31.4,
+              "p95": 57.8,
+              "p99": 57.8,
+              "max": 57.8
+            },
+            "render": {
+              "n": 4,
+              "p50": 14.3,
+              "p95": 51.9,
+              "p99": 51.9,
+              "max": 51.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 287.3,
+              "p95": 287.3,
+              "p99": 287.3,
+              "max": 287.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 291.6,
+              "p95": 291.6,
+              "p99": 291.6,
+              "max": 291.6
+            }
+          },
+          "thresholds": {
+            "20": 8,
+            "50": 3,
+            "16.7": 11,
+            "33.3": 7
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": 27,
+            "rolling": 32
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": 297980,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 599,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 287.3
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 6,
+              "p50": 33.4,
+              "p95": 100,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 5.4,
+              "p99": 5.4,
+              "max": 5.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 22.6,
+              "p95": 27.4,
+              "p99": 27.4,
+              "max": 27.4
+            },
+            "render": {
+              "n": 4,
+              "p50": 20.6,
+              "p95": 25.2,
+              "p99": 25.2,
+              "max": 25.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 33.3,
+              "p95": 33.3,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 38.3,
+              "p95": 38.3,
+              "p99": 38.3,
+              "max": 38.3
+            }
+          },
+          "thresholds": {
+            "20": 6,
+            "50": 2,
+            "16.7": 6,
+            "33.3": 5
+          },
+          "worst": 100,
+          "fps": {
+            "current": null,
+            "rolling": 17
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": -2170980,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 326,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 33.3
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 33.3,
+              "p95": 83.37,
+              "p99": 83.37,
+              "max": 83.37
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 14.2,
+              "p95": 18.2,
+              "p99": 18.2,
+              "max": 18.2
+            },
+            "render": {
+              "n": 4,
+              "p50": 10.3,
+              "p95": 17.8,
+              "p99": 17.8,
+              "max": 17.8
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 22.1,
+              "p95": 22.1,
+              "p99": 22.1,
+              "max": 22.1
+            },
+            "refill": {
+              "n": 1,
+              "p50": 22.6,
+              "p95": 22.6,
+              "p99": 22.6,
+              "max": 22.6
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 4
+          },
+          "worst": 83.37,
+          "fps": {
+            "current": null,
+            "rolling": 26
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": 167324,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 234,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 22.1
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 6,
+              "p50": 33.3,
+              "p95": 100,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 28.3,
+              "p95": 32.9,
+              "p99": 32.9,
+              "max": 32.9
+            },
+            "render": {
+              "n": 4,
+              "p50": 12.3,
+              "p95": 26.1,
+              "p99": 26.1,
+              "max": 26.1
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 43.1,
+              "p95": 43.1,
+              "p99": 43.1,
+              "max": 43.1
+            },
+            "refill": {
+              "n": 1,
+              "p50": 44.5,
+              "p95": 44.5,
+              "p99": 44.5,
+              "max": 44.5
+            }
+          },
+          "thresholds": {
+            "20": 6,
+            "50": 2,
+            "16.7": 6,
+            "33.3": 3
+          },
+          "worst": 100,
+          "fps": {
+            "current": null,
+            "rolling": 19
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": 164112,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 305,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 43.1
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "invalid/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 79,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 6,
+            "33.3": 1
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 156960,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 79,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 38,
+            "33.3": 1
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 123608,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 33.33,
+              "max": 33.33
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 38,
+            "33.3": 1
+          },
+          "worst": 33.33,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": -661748,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 2.5,
+              "p99": 2.5,
+              "max": 2.5
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 31,
+            "33.3": 0
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": -816452,
+          "worker": [],
+          "accepted": 0
+        }
+      ],
+      "single/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 100.04,
+              "p99": 100.04,
+              "max": 100.04
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 27.2,
+              "p95": 27.2,
+              "p99": 27.2,
+              "max": 27.2
+            },
+            "render": {
+              "n": 1,
+              "p50": 23.5,
+              "p95": 23.5,
+              "p99": 23.5,
+              "max": 23.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 2,
+            "33.3": 2
+          },
+          "worst": 100.04,
+          "fps": {
+            "current": null,
+            "rolling": 34
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 155200,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 66.61,
+              "p99": 66.61,
+              "max": 66.61
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 23.2,
+              "p95": 23.2,
+              "p99": 23.2,
+              "max": 23.2
+            },
+            "render": {
+              "n": 1,
+              "p50": 22.2,
+              "p95": 22.2,
+              "p99": 22.2,
+              "max": 22.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 2
+          },
+          "worst": 66.61,
+          "fps": {
+            "current": null,
+            "rolling": 40
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 124556,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 83.34,
+              "p99": 83.34,
+              "max": 83.34
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 25.8,
+              "p95": 25.8,
+              "p99": 25.8,
+              "max": 25.8
+            },
+            "render": {
+              "n": 1,
+              "p50": 23.9,
+              "p95": 23.9,
+              "p99": 23.9,
+              "max": 23.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 2
+          },
+          "worst": 83.34,
+          "fps": {
+            "current": null,
+            "rolling": 37
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 139280,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 33.3,
+              "p95": 66.7,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 4.9,
+              "p95": 4.9,
+              "p99": 4.9,
+              "max": 4.9
+            },
+            "render": {
+              "n": 1,
+              "p50": 3.2,
+              "p95": 3.2,
+              "p99": 3.2,
+              "max": 3.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 2
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": null,
+            "rolling": 27
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 131848,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cross/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 33.3,
+              "p95": 133.3,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 42.2,
+              "p95": 42.2,
+              "p99": 42.2,
+              "max": 42.2
+            },
+            "render": {
+              "n": 1,
+              "p50": 41.4,
+              "p95": 41.4,
+              "p99": 41.4,
+              "max": 41.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": null,
+            "rolling": 18
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": 163272,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 5,
+              "p50": 33.4,
+              "p95": 116.7,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 49.9,
+              "p95": 49.9,
+              "p99": 49.9,
+              "max": 49.9
+            },
+            "render": {
+              "n": 1,
+              "p50": 47.7,
+              "p95": 47.7,
+              "p99": 47.7,
+              "max": 47.7
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": null,
+            "rolling": 21
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": 141768,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 7.4,
+              "p95": 7.4,
+              "p99": 7.4,
+              "max": 7.4
+            },
+            "render": {
+              "n": 1,
+              "p50": 7.3,
+              "p95": 7.3,
+              "p99": 7.3,
+              "max": 7.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 0,
+            "16.7": 7,
+            "33.3": 0
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": null,
+            "rolling": 44
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": -206608,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 33.3,
+              "p95": 66.6,
+              "p99": 66.6,
+              "max": 66.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            },
+            "placement": {
+              "n": 1,
+              "p50": 25.7,
+              "p95": 25.7,
+              "p99": 25.7,
+              "max": 25.7
+            },
+            "render": {
+              "n": 1,
+              "p50": 23.9,
+              "p95": 23.9,
+              "p99": 23.9,
+              "max": 23.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 4
+          },
+          "worst": 66.6,
+          "fps": {
+            "current": null,
+            "rolling": 32
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": -189860,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "all/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 66.6,
+              "p95": 199.9,
+              "p99": 199.9,
+              "max": 199.9
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 115.6,
+              "p95": 115.6,
+              "p99": 115.6,
+              "max": 115.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 114.5,
+              "p95": 114.5,
+              "p99": 114.5,
+              "max": 114.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 3,
+            "16.7": 4,
+            "33.3": 4
+          },
+          "worst": 199.9,
+          "fps": {
+            "current": null,
+            "rolling": 11
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 149460,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 33.2,
+              "p95": 133.3,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 1.2,
+              "p99": 1.2,
+              "max": 1.2
+            },
+            "placement": {
+              "n": 1,
+              "p50": 72.9,
+              "p95": 72.9,
+              "p99": 72.9,
+              "max": 72.9
+            },
+            "render": {
+              "n": 1,
+              "p50": 71.4,
+              "p95": 71.4,
+              "p99": 71.4,
+              "max": 71.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 2
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": null,
+            "rolling": 17
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 153292,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 49.9,
+              "p95": 116.7,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 65.8,
+              "p95": 65.8,
+              "p99": 65.8,
+              "max": 65.8
+            },
+            "render": {
+              "n": 1,
+              "p50": 62,
+              "p95": 62,
+              "p99": 62,
+              "max": 62
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": null,
+            "rolling": 17
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 160480,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 3,
+              "p50": 50,
+              "p95": 166.6,
+              "p99": 166.6,
+              "max": 166.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 91.4,
+              "p95": 91.4,
+              "p99": 91.4,
+              "max": 91.4
+            },
+            "render": {
+              "n": 1,
+              "p50": 91,
+              "p95": 91,
+              "p99": 91,
+              "max": 91
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 3
+          },
+          "worst": 166.6,
+          "fps": {
+            "current": null,
+            "rolling": 11
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 158756,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cold/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 27,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 83.33,
+              "max": 83.33
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 16.5,
+              "p95": 17.3,
+              "p99": 17.3,
+              "max": 17.3
+            },
+            "render": {
+              "n": 4,
+              "p50": 9,
+              "p95": 15.5,
+              "p99": 15.5,
+              "max": 15.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 127.5,
+              "p95": 127.5,
+              "p99": 127.5,
+              "max": 127.5
+            },
+            "refill": {
+              "n": 1,
+              "p50": 129.9,
+              "p95": 129.9,
+              "p99": 129.9,
+              "max": 129.9
+            }
+          },
+          "thresholds": {
+            "20": 7,
+            "50": 1,
+            "16.7": 17,
+            "33.3": 4
+          },
+          "worst": 83.33,
+          "fps": {
+            "current": 40,
+            "rolling": 42
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 187376,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 584,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 127.5
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 28,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 66.63,
+              "max": 66.63
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 17.5,
+              "p95": 18.7,
+              "p99": 18.7,
+              "max": 18.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.8,
+              "p95": 17.2,
+              "p99": 17.2,
+              "max": 17.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 117.3,
+              "p95": 117.3,
+              "p99": 117.3,
+              "max": 117.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 119.8,
+              "p95": 119.8,
+              "p99": 119.8,
+              "max": 119.8
+            }
+          },
+          "thresholds": {
+            "20": 6,
+            "50": 1,
+            "16.7": 15,
+            "33.3": 4
+          },
+          "worst": 66.63,
+          "fps": {
+            "current": 44,
+            "rolling": 45
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 161116,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 553,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 117.3
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.4,
+              "p99": 0.4,
+              "max": 0.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 16.2,
+              "p95": 16.3,
+              "p99": 16.3,
+              "max": 16.3
+            },
+            "render": {
+              "n": 4,
+              "p50": 4.7,
+              "p95": 15.3,
+              "p99": 15.3,
+              "max": 15.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 202.3,
+              "p95": 202.3,
+              "p99": 202.3,
+              "max": 202.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 210,
+              "p95": 210,
+              "p99": 210,
+              "max": 210
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 13,
+            "33.3": 4
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 43,
+            "rolling": 46
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 191808,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 624,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 202.3
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 27,
+              "p50": 16.7,
+              "p95": 50.1,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 3,
+              "p50": 18.8,
+              "p95": 21.7,
+              "p99": 21.7,
+              "max": 21.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 10.2,
+              "p95": 18,
+              "p99": 18,
+              "max": 18
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 159.4,
+              "p95": 159.4,
+              "p99": 159.4,
+              "max": 159.4
+            },
+            "refill": {
+              "n": 1,
+              "p50": 163.5,
+              "p95": 163.5,
+              "p99": 163.5,
+              "max": 163.5
+            }
+          },
+          "thresholds": {
+            "20": 7,
+            "50": 2,
+            "16.7": 15,
+            "33.3": 6
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 41,
+            "rolling": 44
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 148196,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 590,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 159.4
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "warm/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 29,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 3,
+              "p50": 15.1,
+              "p95": 21.4,
+              "p99": 21.4,
+              "max": 21.4
+            },
+            "render": {
+              "n": 4,
+              "p50": 11.8,
+              "p95": 20.1,
+              "p99": 20.1,
+              "max": 20.1
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 30.9,
+              "p95": 30.9,
+              "p99": 30.9,
+              "max": 30.9
+            },
+            "refill": {
+              "n": 1,
+              "p50": 36.1,
+              "p95": 36.1,
+              "p99": 36.1,
+              "max": 36.1
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 16,
+            "33.3": 1
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 49,
+            "rolling": 50
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 164032,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 443,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 30.9
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 49.9,
+              "max": 49.9
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 10.4,
+              "p95": 26.5,
+              "p99": 26.5,
+              "max": 26.5
+            },
+            "render": {
+              "n": 4,
+              "p50": 7.5,
+              "p95": 25.4,
+              "p99": 25.4,
+              "max": 25.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 20,
+              "p95": 20,
+              "p99": 20,
+              "max": 20
+            },
+            "refill": {
+              "n": 1,
+              "p50": 23.2,
+              "p95": 23.2,
+              "p99": 23.2,
+              "max": 23.2
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 0,
+            "16.7": 18,
+            "33.3": 2
+          },
+          "worst": 49.9,
+          "fps": {
+            "current": 54,
+            "rolling": 53
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 191580,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 427,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 20
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 31,
+              "p50": 16.7,
+              "p95": 33.2,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 16.3,
+              "p95": 19.3,
+              "p99": 19.3,
+              "max": 19.3
+            },
+            "render": {
+              "n": 4,
+              "p50": 11.1,
+              "p95": 18.2,
+              "p99": 18.2,
+              "max": 18.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 28.2,
+              "p95": 28.2,
+              "p99": 28.2,
+              "max": 28.2
+            },
+            "refill": {
+              "n": 1,
+              "p50": 31.4,
+              "p95": 31.4,
+              "p99": 31.4,
+              "max": 31.4
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 13,
+            "33.3": 1
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 52,
+            "rolling": 53
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 165872,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 441,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 28.2
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 29,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 50.1,
+              "max": 50.1
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 3,
+              "p50": 18,
+              "p95": 24,
+              "p99": 24,
+              "max": 24
+            },
+            "render": {
+              "n": 4,
+              "p50": 13.6,
+              "p95": 20.9,
+              "p99": 20.9,
+              "max": 20.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 28.4,
+              "p95": 28.4,
+              "p99": 28.4,
+              "max": 28.4
+            },
+            "refill": {
+              "n": 1,
+              "p50": 31.6,
+              "p95": 31.6,
+              "p99": 31.6,
+              "max": 31.6
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 13,
+            "33.3": 3
+          },
+          "worst": 50.1,
+          "fps": {
+            "current": 49,
+            "rolling": 50
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": -330228,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 446,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 28.4
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ]
+    },
+    "rc8-canvas": {
+      "textured/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.1,
+              "p95": 18.4,
+              "p99": 21,
+              "max": 21
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.8,
+              "p95": 4.1,
+              "p99": 17.2,
+              "max": 17.2
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.5,
+              "p95": 1.5,
+              "p99": 1.5,
+              "max": 1.5
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.5,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            }
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 35,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 604796,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 17,
+              "p99": 40.8,
+              "max": 40.8
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 3.2,
+              "p99": 51.1,
+              "max": 51.1
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.6,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 48,
+            "33.3": 1
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": 60,
+            "rolling": 56
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": -350000,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.5,
+              "p95": 19.8,
+              "p99": 30.3,
+              "max": 30.3
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 3.5,
+              "p99": 31.6,
+              "max": 31.6
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 1.3,
+              "p99": 1.3,
+              "max": 1.3
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 0,
+            "16.7": 29,
+            "33.3": 1
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 365372,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 99.9,
+              "max": 99.9
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 16.8,
+              "p99": 82.6,
+              "max": 82.6
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 3.4,
+              "p99": 12.2,
+              "max": 12.2
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.3,
+              "p95": 2.3,
+              "p99": 2.3,
+              "max": 2.3
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.8,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 20,
+            "33.3": 1
+          },
+          "worst": 99.9,
+          "fps": {
+            "current": 60,
+            "rolling": 57
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 379352,
+          "worker": []
+        }
+      ],
+      "rapid/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 15,
+              "p50": 16.7,
+              "p95": 83.34,
+              "p99": 83.34,
+              "max": 83.34
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1.4,
+              "p99": 1.4,
+              "max": 1.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 13.5,
+              "p95": 21.7,
+              "p99": 21.7,
+              "max": 21.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 10.8,
+              "p95": 16.9,
+              "p99": 16.9,
+              "max": 16.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 121.9,
+              "p95": 121.9,
+              "p99": 121.9,
+              "max": 121.9
+            },
+            "refill": {
+              "n": 1,
+              "p50": 124.1,
+              "p95": 124.1,
+              "p99": 124.1,
+              "max": 124.1
+            },
+            "canvasPaint": {
+              "n": 16,
+              "p50": 0.6,
+              "p95": 3.6,
+              "p99": 3.6,
+              "max": 3.6
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 9,
+            "33.3": 3
+          },
+          "worst": 83.34,
+          "fps": {
+            "current": null,
+            "rolling": 36
+          },
+          "particles": 14,
+          "surfaceBytes": 1402924,
+          "heapDelta": -2572108,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 359,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 121.9
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 99.94,
+              "p99": 99.94,
+              "max": 99.94
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 14,
+              "p95": 16.2,
+              "p99": 16.2,
+              "max": 16.2
+            },
+            "render": {
+              "n": 4,
+              "p50": 10.7,
+              "p95": 14.3,
+              "p99": 14.3,
+              "max": 14.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 32.1,
+              "p95": 32.1,
+              "p99": 32.1,
+              "max": 32.1
+            },
+            "refill": {
+              "n": 1,
+              "p50": 35.5,
+              "p95": 35.5,
+              "p99": 35.5,
+              "max": 35.5
+            },
+            "canvasPaint": {
+              "n": 9,
+              "p50": 0.8,
+              "p95": 1.5,
+              "p99": 1.5,
+              "max": 1.5
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 3
+          },
+          "worst": 99.94,
+          "fps": {
+            "current": null,
+            "rolling": 28
+          },
+          "particles": 14,
+          "surfaceBytes": 1402924,
+          "heapDelta": -294884,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 266,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 32.1
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 33.3,
+              "p95": 116.68,
+              "p99": 116.68,
+              "max": 116.68
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "placement": {
+              "n": 3,
+              "p50": 14.7,
+              "p95": 33.2,
+              "p99": 33.2,
+              "max": 33.2
+            },
+            "render": {
+              "n": 4,
+              "p50": 11.6,
+              "p95": 32.3,
+              "p99": 32.3,
+              "max": 32.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 44.3,
+              "p95": 44.3,
+              "p99": 44.3,
+              "max": 44.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 45.7,
+              "p95": 45.7,
+              "p99": 45.7,
+              "max": 45.7
+            },
+            "canvasPaint": {
+              "n": 8,
+              "p50": 0.3,
+              "p95": 3,
+              "p99": 3,
+              "max": 3
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 2,
+            "16.7": 6,
+            "33.3": 3
+          },
+          "worst": 116.68,
+          "fps": {
+            "current": null,
+            "rolling": 21
+          },
+          "particles": 14,
+          "surfaceBytes": 1402924,
+          "heapDelta": 13708,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 303,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 44.3
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 10,
+              "p50": 16.7,
+              "p95": 83.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 4.3,
+              "p99": 4.3,
+              "max": 4.3
+            },
+            "placement": {
+              "n": 3,
+              "p50": 13.2,
+              "p95": 17,
+              "p99": 17,
+              "max": 17
+            },
+            "render": {
+              "n": 4,
+              "p50": 10.5,
+              "p95": 11.5,
+              "p99": 11.5,
+              "max": 11.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 21.4,
+              "p95": 21.4,
+              "p99": 21.4,
+              "max": 21.4
+            },
+            "refill": {
+              "n": 1,
+              "p50": 21.6,
+              "p95": 21.6,
+              "p99": 21.6,
+              "max": 21.6
+            },
+            "canvasPaint": {
+              "n": 11,
+              "p50": 1,
+              "p95": 1.5,
+              "p99": 1.5,
+              "max": 1.5
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 2,
+            "16.7": 6,
+            "33.3": 4
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": null,
+            "rolling": 30
+          },
+          "particles": 14,
+          "surfaceBytes": 1402924,
+          "heapDelta": 295760,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 282,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 21.4
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "invalid/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 1,
+              "p50": 0.7,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "canvasPreview": {
+              "n": 1,
+              "p50": 0.5,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 10,
+            "33.3": 1
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 201312,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 75,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 2.1,
+              "p99": 2.1,
+              "max": 2.1
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 1,
+              "p50": 0.7,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "canvasPreview": {
+              "n": 1,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 20,
+            "33.3": 2
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 60,
+            "rolling": 56
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 155120,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 50.04,
+              "max": 50.04
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 1,
+              "p50": 0.7,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "canvasPreview": {
+              "n": 1,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 17,
+            "33.3": 1
+          },
+          "worst": 50.04,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 148164,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 50,
+              "max": 50
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 1,
+              "p50": 1.3,
+              "p95": 1.3,
+              "p99": 1.3,
+              "max": 1.3
+            },
+            "canvasPreview": {
+              "n": 1,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 7,
+            "33.3": 1
+          },
+          "worst": 50,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 1402924,
+          "heapDelta": 170000,
+          "worker": [],
+          "accepted": 0
+        }
+      ],
+      "single/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 10,
+              "p50": 16.7,
+              "p95": 66.64,
+              "p99": 66.64,
+              "max": 66.64
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.3,
+              "p99": 0.3,
+              "max": 0.3
+            },
+            "placement": {
+              "n": 1,
+              "p50": 9.6,
+              "p95": 9.6,
+              "p99": 9.6,
+              "max": 9.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 8.9,
+              "p95": 8.9,
+              "p99": 8.9,
+              "max": 8.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 11,
+              "p50": 0.7,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 2,
+            "33.3": 1
+          },
+          "worst": 66.64,
+          "fps": {
+            "current": null,
+            "rolling": 46
+          },
+          "particles": 8,
+          "surfaceBytes": 1402924,
+          "heapDelta": 230412,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 83.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 12.6,
+              "p95": 12.6,
+              "p99": 12.6,
+              "max": 12.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 11.9,
+              "p95": 11.9,
+              "p99": 11.9,
+              "max": 11.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 10,
+              "p50": 0.6,
+              "p95": 1.4,
+              "p99": 1.4,
+              "max": 1.4
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 1
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": null,
+            "rolling": 42
+          },
+          "particles": 8,
+          "surfaceBytes": 1402924,
+          "heapDelta": 194032,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 100.04,
+              "p99": 100.04,
+              "max": 100.04
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            },
+            "placement": {
+              "n": 1,
+              "p50": 23.3,
+              "p95": 23.3,
+              "p99": 23.3,
+              "max": 23.3
+            },
+            "render": {
+              "n": 1,
+              "p50": 22,
+              "p95": 22,
+              "p99": 22,
+              "max": 22
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 9,
+              "p50": 0.9,
+              "p95": 3.3,
+              "p99": 3.3,
+              "max": 3.3
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 100.04,
+          "fps": {
+            "current": null,
+            "rolling": 34
+          },
+          "particles": 8,
+          "surfaceBytes": 1402924,
+          "heapDelta": 186272,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 66.61,
+              "p99": 66.61,
+              "max": 66.61
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 10.3,
+              "p95": 10.3,
+              "p99": 10.3,
+              "max": 10.3
+            },
+            "render": {
+              "n": 1,
+              "p50": 10.2,
+              "p95": 10.2,
+              "p99": 10.2,
+              "max": 10.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 10,
+              "p50": 0.7,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 2,
+            "33.3": 1
+          },
+          "worst": 66.61,
+          "fps": {
+            "current": null,
+            "rolling": 45
+          },
+          "particles": 8,
+          "surfaceBytes": 1402924,
+          "heapDelta": 180100,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cross/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 33.3,
+              "p95": 83.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0.1,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 1,
+              "p50": 18.6,
+              "p95": 18.6,
+              "p99": 18.6,
+              "max": 18.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 16.5,
+              "p95": 16.5,
+              "p99": 16.5,
+              "max": 16.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 8,
+              "p50": 0.1,
+              "p95": 1.5,
+              "p99": 1.5,
+              "max": 1.5
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 6,
+            "33.3": 4
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": null,
+            "rolling": 28
+          },
+          "particles": 11,
+          "surfaceBytes": 1402924,
+          "heapDelta": -587944,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 16.7,
+              "p95": 266.6,
+              "p99": 266.6,
+              "max": 266.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 1.8,
+              "p99": 1.8,
+              "max": 1.8
+            },
+            "placement": {
+              "n": 1,
+              "p50": 37.1,
+              "p95": 37.1,
+              "p99": 37.1,
+              "max": 37.1
+            },
+            "render": {
+              "n": 1,
+              "p50": 25.6,
+              "p95": 25.6,
+              "p99": 25.6,
+              "max": 25.6
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 8,
+              "p50": 0.2,
+              "p95": 2,
+              "p99": 2,
+              "max": 2
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 266.6,
+          "fps": {
+            "current": null,
+            "rolling": 18
+          },
+          "particles": 11,
+          "surfaceBytes": 1402924,
+          "heapDelta": 196292,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 5,
+              "p50": 33.3,
+              "p95": 166.64,
+              "p99": 166.64,
+              "max": 166.64
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.3,
+              "p99": 0.3,
+              "max": 0.3
+            },
+            "placement": {
+              "n": 1,
+              "p50": 30.3,
+              "p95": 30.3,
+              "p99": 30.3,
+              "max": 30.3
+            },
+            "render": {
+              "n": 1,
+              "p50": 25.8,
+              "p95": 25.8,
+              "p99": 25.8,
+              "max": 25.8
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 6,
+              "p50": 0.3,
+              "p95": 8.1,
+              "p99": 8.1,
+              "max": 8.1
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.3,
+              "p99": 0.3,
+              "max": 0.3
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 2
+          },
+          "worst": 166.64,
+          "fps": {
+            "current": null,
+            "rolling": 19
+          },
+          "particles": 11,
+          "surfaceBytes": 1402924,
+          "heapDelta": 233416,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 83.23,
+              "p99": 83.23,
+              "max": 83.23
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 12.9,
+              "p95": 12.9,
+              "p99": 12.9,
+              "max": 12.9
+            },
+            "render": {
+              "n": 1,
+              "p50": 11.7,
+              "p95": 11.7,
+              "p99": 11.7,
+              "max": 11.7
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 9,
+              "p50": 0.5,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 83.23,
+          "fps": {
+            "current": null,
+            "rolling": 37
+          },
+          "particles": 11,
+          "surfaceBytes": 1402924,
+          "heapDelta": 198324,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "all/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 33.3,
+              "p95": 116.7,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 12.4,
+              "p95": 12.4,
+              "p99": 12.4,
+              "max": 12.4
+            },
+            "render": {
+              "n": 1,
+              "p50": 11.8,
+              "p95": 11.8,
+              "p99": 11.8,
+              "max": 11.8
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 5,
+              "p50": 0.2,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 2,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": null,
+            "rolling": 17
+          },
+          "particles": 18,
+          "surfaceBytes": 1402924,
+          "heapDelta": 203624,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 5,
+              "p50": 33.3,
+              "p95": 83.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 1,
+              "p50": 17.5,
+              "p95": 17.5,
+              "p99": 17.5,
+              "max": 17.5
+            },
+            "render": {
+              "n": 1,
+              "p50": 15.6,
+              "p95": 15.6,
+              "p99": 15.6,
+              "max": 15.6
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 6,
+              "p50": 0.3,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 2,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": null,
+            "rolling": 23
+          },
+          "particles": 18,
+          "surfaceBytes": 1402924,
+          "heapDelta": 203244,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 33.3,
+              "p95": 133.3,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "placement": {
+              "n": 1,
+              "p50": 24.9,
+              "p95": 24.9,
+              "p99": 24.9,
+              "max": 24.9
+            },
+            "render": {
+              "n": 1,
+              "p50": 24.3,
+              "p95": 24.3,
+              "p99": 24.3,
+              "max": 24.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 5,
+              "p50": 0.9,
+              "p95": 2.1,
+              "p99": 2.1,
+              "max": 2.1
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 2,
+            "16.7": 4,
+            "33.3": 2
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": null,
+            "rolling": 15
+          },
+          "particles": 18,
+          "surfaceBytes": 1402924,
+          "heapDelta": 190784,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 6,
+              "p50": 33.4,
+              "p95": 99.9,
+              "p99": 99.9,
+              "max": 99.9
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "placement": {
+              "n": 1,
+              "p50": 20.7,
+              "p95": 20.7,
+              "p99": 20.7,
+              "max": 20.7
+            },
+            "render": {
+              "n": 1,
+              "p50": 19.2,
+              "p95": 19.2,
+              "p99": 19.2,
+              "max": 19.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 7,
+              "p50": 0.2,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "canvasPreview": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 4
+          },
+          "worst": 99.9,
+          "fps": {
+            "current": null,
+            "rolling": 23
+          },
+          "particles": 18,
+          "surfaceBytes": 1402924,
+          "heapDelta": 221904,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cold/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 27,
+              "p50": 16.7,
+              "p95": 66.7,
+              "p99": 199.93,
+              "max": 199.93
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "placement": {
+              "n": 3,
+              "p50": 20.8,
+              "p95": 22.3,
+              "p99": 22.3,
+              "max": 22.3
+            },
+            "render": {
+              "n": 4,
+              "p50": 15.1,
+              "p95": 22.1,
+              "p99": 22.1,
+              "max": 22.1
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 128,
+              "p95": 128,
+              "p99": 128,
+              "max": 128
+            },
+            "refill": {
+              "n": 1,
+              "p50": 129.8,
+              "p95": 129.8,
+              "p99": 129.8,
+              "max": 129.8
+            },
+            "canvasPaint": {
+              "n": 28,
+              "p50": 0.6,
+              "p95": 3.2,
+              "p99": 5.7,
+              "max": 5.7
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 3,
+            "16.7": 10,
+            "33.3": 4
+          },
+          "worst": 199.93,
+          "fps": {
+            "current": 31,
+            "rolling": 36
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 359092,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 644,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 128
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 27,
+              "p50": 16.7,
+              "p95": 66.6,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 3,
+              "p50": 11.9,
+              "p95": 15.4,
+              "p99": 15.4,
+              "max": 15.4
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.8,
+              "p95": 12.9,
+              "p99": 12.9,
+              "max": 12.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 109.2,
+              "p95": 109.2,
+              "p99": 109.2,
+              "max": 109.2
+            },
+            "refill": {
+              "n": 1,
+              "p50": 111.6,
+              "p95": 111.6,
+              "p99": 111.6,
+              "max": 111.6
+            },
+            "canvasPaint": {
+              "n": 28,
+              "p50": 0.1,
+              "p95": 1.7,
+              "p99": 2.3,
+              "max": 2.3
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.4,
+              "p99": 0.4,
+              "max": 0.4
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 2,
+            "16.7": 12,
+            "33.3": 5
+          },
+          "worst": 100,
+          "fps": {
+            "current": 39,
+            "rolling": 42
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 314548,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 588,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 109.2
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 26,
+              "p50": 16.7,
+              "p95": 83.4,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1.4,
+              "p99": 1.4,
+              "max": 1.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 16.9,
+              "p95": 17.8,
+              "p99": 17.8,
+              "max": 17.8
+            },
+            "render": {
+              "n": 4,
+              "p50": 13.7,
+              "p95": 15.2,
+              "p99": 15.2,
+              "max": 15.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 126.7,
+              "p95": 126.7,
+              "p99": 126.7,
+              "max": 126.7
+            },
+            "refill": {
+              "n": 1,
+              "p50": 127.8,
+              "p95": 127.8,
+              "p99": 127.8,
+              "max": 127.8
+            },
+            "canvasPaint": {
+              "n": 27,
+              "p50": 0.2,
+              "p95": 1.2,
+              "p99": 2.2,
+              "max": 2.2
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 1.3,
+              "p99": 1.3,
+              "max": 1.3
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 3,
+            "16.7": 10,
+            "33.3": 3
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": 35,
+            "rolling": 38
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 345512,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 645,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 126.7
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "placement": {
+              "n": 3,
+              "p50": 12.4,
+              "p95": 13.1,
+              "p99": 13.1,
+              "max": 13.1
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.7,
+              "p95": 12,
+              "p99": 12,
+              "max": 12
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 100,
+              "p95": 100,
+              "p99": 100,
+              "max": 100
+            },
+            "refill": {
+              "n": 1,
+              "p50": 102.4,
+              "p95": 102.4,
+              "p99": 102.4,
+              "max": 102.4
+            },
+            "canvasPaint": {
+              "n": 31,
+              "p50": 0.5,
+              "p95": 1.3,
+              "p99": 1.4,
+              "max": 1.4
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 12,
+            "33.3": 3
+          },
+          "worst": 100,
+          "fps": {
+            "current": 45,
+            "rolling": 47
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": -24304,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 563,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 100
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "warm/light": [
+        {
+          "timing": {
+            "frame": {
+              "n": 28,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.4,
+              "p99": 0.4,
+              "max": 0.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 12.1,
+              "p95": 13.8,
+              "p99": 13.8,
+              "max": 13.8
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.2,
+              "p95": 12.2,
+              "p99": 12.2,
+              "max": 12.2
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 20.7,
+              "p95": 20.7,
+              "p99": 20.7,
+              "max": 20.7
+            },
+            "refill": {
+              "n": 1,
+              "p50": 24,
+              "p95": 24,
+              "p99": 24,
+              "max": 24
+            },
+            "canvasPaint": {
+              "n": 29,
+              "p50": 0.3,
+              "p95": 1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.3,
+              "p99": 0.3,
+              "max": 0.3
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 1,
+            "16.7": 14,
+            "33.3": 5
+          },
+          "worst": 100,
+          "fps": {
+            "current": 40,
+            "rolling": 43
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 323236,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 486,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 20.7
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 27,
+              "p50": 16.7,
+              "p95": 83.3,
+              "p99": 100,
+              "max": 100
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 14.9,
+              "p95": 15.7,
+              "p99": 15.7,
+              "max": 15.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 12,
+              "p95": 14.4,
+              "p99": 14.4,
+              "max": 14.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 24.5,
+              "p95": 24.5,
+              "p99": 24.5,
+              "max": 24.5
+            },
+            "refill": {
+              "n": 1,
+              "p50": 25.6,
+              "p95": 25.6,
+              "p99": 25.6,
+              "max": 25.6
+            },
+            "canvasPaint": {
+              "n": 28,
+              "p50": 0.5,
+              "p95": 1.1,
+              "p99": 1.6,
+              "max": 1.6
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0.1,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 3,
+            "16.7": 11,
+            "33.3": 4
+          },
+          "worst": 100,
+          "fps": {
+            "current": 38,
+            "rolling": 40
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": -500632,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 519,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 24.5
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 26,
+              "p50": 16.7,
+              "p95": 83.4,
+              "p99": 116.6,
+              "max": 116.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "placement": {
+              "n": 3,
+              "p50": 17.7,
+              "p95": 19.7,
+              "p99": 19.7,
+              "max": 19.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 3.7,
+              "p95": 17.9,
+              "p99": 17.9,
+              "max": 17.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 25.7,
+              "p95": 25.7,
+              "p99": 25.7,
+              "max": 25.7
+            },
+            "refill": {
+              "n": 1,
+              "p50": 27.6,
+              "p95": 27.6,
+              "p99": 27.6,
+              "max": 27.6
+            },
+            "canvasPaint": {
+              "n": 27,
+              "p50": 0.4,
+              "p95": 2.1,
+              "p99": 2.5,
+              "max": 2.5
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            }
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 3,
+            "16.7": 10,
+            "33.3": 5
+          },
+          "worst": 116.6,
+          "fps": {
+            "current": 34,
+            "rolling": 36
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 327804,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 544,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 25.7
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 29,
+              "p50": 16.7,
+              "p95": 66.6,
+              "p99": 83.37,
+              "max": 83.37
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 11.9,
+              "p95": 16,
+              "p99": 16,
+              "max": 16
+            },
+            "render": {
+              "n": 4,
+              "p50": 10,
+              "p95": 14.5,
+              "p99": 14.5,
+              "max": 14.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 25.4,
+              "p95": 25.4,
+              "p99": 25.4,
+              "max": 25.4
+            },
+            "refill": {
+              "n": 1,
+              "p50": 26.5,
+              "p95": 26.5,
+              "p99": 26.5,
+              "max": 26.5
+            },
+            "canvasPaint": {
+              "n": 30,
+              "p50": 0.1,
+              "p95": 1.5,
+              "p99": 1.9,
+              "max": 1.9
+            },
+            "canvasPreview": {
+              "n": 6,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 2,
+            "16.7": 8,
+            "33.3": 4
+          },
+          "worst": 83.37,
+          "fps": {
+            "current": 43,
+            "rolling": 45
+          },
+          "particles": 6,
+          "surfaceBytes": 1402924,
+          "heapDelta": 316908,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 509,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 25.4
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "textured/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 300,
+              "max": 300
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.4,
+              "p95": 16.6,
+              "p99": 18.8,
+              "max": 18.8
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.8,
+              "p95": 3.2,
+              "p99": 16,
+              "max": 16
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.5,
+              "p95": 1.6,
+              "p99": 1.6,
+              "max": 1.6
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 32,
+            "33.3": 1
+          },
+          "worst": 300,
+          "fps": {
+            "current": 60,
+            "rolling": 50
+          },
+          "particles": 0,
+          "surfaceBytes": 3163452,
+          "heapDelta": 473616,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 84,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.5,
+              "p95": 19.5,
+              "p99": 37.8,
+              "max": 37.8
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.8,
+              "p95": 2.8,
+              "p99": 16.6,
+              "max": 16.6
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.4,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            }
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 21,
+            "33.3": 1
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": 52,
+            "rolling": 57
+          },
+          "particles": 0,
+          "surfaceBytes": 3163452,
+          "heapDelta": 425240,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 16.7,
+              "p99": 18.8,
+              "max": 18.8
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.6,
+              "p95": 3.1,
+              "p99": 11.1,
+              "max": 11.1
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.2,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 26,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 3163452,
+          "heapDelta": -742680,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 133.4,
+              "max": 133.4
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.8,
+              "p95": 17.4,
+              "p99": 68.3,
+              "max": 68.3
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 2.6,
+              "p99": 12.4,
+              "max": 12.4
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 2.3,
+              "p99": 2.3,
+              "max": 2.3
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 7,
+            "33.3": 2
+          },
+          "worst": 133.4,
+          "fps": {
+            "current": 47,
+            "rolling": 54
+          },
+          "particles": 0,
+          "surfaceBytes": 3163452,
+          "heapDelta": -414540,
+          "worker": []
+        }
+      ],
+      "textured/high": [
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 166.6,
+              "max": 166.6
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.8,
+              "p95": 18.4,
+              "p99": 196.6,
+              "max": 196.6
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.8,
+              "p95": 2.4,
+              "p99": 24,
+              "max": 24
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.4,
+              "p95": 9.7,
+              "p99": 9.7,
+              "max": 9.7
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 1.4,
+              "p99": 1.4,
+              "max": 1.4
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 2,
+            "16.7": 35,
+            "33.3": 2
+          },
+          "worst": 166.6,
+          "fps": {
+            "current": 60,
+            "rolling": 50
+          },
+          "particles": 0,
+          "surfaceBytes": 5610080,
+          "heapDelta": -367852,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 84,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 99.9,
+              "max": 99.9
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 17.2,
+              "p99": 58.2,
+              "max": 58.2
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.8,
+              "p95": 3.4,
+              "p99": 20.9,
+              "max": 20.9
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 1.8,
+              "p99": 1.8,
+              "max": 1.8
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.9,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 28,
+            "33.3": 2
+          },
+          "worst": 99.9,
+          "fps": {
+            "current": 60,
+            "rolling": 56
+          },
+          "particles": 0,
+          "surfaceBytes": 5610080,
+          "heapDelta": -370740,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 84,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 17.4,
+              "p99": 25.3,
+              "max": 25.3
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 3.3,
+              "p99": 20.4,
+              "max": 20.4
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.6,
+              "p95": 1.9,
+              "p99": 1.9,
+              "max": 1.9
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.8,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 1.9,
+              "p99": 1.9,
+              "max": 1.9
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 0,
+            "16.7": 19,
+            "33.3": 2
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 5610080,
+          "heapDelta": 368968,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 84,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.3,
+              "p95": 17,
+              "p99": 133.8,
+              "max": 133.8
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.9,
+              "p95": 3,
+              "p99": 11.5,
+              "max": 11.5
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 2,
+            "16.7": 18,
+            "33.3": 2
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": 50,
+            "rolling": 54
+          },
+          "particles": 0,
+          "surfaceBytes": 5610080,
+          "heapDelta": 334820,
+          "worker": []
+        }
+      ],
+      "textured/native": [
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 83.4,
+              "max": 83.4
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.6,
+              "p95": 21.1,
+              "p99": 116.5,
+              "max": 116.5
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.9,
+              "p95": 3.3,
+              "p99": 16.3,
+              "max": 16.3
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.8,
+              "p95": 7,
+              "p99": 7,
+              "max": 7
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0.1,
+              "p95": 5.6,
+              "p99": 5.6,
+              "max": 5.6
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 2,
+            "16.7": 36,
+            "33.3": 4
+          },
+          "worst": 83.4,
+          "fps": {
+            "current": 60,
+            "rolling": 53
+          },
+          "particles": 0,
+          "surfaceBytes": 12623440,
+          "heapDelta": 450936,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 149.9,
+              "max": 149.9
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.4,
+              "p95": 19.1,
+              "p99": 145.9,
+              "max": 145.9
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.9,
+              "p95": 3,
+              "p99": 17,
+              "max": 17
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.2,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.1,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 17,
+            "33.3": 3
+          },
+          "worst": 149.9,
+          "fps": {
+            "current": 60,
+            "rolling": 54
+          },
+          "particles": 0,
+          "surfaceBytes": 12623440,
+          "heapDelta": 424248,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 133.3,
+              "max": 133.3
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.4,
+              "p95": 17.2,
+              "p99": 143.6,
+              "max": 143.6
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.9,
+              "p95": 3.3,
+              "p99": 20.5,
+              "max": 20.5
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 3.3,
+              "p99": 3.3,
+              "max": 3.3
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            }
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 31,
+            "33.3": 3
+          },
+          "worst": 133.3,
+          "fps": {
+            "current": 58,
+            "rolling": 54
+          },
+          "particles": 0,
+          "surfaceBytes": 12623440,
+          "heapDelta": 416936,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 84,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 133.2,
+              "max": 133.2
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.7,
+              "p95": 22.8,
+              "p99": 83.9,
+              "max": 83.9
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.6,
+              "p95": 2.4,
+              "p99": 15.1,
+              "max": 15.1
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": {
+              "n": 2,
+              "p50": 0.2,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            },
+            "canvasPreview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            }
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 2,
+            "16.7": 14,
+            "33.3": 3
+          },
+          "worst": 133.2,
+          "fps": {
+            "current": 48,
+            "rolling": 53
+          },
+          "particles": 0,
+          "surfaceBytes": 12623440,
+          "heapDelta": 393552,
+          "worker": []
+        }
+      ]
+    },
+    "rc8-dom": {
+      "textured/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.9,
+              "p95": 18.3,
+              "p99": 97.5,
+              "max": 97.5
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.4,
+              "p95": 8.5,
+              "p99": 16.3,
+              "max": 16.3
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.3,
+              "p95": 1.6,
+              "p99": 1.6,
+              "max": 1.6
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 39,
+            "33.3": 2
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": 60,
+            "rolling": 55
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 379304,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 83,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.9,
+              "p95": 16.8,
+              "p99": 17.1,
+              "max": 17.1
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 7.8,
+              "p99": 10.7,
+              "max": 10.7
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0.1,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 38,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 380376,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 85,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.5,
+              "p95": 17,
+              "p99": 20.9,
+              "max": 20.9
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 9.2,
+              "p99": 24.3,
+              "max": 24.3
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 24,
+            "33.3": 1
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 60,
+            "rolling": 59
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 335024,
+          "worker": []
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 80,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": {
+              "n": 65,
+              "p50": 15.6,
+              "p95": 16.9,
+              "p99": 17.6,
+              "max": 17.6
+            },
+            "release": null,
+            "drag": {
+              "n": 65,
+              "p50": 0.7,
+              "p95": 6.9,
+              "p99": 11.4,
+              "max": 11.4
+            },
+            "preview": {
+              "n": 15,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": null,
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 22,
+            "33.3": 2
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": 60,
+            "rolling": 56
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 354548,
+          "worker": []
+        }
+      ],
+      "rapid/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 100.04,
+              "p99": 100.04,
+              "max": 100.04
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 3,
+              "p50": 16.3,
+              "p95": 41.9,
+              "p99": 41.9,
+              "max": 41.9
+            },
+            "render": {
+              "n": 4,
+              "p50": 12.1,
+              "p95": 31.4,
+              "p99": 31.4,
+              "max": 31.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 35.1,
+              "p95": 35.1,
+              "p99": 35.1,
+              "max": 35.1
+            },
+            "refill": {
+              "n": 1,
+              "p50": 36.2,
+              "p95": 36.2,
+              "p99": 36.2,
+              "max": 36.2
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 6,
+            "33.3": 3
+          },
+          "worst": 100.04,
+          "fps": {
+            "current": null,
+            "rolling": 28
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": -759604,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 247,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 35.1
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 66.67,
+              "p99": 66.67,
+              "max": 66.67
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 3,
+              "p50": 14.5,
+              "p95": 18,
+              "p99": 18,
+              "max": 18
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.8,
+              "p95": 13.3,
+              "p99": 13.3,
+              "max": 13.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 27,
+              "p95": 27,
+              "p99": 27,
+              "max": 27
+            },
+            "refill": {
+              "n": 1,
+              "p50": 29.5,
+              "p95": 29.5,
+              "p99": 29.5,
+              "max": 29.5
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 3
+          },
+          "worst": 66.67,
+          "fps": {
+            "current": null,
+            "rolling": 34
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": 235340,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 189,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 27
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 33.2,
+              "p95": 50,
+              "p99": 50,
+              "max": 50
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 13,
+              "p95": 16.6,
+              "p99": 16.6,
+              "max": 16.6
+            },
+            "render": {
+              "n": 4,
+              "p50": 9.2,
+              "p95": 15.4,
+              "p99": 15.4,
+              "max": 15.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 23.8,
+              "p95": 23.8,
+              "p99": 23.8,
+              "max": 23.8
+            },
+            "refill": {
+              "n": 1,
+              "p50": 26.1,
+              "p95": 26.1,
+              "p99": 26.1,
+              "max": 26.1
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 0,
+            "16.7": 7,
+            "33.3": 4
+          },
+          "worst": 50,
+          "fps": {
+            "current": null,
+            "rolling": 32
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": -805396,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 220,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 23.8
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 66.7,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 2.3,
+              "p99": 2.3,
+              "max": 2.3
+            },
+            "placement": {
+              "n": 3,
+              "p50": 11,
+              "p95": 17.8,
+              "p99": 17.8,
+              "max": 17.8
+            },
+            "render": {
+              "n": 4,
+              "p50": 8.2,
+              "p95": 16.4,
+              "p99": 16.4,
+              "max": 16.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 18.3,
+              "p95": 18.3,
+              "p99": 18.3,
+              "max": 18.3
+            },
+            "refill": {
+              "n": 1,
+              "p50": 20.7,
+              "p95": 20.7,
+              "p99": 20.7,
+              "max": 20.7
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 2,
+            "33.3": 2
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": null,
+            "rolling": 42
+          },
+          "particles": 13,
+          "surfaceBytes": 0,
+          "heapDelta": 249264,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 205,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 18.3
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "invalid/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 74,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 2.6,
+              "p99": 2.6,
+              "max": 2.6
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 44,
+            "33.3": 2
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": 60,
+            "rolling": 56
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 144344,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.5,
+              "p99": 0.5,
+              "max": 0.5
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 46,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 136728,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 78,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 0,
+            "50": 0,
+            "16.7": 24,
+            "33.3": 0
+          },
+          "worst": 16.8,
+          "fps": {
+            "current": 60,
+            "rolling": 60
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 141992,
+          "worker": [],
+          "accepted": 0
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 77,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 10,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 8,
+              "p50": 0,
+              "p95": 2.7,
+              "p99": 2.7,
+              "max": 2.7
+            },
+            "render": null,
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 7,
+            "33.3": 4
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": 60,
+            "rolling": 55
+          },
+          "particles": 0,
+          "surfaceBytes": 0,
+          "heapDelta": 126852,
+          "worker": [],
+          "accepted": 0
+        }
+      ],
+      "single/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 49.91,
+              "p99": 49.91,
+              "max": 49.91
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.4,
+              "p99": 0.4,
+              "max": 0.4
+            },
+            "placement": {
+              "n": 1,
+              "p50": 15.5,
+              "p95": 15.5,
+              "p99": 15.5,
+              "max": 15.5
+            },
+            "render": {
+              "n": 1,
+              "p50": 14.9,
+              "p95": 14.9,
+              "p99": 14.9,
+              "max": 14.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 5,
+            "33.3": 1
+          },
+          "worst": 49.91,
+          "fps": {
+            "current": null,
+            "rolling": 49
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 157976,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 8,
+              "p50": 16.7,
+              "p95": 66.6,
+              "p99": 66.6,
+              "max": 66.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 15.5,
+              "p95": 15.5,
+              "p99": 15.5,
+              "max": 15.5
+            },
+            "render": {
+              "n": 1,
+              "p50": 15.1,
+              "p95": 15.1,
+              "p99": 15.1,
+              "max": 15.1
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 6,
+            "33.3": 1
+          },
+          "worst": 66.6,
+          "fps": {
+            "current": null,
+            "rolling": 40
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 146576,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 16.8,
+              "p95": 83.24,
+              "p99": 83.24,
+              "max": 83.24
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 1.1,
+              "p99": 1.1,
+              "max": 1.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 21.6,
+              "p95": 21.6,
+              "p99": 21.6,
+              "max": 21.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 20.5,
+              "p95": 20.5,
+              "p99": 20.5,
+              "max": 20.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 2
+          },
+          "worst": 83.24,
+          "fps": {
+            "current": null,
+            "rolling": 32
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 156592,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 49.9,
+              "p99": 49.9,
+              "max": 49.9
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 14.4,
+              "p95": 14.4,
+              "p99": 14.4,
+              "max": 14.4
+            },
+            "render": {
+              "n": 1,
+              "p50": 13.7,
+              "p95": 13.7,
+              "p99": 13.7,
+              "max": 13.7
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 0,
+            "16.7": 3,
+            "33.3": 2
+          },
+          "worst": 49.9,
+          "fps": {
+            "current": null,
+            "rolling": 45
+          },
+          "particles": 9,
+          "surfaceBytes": 0,
+          "heapDelta": 148880,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cross/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 10,
+              "p50": 16.7,
+              "p95": 66.7,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 25.6,
+              "p95": 25.6,
+              "p99": 25.6,
+              "max": 25.6
+            },
+            "render": {
+              "n": 1,
+              "p50": 20.5,
+              "p95": 20.5,
+              "p99": 20.5,
+              "max": 20.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 1
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": null,
+            "rolling": 46
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": 204692,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 50.1,
+              "p99": 50.1,
+              "max": 50.1
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.9,
+              "p99": 0.9,
+              "max": 0.9
+            },
+            "placement": {
+              "n": 1,
+              "p50": 16.8,
+              "p95": 16.8,
+              "p99": 16.8,
+              "max": 16.8
+            },
+            "render": {
+              "n": 1,
+              "p50": 15.6,
+              "p95": 15.6,
+              "p99": 15.6,
+              "max": 15.6
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 6,
+            "33.3": 1
+          },
+          "worst": 50.1,
+          "fps": {
+            "current": null,
+            "rolling": 49
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": -425284,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 9,
+              "p50": 16.7,
+              "p95": 50.1,
+              "p99": 50.1,
+              "max": 50.1
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 21.2,
+              "p95": 21.2,
+              "p99": 21.2,
+              "max": 21.2
+            },
+            "render": {
+              "n": 1,
+              "p50": 21,
+              "p95": 21,
+              "p99": 21,
+              "max": 21
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 1
+          },
+          "worst": 50.1,
+          "fps": {
+            "current": null,
+            "rolling": 49
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": 179228,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 6,
+              "p50": 33.2,
+              "p95": 66.7,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0.1,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 22.7,
+              "p95": 22.7,
+              "p99": 22.7,
+              "max": 22.7
+            },
+            "render": {
+              "n": 1,
+              "p50": 21.5,
+              "p95": 21.5,
+              "p99": 21.5,
+              "max": 21.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": null,
+            "rolling": 30
+          },
+          "particles": 12,
+          "surfaceBytes": 0,
+          "heapDelta": 159980,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "all/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 7,
+              "p50": 33.3,
+              "p95": 83.4,
+              "p99": 83.4,
+              "max": 83.4
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 1,
+              "p50": 46.8,
+              "p95": 46.8,
+              "p99": 46.8,
+              "max": 46.8
+            },
+            "render": {
+              "n": 1,
+              "p50": 45.4,
+              "p95": 45.4,
+              "p99": 45.4,
+              "max": 45.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 5,
+            "33.3": 3
+          },
+          "worst": 83.4,
+          "fps": {
+            "current": null,
+            "rolling": 30
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 207900,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 6,
+              "p50": 33.4,
+              "p95": 83.3,
+              "p99": 83.3,
+              "max": 83.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.6,
+              "p99": 0.6,
+              "max": 0.6
+            },
+            "placement": {
+              "n": 1,
+              "p50": 45.5,
+              "p95": 45.5,
+              "p99": 45.5,
+              "max": 45.5
+            },
+            "render": {
+              "n": 1,
+              "p50": 43.9,
+              "p95": 43.9,
+              "p99": 43.9,
+              "max": 43.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 4
+          },
+          "worst": 83.3,
+          "fps": {
+            "current": null,
+            "rolling": 26
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": -50120,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 5,
+              "p50": 33.3,
+              "p95": 116.6,
+              "p99": 116.6,
+              "max": 116.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 1,
+              "p50": 56.3,
+              "p95": 56.3,
+              "p99": 56.3,
+              "max": 56.3
+            },
+            "render": {
+              "n": 1,
+              "p50": 54.9,
+              "p95": 54.9,
+              "p99": 54.9,
+              "max": 54.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 116.6,
+          "fps": {
+            "current": null,
+            "rolling": 21
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": 178936,
+          "worker": [],
+          "accepted": 1
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 4,
+              "p50": 50,
+              "p95": 116.7,
+              "p99": 116.7,
+              "max": 116.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 4,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "max": 0
+            },
+            "placement": {
+              "n": 1,
+              "p50": 57,
+              "p95": 57,
+              "p99": 57,
+              "max": 57
+            },
+            "render": {
+              "n": 1,
+              "p50": 56.9,
+              "p95": 56.9,
+              "p99": 56.9,
+              "max": 56.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": null,
+            "refill": null,
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 3,
+            "50": 1,
+            "16.7": 4,
+            "33.3": 3
+          },
+          "worst": 116.7,
+          "fps": {
+            "current": null,
+            "rolling": 17
+          },
+          "particles": 24,
+          "surfaceBytes": 0,
+          "heapDelta": -616840,
+          "worker": [],
+          "accepted": 1
+        }
+      ],
+      "cold/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 29,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 50
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 1,
+              "p99": 1,
+              "max": 1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 10.4,
+              "p95": 13.3,
+              "p99": 13.3,
+              "max": 13.3
+            },
+            "render": {
+              "n": 4,
+              "p50": 8.1,
+              "p95": 11,
+              "p99": 11,
+              "max": 11
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 98.6,
+              "p95": 98.6,
+              "p99": 98.6,
+              "max": 98.6
+            },
+            "refill": {
+              "n": 1,
+              "p50": 101.2,
+              "p95": 101.2,
+              "p99": 101.2,
+              "max": 101.2
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 0,
+            "16.7": 20,
+            "33.3": 2
+          },
+          "worst": 50,
+          "fps": {
+            "current": 51,
+            "rolling": 51
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": -703784,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 490,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 98.6
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 25,
+              "p50": 16.7,
+              "p95": 83.3,
+              "p99": 150,
+              "max": 150
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.7,
+              "p99": 0.7,
+              "max": 0.7
+            },
+            "placement": {
+              "n": 3,
+              "p50": 28.6,
+              "p95": 102,
+              "p99": 102,
+              "max": 102
+            },
+            "render": {
+              "n": 4,
+              "p50": 12.5,
+              "p95": 98.6,
+              "p99": 98.6,
+              "max": 98.6
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 153.5,
+              "p95": 153.5,
+              "p99": 153.5,
+              "max": 153.5
+            },
+            "refill": {
+              "n": 1,
+              "p50": 156.1,
+              "p95": 156.1,
+              "p99": 156.1,
+              "max": 156.1
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 5,
+            "50": 3,
+            "16.7": 12,
+            "33.3": 5
+          },
+          "worst": 150,
+          "fps": {
+            "current": 33,
+            "rolling": 36
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 255640,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 676,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 153.5
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 31,
+              "p50": 16.7,
+              "p95": 16.7,
+              "p99": 50,
+              "max": 50
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.4,
+              "p99": 0.4,
+              "max": 0.4
+            },
+            "placement": {
+              "n": 3,
+              "p50": 8.5,
+              "p95": 12.8,
+              "p99": 12.8,
+              "max": 12.8
+            },
+            "render": {
+              "n": 4,
+              "p50": 7.7,
+              "p95": 10.4,
+              "p99": 10.4,
+              "max": 10.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 108.8,
+              "p95": 108.8,
+              "p99": 108.8,
+              "max": 108.8
+            },
+            "refill": {
+              "n": 1,
+              "p50": 113.1,
+              "p95": 113.1,
+              "p99": 113.1,
+              "max": 113.1
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 0,
+            "16.7": 6,
+            "33.3": 1
+          },
+          "worst": 50,
+          "fps": {
+            "current": 56,
+            "rolling": 56
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": -756056,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 488,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 108.8
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 16.8,
+              "p99": 66.7,
+              "max": 66.7
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 11,
+              "p95": 19.6,
+              "p99": 19.6,
+              "max": 19.6
+            },
+            "render": {
+              "n": 4,
+              "p50": 7.1,
+              "p95": 17.5,
+              "p99": 17.5,
+              "max": 17.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 87.9,
+              "p95": 87.9,
+              "p99": 87.9,
+              "max": 87.9
+            },
+            "refill": {
+              "n": 1,
+              "p50": 89.8,
+              "p95": 89.8,
+              "p99": 89.8,
+              "max": 89.8
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 1,
+            "50": 1,
+            "16.7": 7,
+            "33.3": 1
+          },
+          "worst": 66.7,
+          "fps": {
+            "current": 54,
+            "rolling": 55
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 19092,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 478,
+              "details": {
+                "afterCompletedReply": false,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 87.9
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ],
+      "warm/standard": [
+        {
+          "timing": {
+            "frame": {
+              "n": 29,
+              "p50": 16.7,
+              "p95": 50,
+              "p99": 116.6,
+              "max": 116.6
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.1,
+              "p99": 0.1,
+              "max": 0.1
+            },
+            "placement": {
+              "n": 3,
+              "p50": 11.6,
+              "p95": 14.9,
+              "p99": 14.9,
+              "max": 14.9
+            },
+            "render": {
+              "n": 4,
+              "p50": 8.5,
+              "p95": 12.4,
+              "p99": 12.4,
+              "max": 12.4
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 21.6,
+              "p95": 21.6,
+              "p99": 21.6,
+              "max": 21.6
+            },
+            "refill": {
+              "n": 1,
+              "p50": 23.2,
+              "p95": 23.2,
+              "p99": 23.2,
+              "max": 23.2
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 4,
+            "50": 1,
+            "16.7": 20,
+            "33.3": 3
+          },
+          "worst": 116.6,
+          "fps": {
+            "current": 39,
+            "rolling": 44
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 241576,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 514,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 21.6
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 31,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 33.4,
+              "max": 33.4
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 10,
+              "p95": 11.9,
+              "p99": 11.9,
+              "max": 11.9
+            },
+            "render": {
+              "n": 4,
+              "p50": 8.4,
+              "p95": 10.9,
+              "p99": 10.9,
+              "max": 10.9
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 24.7,
+              "p95": 24.7,
+              "p99": 24.7,
+              "max": 24.7
+            },
+            "refill": {
+              "n": 1,
+              "p50": 27.9,
+              "p95": 27.9,
+              "p99": 27.9,
+              "max": 27.9
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 0,
+            "16.7": 17,
+            "33.3": 1
+          },
+          "worst": 33.4,
+          "fps": {
+            "current": 56,
+            "rolling": 56
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 259100,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 407,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 24.7
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 33.2,
+              "p99": 199.9,
+              "max": 199.9
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.2,
+              "p99": 0.2,
+              "max": 0.2
+            },
+            "placement": {
+              "n": 3,
+              "p50": 9.5,
+              "p95": 13.7,
+              "p99": 13.7,
+              "max": 13.7
+            },
+            "render": {
+              "n": 4,
+              "p50": 8.2,
+              "p95": 10.5,
+              "p99": 10.5,
+              "max": 10.5
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 21.5,
+              "p95": 21.5,
+              "p99": 21.5,
+              "max": 21.5
+            },
+            "refill": {
+              "n": 1,
+              "p50": 23,
+              "p95": 23,
+              "p99": 23,
+              "max": 23
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 1,
+            "16.7": 11,
+            "33.3": 1
+          },
+          "worst": 199.9,
+          "fps": {
+            "current": 42,
+            "rolling": 43
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 241352,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 423,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 21.5
+              }
+            }
+          ],
+          "accepted": 3
+        },
+        {
+          "timing": {
+            "frame": {
+              "n": 30,
+              "p50": 16.7,
+              "p95": 33.2,
+              "p99": 33.3,
+              "max": 33.3
+            },
+            "pointer": null,
+            "release": null,
+            "drag": null,
+            "preview": {
+              "n": 13,
+              "p50": 0,
+              "p95": 0.8,
+              "p99": 0.8,
+              "max": 0.8
+            },
+            "placement": {
+              "n": 3,
+              "p50": 8.5,
+              "p95": 9.2,
+              "p99": 9.2,
+              "max": 9.2
+            },
+            "render": {
+              "n": 4,
+              "p50": 7.1,
+              "p95": 8.3,
+              "p99": 8.3,
+              "max": 8.3
+            },
+            "save": null,
+            "storage": null,
+            "worker": {
+              "n": 1,
+              "p50": 16.2,
+              "p95": 16.2,
+              "p99": 16.2,
+              "max": 16.2
+            },
+            "refill": {
+              "n": 1,
+              "p50": 19.6,
+              "p95": 19.6,
+              "p99": 19.6,
+              "max": 19.6
+            },
+            "canvasPaint": null,
+            "canvasPreview": null
+          },
+          "thresholds": {
+            "20": 2,
+            "50": 0,
+            "16.7": 5,
+            "33.3": 1
+          },
+          "worst": 33.3,
+          "fps": {
+            "current": 56,
+            "rolling": 56
+          },
+          "particles": 4,
+          "surfaceBytes": 0,
+          "heapDelta": 239396,
+          "worker": [
+            {
+              "type": "worker-reply",
+              "atMs": 387,
+              "details": {
+                "afterCompletedReply": true,
+                "index": 0,
+                "status": "dealt",
+                "roundTripMs": 16.2
+              }
+            }
+          ],
+          "accepted": 3
+        }
+      ]
+    }
+  }
+}

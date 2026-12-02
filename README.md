@@ -289,9 +289,11 @@ Settings → **Developer Mode** opens the isolated Gameplay Lab on GitHub Pages.
 
 Phase 9.3.0 adds opt-in live diagnostics in Classic and Random and extends the isolated Performance Lab with matched fixtures, effect controls and local device reports. [Architecture audit, limits and physical iPhone testing](docs/phase-9-3-0/DIAGNOSIS.md)
 
+Phase 9.3.1 uses a dedicated Canvas 2D gameplay surface with cached materials, frame-coalesced touch tracking, advisory placement outlines, graphics quality settings and a DOM compatibility renderer. [Renderer, benchmarks and update instructions](docs/phase-9-3-1/RENDERING.md)
+
 ## Project Status
 
-Clear Priority Classic, Random, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.7. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
+Clear Priority Classic, Random, the 48-level Adventure campaign, and Daily Challenge are playable in release candidate 0.8.0-rc.8. See the [deployment and device checks](docs/PAGES_PLAYTEST.md).
 
 ## Disclaimer
 

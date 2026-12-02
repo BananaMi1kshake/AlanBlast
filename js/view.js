@@ -1,3 +1,6 @@
+import { CANVAS_COLORS } from "./canvas-colors.js";
+import { createCanvasSurface, profileFor } from "./canvas-surface.js";
+import { createPlacementAssistance, nearBoard } from "./placement-assistance.js";
 import { MATERIALS, visualProfile } from "./themes.js";
 import { SHAPES, SIZE } from "./game.js";
 import { createPreviewState, PREVIEW } from "./preview-state.js";
@@ -19,7 +22,7 @@ export function makePiece(shape) {
   return piece;
 }
 
-export function createView(motion, flags = {}) {
+export function createView(motion, flags = {}, graphics = { graphics: "dom", assistance: true }) {
   const board = document.querySelector("#board");
   const tray = document.querySelector("#tray");
   const slots = [...tray.querySelectorAll("button")];
@@ -66,9 +69,14 @@ export function createView(motion, flags = {}) {
   const previews = new Uint8Array(SIZE * SIZE);
   const nextPreview = new Uint8Array(SIZE * SIZE);
   let previewColor;
+  let previewOpacity = .55;
   let focused = 0;
   let paint;
   let boardLayer;
+  let canvas;
+  let rendererMode;
+  let rendererChanged;
+  const assistance = createPlacementAssistance();
   let monitor;
   const sceneProperties = ["--scene-glow", "--scene-top", "--scene-bottom", "--world-detail", "--world-size"];
 
@@ -81,7 +89,7 @@ export function createView(motion, flags = {}) {
     const profile = visualProfile(game);
     stopThemeFade();
     const root = document.documentElement;
-    if (animate) {
+    if (animate && !canvas) {
       for (const key of sceneProperties) sceneFade.style.setProperty(key, paint[key]);
       sceneFade.hidden = false;
       const fade = sceneFade.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -92,19 +100,36 @@ export function createView(motion, flags = {}) {
     root.dataset.theme = game.theme;
     root.dataset.palette = profile.palette;
     root.dataset.material = profile.material;
-    const colors = getComputedStyle(root);
-    paint = Object.fromEntries([...sceneProperties, "--chrome", "--mint", "--sky", "--sun",
-      "--coral", "--lilac", "--particle", "--clear-glow"].map(key => [key, colors.getPropertyValue(key).trim()]));
+    if (canvas) {
+      paint = CANVAS_COLORS[profileFor(game).palette];
+    } else {
+      const colors = getComputedStyle(root);
+      paint = Object.fromEntries([...sceneProperties, "--chrome", "--mint", "--sky", "--sun",
+        "--coral", "--lilac", "--particle", "--clear-glow", "--cell", "--board"].map(key => [key, colors.getPropertyValue(key).trim()]));
+    }
     themeColor.content = paint["--chrome"];
   }
 
-  function applyPreview(game, shape, x, y) {
-    if (previewKey?.board === game.board && previewKey.shape === shape && previewKey.x === x && previewKey.y === y) {
+  function applyPreview(game, shape, x, y, allowAssistance) {
+    const eligible = graphics.assistance && allowAssistance && nearBoard(shape, x, y);
+    if (previewKey?.board === game.board && previewKey.shape === shape && previewKey.x === x && previewKey.y === y &&
+        previewKey.eligible === eligible) {
       return previewKey.valid;
     }
     const valid = markPreview(game.board, shape, x, y, nextPreview);
-    previewKey = { board: game.board, shape, x, y, valid };
-    if (valid && previewColor !== shape.color) {
+    previewKey = { board: game.board, shape, x, y, valid, eligible };
+    if (eligible && !valid) {
+      assistance.prepare(game.board, shape);
+      const hint = assistance.nearest(x, y, true);
+      if (hint >= 0) {
+        const col = hint % SIZE;
+        const row = Math.floor(hint / SIZE);
+        for (const [dx, dy] of shape.cells) nextPreview[(row + dy) * SIZE + col + dx] |= PREVIEW.assist;
+      }
+    } else {
+      assistance.nearest(0, 0, false);
+    }
+    if (!canvas && valid && previewColor !== shape.color) {
       previewColor = shape.color;
       board.style.setProperty("--preview-color", `var(--${shape.color})`);
     }
@@ -115,20 +140,23 @@ export function createView(motion, flags = {}) {
       if (changed & PREVIEW.valid) cells[i].classList.toggle("preview-valid", !!(flags & PREVIEW.valid));
       if (changed & PREVIEW.invalid) cells[i].classList.toggle("preview-invalid", !!(flags & PREVIEW.invalid));
       if (changed & PREVIEW.line) cells[i].classList.toggle("preview-line", !!(flags & PREVIEW.line));
+      if (changed & PREVIEW.assist) cells[i].classList.toggle("preview-assist", !!(flags & PREVIEW.assist));
       previews[i] = flags;
     }
     boardLayer?.preview(previews, valid ? shape?.color : undefined);
+    canvas?.preview(previews, valid ? shape?.color : undefined, previewOpacity);
     return valid;
   }
 
-  function preview(game, shape, x, y) {
+  function preview(game, shape, x, y, allowAssistance = true) {
     const start = monitor?.start();
-    const valid = applyPreview(game, shape, x, y);
+    const valid = applyPreview(game, shape, x, y, allowAssistance);
     monitor?.finish("preview", start);
     return valid;
   }
 
   function performanceChanged() {
+    canvas?.refresh();
     if (!previous) return;
     if (flags.transitions || motion.matches) stopThemeFade();
     if (flags.score || motion.matches) {
@@ -146,9 +174,13 @@ export function createView(motion, flags = {}) {
   function render(game, highScore, gameOver, move, refill, adventure) {
     const { fullBoardClear = false, bonus = 0 } = move?.result ?? {};
     if (move && move.result.game === game) {
-      if (adventure) effects.collectGems(move.result.gemsCollected, adventure.gemTarget);
-      effects.placement(previous, move.result, move.slot, move.x, move.y, paint);
-      if (adventure && move.result.won && !fullBoardClear) effects.celebrate(game, paint);
+      if (canvas) {
+        canvas.placement(previous, move.result, move.slot, move.x, move.y, paint);
+      } else {
+        if (adventure) effects.collectGems(move.result.gemsCollected, adventure.gemTarget);
+        effects.placement(previous, move.result, move.slot, move.x, move.y, paint);
+        if (adventure && move.result.won && !fullBoardClear) effects.celebrate(game, paint);
+      }
     }
     const gems = new Set(adventure?.gems);
     preview(game);
@@ -170,7 +202,7 @@ export function createView(motion, flags = {}) {
       button.setAttribute("aria-pressed", "false");
       const piece = shape ? makePiece(shape) : null;
       button.replaceChildren(...(piece ? [piece] : []));
-      if (piece && refill && !motion.matches && !flags.interface) piece.animate([
+      if (piece && refill && !motion.matches && !flags.interface && !canvas) piece.animate([
         { opacity: .45, transform: "translateY(8px) scale(.88)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },
       ], { duration: MOTION.refill, delay: index * MOTION.refillStagger, fill: "backwards", easing: "ease-out" });
@@ -199,6 +231,7 @@ export function createView(motion, flags = {}) {
       setTheme(game, !!previous && !motion.matches && !flags.transitions);
     }
     boardLayer?.update(game);
+    canvas?.update(game, paint, gems);
     if (clearNotice.hidden === fullBoardClear) clearNotice.hidden = !fullBoardClear;
     const changed = fullBoardClear && game.material !== previous?.material;
     const name = changed ? ` · ${MATERIALS[game.material].name}` : "";
@@ -220,17 +253,65 @@ export function createView(motion, flags = {}) {
     previousBest = highScore;
   }
 
+  function fallback() {
+    if (canvas) {
+      canvas.destroy();
+      canvas = undefined;
+      if (previous) setTheme(previous, false);
+    }
+    previewKey = undefined;
+    previewColor = undefined;
+    rendererChanged?.();
+  }
+
+  function configureRenderer(mode) {
+    if (rendererMode === mode) return;
+    rendererMode = mode;
+    fallback();
+    if (mode === "dom") return;
+    try {
+      canvas = createCanvasSurface(board, tray, slots, mode, motion, flags, fallback);
+      canvas?.monitor(monitor);
+      if (canvas && previous) {
+        setTheme(previous, false);
+        canvas.update(previous, paint, previousGems);
+      }
+    } catch {
+      fallback();
+    }
+  }
+
+  configureRenderer(graphics.graphics);
+  window.addEventListener("pagehide", () => canvas?.destroy(), { once: true });
+
   return {
-    board, tray, cells, slots, render, preview, motion, performanceChanged,
-    monitor(next) { monitor = next; },
+    board, tray, cells, slots, render, preview, motion, performanceChanged, configureRenderer,
+    onRendererChange(callback) { rendererChanged = callback; },
+    renderer: () => canvas ? "Canvas 2D" : "DOM",
+    surfaceBytes: () => canvas?.bytes() ?? 0,
+    pressPiece: slot => canvas?.press(slot),
+    dragPiece: (shape, grid, slot) => canvas?.ghost(shape, grid, slot),
+    dropPiece() { canvas?.drop(); },
+    prepareAssistance(game, slot) { if (graphics.assistance) assistance.prepare(game.board, SHAPES[game.hand[slot]]); },
+    opacity(value) {
+      previewOpacity = value;
+      board.style.setProperty("--preview-opacity", value);
+    },
+    monitor(next) { monitor = next; canvas?.monitor(next); },
     resetFeedback() {
       effects.reset();
+      canvas?.reset();
       animateScore(0, false);
       animateBest(previousBest, false);
       best.parentElement.getAnimations().filter(animation => animation.id === "record").forEach(animation => animation.cancel());
     },
-    effects: options => effects.configure(options),
-    particleCount: effects.particleCount,
+    effects(options) {
+      const configuration = effects.configure(options);
+      flags.particleLimit = configuration.particleLimit;
+      flags.particleIntensity = configuration.intensity;
+      return configuration;
+    },
+    particleCount: () => canvas?.particleCount() ?? effects.particleCount(),
     useBoardLayer(next) {
       boardLayer?.destroy();
       boardLayer = next;

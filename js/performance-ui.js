@@ -5,7 +5,7 @@ import { downloadPerformanceReport, performanceReport, selectPerformanceReport }
 
 const labels = {
   pointer: "Pointer → frame*", drag: "Drag JS", preview: "Preview JS", placement: "Placement",
-  render: "View JS", save: "JSON save", storage: "Storage", worker: "Worker", refill: "Refill",
+  render: "View JS", canvasPaint: "Canvas JS", save: "JSON save", storage: "Storage", worker: "Worker", refill: "Refill",
 };
 const ms = value => value == null ? "—" : value.toFixed(1);
 const fps = value => value ?? "—";
@@ -43,7 +43,12 @@ export function bindPerformancePanel(panel, hooks) {
   overlay.hidden = true;
   overlay.setAttribute("aria-label", "Performance diagnostics");
   overlay.innerHTML = '<p></p><svg viewBox="0 0 144 30" preserveAspectRatio="none" aria-label="Recent frame times"><path d="M0 22H144 M0 13H144" stroke="#76919f" stroke-width=".65"/><polyline fill="none" stroke="#7efac0" stroke-width="1"/></svg><p></p><p></p><small></small>';
-  document.body.append(overlay);
+  const quickStop = document.createElement("button");
+  quickStop.className = "performance-stop";
+  quickStop.type = "button";
+  quickStop.textContent = "Stop recording";
+  quickStop.hidden = true;
+  document.body.append(overlay, quickStop);
   const [headline, counts, list] = overlay.querySelectorAll("p");
   const chart = overlay.querySelector("polyline");
   const caption = overlay.querySelector("small");
@@ -67,6 +72,7 @@ export function bindPerformancePanel(panel, hooks) {
   const settings = panel.closest("dialog");
   function syncOverlay() {
     overlay.hidden = !recorder || !$("overlay-toggle").checked || settings.open;
+    quickStop.hidden = !recorder || settings.open;
     recorder?.watch(overlay.hidden ? undefined : show);
     if (!overlay.hidden) show(recorder.snapshot());
   }
@@ -87,7 +93,7 @@ export function bindPerformancePanel(panel, hooks) {
     const result = recorder.stop();
     recorder = undefined;
     hooks.monitor(undefined);
-    overlay.hidden = true;
+    overlay.hidden = quickStop.hidden = true;
     const device = { model: $("device").value.trim(), iosVersion: $("ios").value.trim(),
       responsiveness: Number($("rating").value) || null };
     $("output").value = JSON.stringify(performanceReport(window, result, {
@@ -97,6 +103,11 @@ export function bindPerformancePanel(panel, hooks) {
     $("exports").hidden = false;
     $("record").textContent = "Start recording";
     $("status").textContent = "Report ready on this device.";
+  });
+  quickStop.addEventListener("click", () => {
+    $("record").click();
+    document.querySelector("#open-settings").click();
+    $("exports").scrollIntoView({ block: "nearest" });
   });
   $("download").addEventListener("click", () => downloadPerformanceReport($("output").value));
   $("copy").addEventListener("click", async () => {

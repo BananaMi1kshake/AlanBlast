@@ -1,5 +1,5 @@
 const prefix = `alanblox:${self.registration.scope}:shell-`;
-const cacheName = `${prefix}22`;
+const cacheName = `${prefix}23`;
 const shell = [
   "./index.html",
   "./play.html",
@@ -79,6 +79,8 @@ const shell = [
   "./js/input.js",
   "./js/drag-geometry.js",
   "./js/view.js",
+  "./canvas-game.css", "./js/canvas-surface.js", "./js/canvas-feedback.js", "./js/canvas-tiles.js", "./js/canvas-colors.js",
+  "./js/graphics.js", "./js/placement-assistance.js",
   "./js/preview-state.js",
   "./js/storage.js",
   "./js/settings.js",
@@ -118,7 +120,12 @@ const textures = [
   "./assets/materials/wicker.svg",
   "./assets/materials/glitter.svg",
 ];
-const shellUrls = new Set([...shell, ...textures, ...playtest].map(path => new URL(path, self.registration.scope).href));
+const atlases = [
+  "classic", "yarn", "jelly", "wood", "crystal", "ceramic", "ice", "confectionery",
+  "paper", "denim", "metal", "marble", "stained-glass", "plush", "sand", "terrazzo", "circuit",
+  "brick", "clay", "holographic", "honeycomb", "galaxy", "wicker", "glitter",
+].map(material => `./assets/game-tiles/${material}.webp`);
+const shellUrls = new Set([...shell, ...textures, ...atlases, ...playtest].map(path => new URL(path, self.registration.scope).href));
 const home = self.registration.scope;
 const index = new URL("./index.html", home).href;
 const pages = new Set([
@@ -150,7 +157,7 @@ async function cacheCustomSounds(cache) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll([...shell, ...textures, ...playtest].map(path => new Request(new URL(path, home), { cache: "reload" })));
+    await cache.addAll([...shell, ...textures, ...atlases, ...playtest].map(path => new Request(new URL(path, home), { cache: "reload" })));
     await cacheCustomSounds(cache);
   })());
 });

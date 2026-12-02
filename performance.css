@@ -60,3 +60,16 @@
   animation-duration: 0s !important;
   animation-delay: 0s !important;
 }
+
+.performance-stop {
+  position: fixed;
+  top: max(4px, env(safe-area-inset-top));
+  right: max(4px, env(safe-area-inset-right));
+  z-index: 101;
+  padding: 6px 8px;
+  border: 1px solid #f5b3ac;
+  border-radius: 8px;
+  background: #772a3e;
+  color: white;
+  font: 700 12px system-ui, sans-serif;
+}

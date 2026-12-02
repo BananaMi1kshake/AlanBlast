@@ -54,13 +54,14 @@ function apply() {
   const effects = api.tuneEffects({ particleLimit: reduced ? 0 : 24, intensity: $("intensity").valueAsNumber });
   const effectsDisabled = readEffects();
   api.effects(effectsDisabled);
-  options = { renderer: $("renderer").value, fixture: $("fixture").value, material: $("material").value,
+  options = { renderer: $("renderer").value, resolution: $("resolution").value, fixture: $("fixture").value, material: $("material").value,
     mode: $("rules").value, rules: ENDLESS_MODES[$("rules").value].rules, seed, input, effects, reduced, effectsDisabled };
   api.useBoardLayer(null);
+  api.setRenderer(options.renderer === "canvas" ? options.resolution : "dom");
   canvas = null;
   const scenario = PERFORMANCE_FIXTURES[options.fixture];
   $("fixture-instructions").textContent = scenario.instructions;
-  status.textContent = "DOM board active";
+  status.textContent = api.context().renderer === "Canvas 2D" ? "Dedicated Canvas active" : "DOM board active";
   if (options.fixture === "cold") {
     api.closeWorker();
     warmRules = undefined;
@@ -102,10 +103,10 @@ function finish(workload, script) {
   const frameMs = sample.timings.frame;
   report.value = JSON.stringify(performanceReport(realm, sample, {
     workload, scenario: options.fixture, settings: options, status: status.textContent,
-    renderer: options.renderer === "bitmap" ? "Canvas board + DOM" : "DOM", mode: options.mode, rules: options.rules,
+    renderer: options.renderer === "bitmap" ? "Canvas board + DOM" : state.renderer, renderScale: state.renderScale, mode: options.mode, rules: options.rules,
     material: state.material, theme: state.theme, startMaterial: options.material, particles: state.particles,
     effectsDisabled: options.effectsDisabled,
-    frameMs, bitmapSurfaceBytes: canvas?.bytes() ?? 0, script,
+    frameMs, bitmapSurfaceBytes: canvas?.bytes() ?? api.surfaceBytes(), script,
     framesOver20ms: sample.framesOverMs[20], framesOver50ms: sample.framesOverMs[50],
     estimatedPointerToFrameMs: sample.timings.pointer, estimatedReleaseToFrameMs: sample.timings.release,
     viewRenderMs: sample.timings.render, handRoundTripMs: sample.timings.worker, particlesAtEnd: state.particles,

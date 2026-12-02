@@ -83,6 +83,10 @@ export function makeBoardBitmap(realm, status) {
       display.lineWidth = 2;
       display.strokeStyle = mask & PREVIEW.line ? "#fff8b9" : mask & PREVIEW.invalid ? "#ffc2c2" : "#fff";
       display.strokeRect(x + 1, y + 1, grid.unitX - 2, grid.unitY - 2);
+      if (mask & PREVIEW.assist) {
+        display.strokeStyle = "#fff1b8";
+        display.strokeRect(x + 3, y + 3, grid.unitX - 6, grid.unitY - 6);
+      }
     }
   }
 

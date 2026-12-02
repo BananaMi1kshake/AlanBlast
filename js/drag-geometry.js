@@ -2,7 +2,7 @@ import { SIZE } from "./pieces.js";
 
 export const INPUT = Object.freeze({
   touchLift: 1.15, grabAnchor: "grab", touchThreshold: 2, mouseThreshold: 5,
-  pickupMs: 44, returnMs: 125, snapVisual: false, previewOpacity: .55, hysteresis: 0,
+  pickupMs: 0, returnMs: 125, snapVisual: false, previewOpacity: .55, hysteresis: 0,
 });
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -49,14 +49,15 @@ export function dragFrame(pointer, offset, progress) {
   };
 }
 
+function snap(value, last, hysteresis) {
+  if (hysteresis && Math.abs(value - last) <= .5 + hysteresis) return last;
+  return Math.round(value) || 0;
+}
+
 export function placementTarget(grid, left, top, previous, hysteresis = 0) {
-  function snap(value, last) {
-    if (hysteresis && Math.abs(value - last) <= .5 + hysteresis) return last;
-    return Math.round(value) || 0;
-  }
   return {
-    x: snap((left - grid.left) / grid.stepX, previous?.x),
-    y: snap((top - grid.top) / grid.stepY, previous?.y),
+    x: snap((left - grid.left) / grid.stepX, previous?.x, hysteresis),
+    y: snap((top - grid.top) / grid.stepY, previous?.y, hysteresis),
   };
 }
 
